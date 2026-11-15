@@ -4,6 +4,14 @@ What changed for the people who use Diplodoctor, newest first. Every entry
 comes from a change merged into this repository; where there is a number in
 brackets, it is the pull request to read for the detail.
 
+## 2026-11-15 — Speak a note
+
+### Added
+
+- **Speak instead of typing.** A record's note, the notes on a medicine or an
+  appointment, and the text of a new report have the same microphone as Ask;
+  the words come back into the box to edit. Nothing about the audio is kept.
+
 ## 2026-11-01 — The assistant asks before it advises
 
 ### Added

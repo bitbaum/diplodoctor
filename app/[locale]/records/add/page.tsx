@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { btnPrimary, btnQuiet, field, label, link, shell } from "@/components/ui";
+import { TextBox } from "@/components/TextBox";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
   ITEM_KINDS,
@@ -81,6 +82,7 @@ function Form({ existing, initialKind }: { existing?: HealthItem; initialKind: I
   }));
   const set = (k: string) => (e: { target: { value: string } }) =>
     setV((prev) => ({ ...prev, [k]: e.target.value }));
+  const setValue = (k: string) => (value: string) => setV((prev) => ({ ...prev, [k]: value }));
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -210,17 +212,15 @@ function Form({ existing, initialKind }: { existing?: HealthItem; initialKind: I
         )}
         {kind === "note" && (
           <>
-            <Field id="text" label={t("fields.text")}>
-              <textarea
-                id="text"
-                required
-                rows={5}
-                maxLength={2000}
-                value={v.text}
-                onChange={set("text")}
-                className={field}
-              />
-            </Field>
+            <TextBox
+              id="text"
+              label={t("fields.text")}
+              required
+              rows={5}
+              maxLength={2000}
+              value={v.text ?? ""}
+              onValueChange={setValue("text")}
+            />
             <Field id="date" label={t("fields.date")}>
               <DateInput
                 id="date"
@@ -233,16 +233,14 @@ function Form({ existing, initialKind }: { existing?: HealthItem; initialKind: I
           </>
         )}
         {kind !== "note" && (
-          <Field id="notes" label={t("fields.notes")}>
-            <textarea
-              id="notes"
-              rows={3}
-              maxLength={1000}
-              value={v.notes}
-              onChange={set("notes")}
-              className={field}
-            />
-          </Field>
+          <TextBox
+            id="notes"
+            label={t("fields.notes")}
+            rows={3}
+            maxLength={1000}
+            value={v.notes ?? ""}
+            onValueChange={setValue("notes")}
+          />
         )}
 
         {error && (
