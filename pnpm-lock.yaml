@@ -24,8 +24,8 @@ importers:
         specifier: ^0.10.0
         version: 0.10.0(react@19.3.0)
       '@bitbaum/chatkit':
-        specifier: ^0.44.1
-        version: 0.44.1(react@19.3.0)
+        specifier: ^0.45.0
+        version: 0.45.0(react@19.3.0)
       '@bitbaum/design-tokens':
         specifier: ^1.7.1
         version: 1.7.1
@@ -38,6 +38,9 @@ importers:
       '@bitbaum/searchkit':
         specifier: ^0.2.3
         version: 0.2.3(react@19.3.0)
+      '@bitbaum/sitekit':
+        specifier: ^0.7.0
+        version: 0.7.0(react@19.3.0)
       '@bitbaum/whenkit':
         specifier: ^0.3.3
         version: 0.3.3(react@19.3.0)
@@ -316,8 +319,8 @@ packages:
       shiki:
         optional: true
 
-  '@bitbaum/chatkit@0.44.1':
-    resolution: {integrity: sha512-qiAU0sEnIYeHjQYEXzY25cu9qDv0B+PqUHaZfuOduQJJ6ztXPrH7saFZqUq3HsKYGj8LNESvJInP0GbJmeScXg==}
+  '@bitbaum/chatkit@0.45.0':
+    resolution: {integrity: sha512-OZc3XcFDT+0S2x2kQ53ruauNaOCBQ2jJ03BkYIPyk8jSO0cV8OihSc1d1M3cqjjL0WHdG2pIqUZcV6tsACkyEQ==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -352,6 +355,12 @@ packages:
     peerDependenciesMeta:
       react:
         optional: true
+
+  '@bitbaum/sitekit@0.7.0':
+    resolution: {integrity: sha512-FG1CzAvhR1yXGKPtKbQdpHhK44r2ULClhWY8A5zXf94k/ub/+Mfhyb0lk/vBTdJmROu+sOM6f0xXiEFhmZHkzg==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      react: '>=18'
 
   '@bitbaum/threadkit@0.1.2':
     resolution: {integrity: sha512-DzM0A/xlOfJStLpoiqleJUEbLSatxAUpUXihvgz5U+ZABLnQ7nCdMT32dz0C6nyKXEXfrnnEakbsChluTFXwSA==}
@@ -3913,7 +3922,7 @@ snapshots:
     dependencies:
       react: 19.3.0
 
-  '@bitbaum/chatkit@0.44.1(react@19.3.0)':
+  '@bitbaum/chatkit@0.45.0(react@19.3.0)':
     dependencies:
       '@bitbaum/threadkit': 0.1.2
       pdfjs-dist: 6.4.299
@@ -3930,6 +3939,11 @@ snapshots:
   '@bitbaum/searchkit@0.2.3(react@19.3.0)':
     optionalDependencies:
       react: 19.3.0
+
+  '@bitbaum/sitekit@0.7.0(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      zod: 4.6.7
 
   '@bitbaum/threadkit@0.1.2': {}
 

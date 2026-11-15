@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { API } from "@/lib/routes";
 import { clearOwnModel, saveOwnModel, useHydrated, useOwnModel } from "@/lib/store";
-import { btnPrimary, btnQuiet, card, field, link } from "./ui";
+import { btnPrimary, btnQuiet, card, field, label, link } from "./ui";
 
 /**
  * "Your own model" — the fleet standard (fleet SHARED.md), browser-only variant
@@ -140,7 +140,7 @@ export function OwnModelSettings() {
       </fieldset>
 
       <div>
-        <label htmlFor="own-key" className="block text-sm font-medium">
+        <label htmlFor="own-key" className={label}>
           {t("keyLabel", { vendor: chosen.label })}
         </label>
         <input
@@ -178,7 +178,7 @@ export function OwnModelSettings() {
 
       {probe?.ok && (
         <div>
-          <label htmlFor="own-model" className="block text-sm font-medium">
+          <label htmlFor="own-model" className={label}>
             {t("model")}
           </label>
           {probe.models.length > 0 ? (

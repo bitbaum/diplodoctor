@@ -22,7 +22,8 @@ export const shell = "section-shell";
 export const button = btnPrimary;
 export const buttonQuiet = btnQuiet;
 export const input = field;
-export const label = "block text-sm font-medium text-fg-primary";
+/** The same label as chatkit's fields (14px, semibold, secondary), so a form reads as one. */
+export const label = "block text-sm font-semibold text-fg-secondary";
 export const notice =
   "rounded-control border border-subtle bg-surface-base px-4 py-3 text-sm text-fg-secondary";
 export const errorText = "text-sm text-status-negative";

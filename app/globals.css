@@ -77,9 +77,11 @@ html {
     border: 2px solid transparent;
   }
 
-  /* One text field, so every form looks the same. */
+  /* One text field, so every form looks the same: the same box and line as
+     chatkit's DictationField (surface-base, border-subtle), which draws the
+     writing boxes, so a date or a name sits beside a note as one form. */
   .field {
-    @apply block w-full min-h-12 rounded-control border border-border bg-surface-raised px-4 py-3 text-base text-fg-primary placeholder:text-fg-tertiary focus:border-accent focus:outline-none;
+    @apply block w-full min-h-12 rounded-control border border-border-subtle bg-surface-base px-4 py-3 text-base text-fg-primary placeholder:text-fg-tertiary focus:border-accent focus:outline-none;
   }
 
   /* A plain inline link. */
@@ -87,10 +89,21 @@ html {
     @apply text-fg-primary underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-fg-primary;
   }
 
-  /* The header, translucent over whatever scrolls under it. */
-  .header-solid {
-    background-color: hsl(var(--surface-page) / 0.92);
-    backdrop-filter: blur(12px);
+  /* sitekit draws the header and footer and reads every colour, face and
+     corner from an --sk-* variable: pointed at this product's tokens here,
+     so the shared chrome wears Diplodoctor's clothes (theme.css decides). */
+  :root {
+    --sk-fg: hsl(var(--text-primary));
+    --sk-muted: hsl(var(--text-secondary));
+    --sk-bg: hsl(var(--surface-page));
+    --sk-raised: hsl(var(--surface-raised));
+    --sk-line: hsl(var(--border-subtle));
+    --sk-focus: var(--public-accent);
+    --sk-tab-active: hsl(var(--text-primary));
+    --sk-radius: var(--radius-control);
+    --sk-font: var(--font-sans);
+    --sk-mono: var(--font-mono);
+    --sk-display: var(--theme-headline-font);
   }
 
   /* bip-kit renders the roadmap and changelog; its neutral theme reads every
