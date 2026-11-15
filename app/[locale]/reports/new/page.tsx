@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { PhotoRedactor } from "@/components/PhotoRedactor";
 import { btnPrimary, btnQuiet, card, field, link, shell } from "@/components/ui";
+import { TextBox } from "@/components/TextBox";
 import { Link, useRouter } from "@/i18n/navigation";
 import { localeEnglishNames, toLocale } from "@/i18n/routing";
 import { MAX_PAGES } from "@/lib/analyze-limits";
@@ -232,19 +233,14 @@ export default function NewReportPage() {
       </div>
 
       <form onSubmit={analyse} className="mt-8 grid max-w-3xl gap-6">
-        <div>
-          <label htmlFor="text" className="block text-sm font-medium">
-            {t("textLabel")}
-          </label>
-          <textarea
-            id="text"
-            rows={10}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder={t("textPlaceholder")}
-            className={`${field} mt-2`}
-          />
-        </div>
+        <TextBox
+          id="text"
+          label={t("textLabel")}
+          rows={10}
+          value={text}
+          onValueChange={setText}
+          placeholder={t("textPlaceholder")}
+        />
 
         <div>
           <label htmlFor="image" className="block text-sm font-medium">
