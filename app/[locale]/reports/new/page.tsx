@@ -4,7 +4,7 @@ import { byokLabel } from "@bitbaum/ai-kit/byok";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { PhotoRedactor } from "@/components/PhotoRedactor";
-import { btnPrimary, btnQuiet, card, field, link, shell } from "@/components/ui";
+import { btnPrimary, btnQuiet, card, field, label, link, shell } from "@/components/ui";
 import { TextBox } from "@/components/TextBox";
 import { Link, useRouter } from "@/i18n/navigation";
 import { localeEnglishNames, toLocale } from "@/i18n/routing";
@@ -243,7 +243,7 @@ export default function NewReportPage() {
         />
 
         <div>
-          <label htmlFor="image" className="block text-sm font-medium">
+          <label htmlFor="image" className={label}>
             {t("photoLabel")}
           </label>
           <input
@@ -469,7 +469,7 @@ export default function NewReportPage() {
             </Link>
           </p>
           <div>
-            <label htmlFor="title" className="block text-sm font-medium">
+            <label htmlFor="title" className={label}>
               {t("byHand.about")}
             </label>
             <input
@@ -482,7 +482,7 @@ export default function NewReportPage() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label htmlFor="provider" className="block text-sm font-medium">
+              <label htmlFor="provider" className={label}>
                 {t("byHand.provider")}
               </label>
               <input
@@ -493,7 +493,7 @@ export default function NewReportPage() {
               />
             </div>
             <div>
-              <label htmlFor="collected" className="block text-sm font-medium">
+              <label htmlFor="collected" className={label}>
                 {t("byHand.collected")}
               </label>
               <input

@@ -2,12 +2,20 @@
   "blocks": {
     "shell": {
       "package": "@bitbaum/sitekit",
-      "status": "pending",
-      "bindings": [],
+      "bindings": [
+        {
+          "file": "components/site/Masthead.tsx",
+          "symbols": ["SiteMasthead"]
+        },
+        {
+          "file": "components/site/SiteFooter.tsx",
+          "symbols": ["SiteFooter"]
+        }
+      ],
       "gap": {
-        "owner": "fleet-remediation",
-        "reason": "The medical workspace navigation and public shell still render locally; this account migration does not claim shell convergence.",
-        "replacementCondition": "Adopt supported shared slots and pass five-language phone/desktop navigation and health-file journeys."
+        "owner": "sitekit",
+        "reason": "sitekit has no language switcher and no light/dark toggle, so both stay in this app (components/site/Masthead.tsx, components/ThemeToggle.tsx) and sit in the masthead's actions slot.",
+        "replacementCondition": "sitekit ships a locale switcher and a theme toggle for the application masthead; then both local components are deleted."
       }
     },
     "identity": {
@@ -54,6 +62,10 @@
       "bindings": [
         {
           "file": "app/[locale]/ask/page.tsx"
+        },
+        {
+          "file": "components/TextBox.tsx",
+          "symbols": ["DictationField"]
         }
       ]
     },
@@ -78,6 +90,20 @@
           "symbols": ["sendMail"]
         }
       ]
+    },
+    "search": {
+      "package": "@bitbaum/searchkit",
+      "bindings": [
+        {
+          "file": "app/[locale]/records/page.tsx",
+          "symbols": ["createSearch"]
+        }
+      ],
+      "gap": {
+        "owner": "searchkit",
+        "reason": "searchkit ships the matching and ranking but no search box, so the Records box is a plain input in the app's field style.",
+        "replacementCondition": "searchkit ships a search input component; the Records box then uses it."
+      }
     }
   },
   "productOwned": {

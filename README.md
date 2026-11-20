@@ -75,10 +75,15 @@ The blessed column of fleet `STACK.md`, nothing else:
 ### Fleet packages not used, and why
 
 `paykit` and `threadkit` (they belong to paying and messaging people who help, which does not exist yet),
-`geo-kit`, `speechkit` (it measures how someone speaks, not what they say), `sitekit` (this is an
-app, not a generated site), `ai-forms` (the add forms have three fields; a form assistant would be
-more to read than the form). Header and footer are not packages by design: each product owns its
-navigation, checked against the fleet's navigation contract.
+`geo-kit`, `speechkit` (it measures how someone speaks, not what they say), `ai-forms` (the add
+forms have three fields; a form assistant would be more to read than the form).
+
+Header and footer are `@bitbaum/sitekit`'s application masthead and footer
+(`components/site/Masthead.tsx`, `components/site/SiteFooter.tsx`): the menu, its phone fold, the
+skip link, active states and touch targets are the package's, so a fix there reaches this site with
+the next version. Diplodoctor supplies the words, the places and its mark. The language links and
+the light/dark toggle are still this app's own, in the header's actions slot (in the footer on a
+phone), because sitekit has neither yet.
 
 ## What exists today
 

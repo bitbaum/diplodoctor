@@ -4,6 +4,18 @@ What changed for the people who use Diplodoctor, newest first. Every entry
 comes from a change merged into this repository; where there is a number in
 brackets, it is the pull request to read for the detail.
 
+## 2026-11-15 — One header, one footer, one kind of field
+
+### Changed
+
+- **The header and footer are the fleet's.** The menu, its phone fold and the
+  footer now come from the shared site package, so a fix made there reaches
+  Diplodoctor without a change here. On a phone the header holds the menu and
+  sign-in; the languages and the light/dark switch are at the foot of the page.
+- **Every field looks the same.** Names, dates, the search box and the boxes
+  with a microphone now share one background, border and label, instead of
+  two that did not match.
+
 ## 2026-11-15 — Speak a note
 
 ### Added

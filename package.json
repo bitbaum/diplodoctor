@@ -33,6 +33,7 @@
     "@bitbaum/limitkit": "^0.2.1",
     "@bitbaum/mail-kit": "^0.4.0",
     "@bitbaum/searchkit": "^0.2.3",
+    "@bitbaum/sitekit": "^0.7.0",
     "@bitbaum/whenkit": "^0.3.3",
     "better-auth": "^1.7.12",
     "drizzle-orm": "^0.45.4",
