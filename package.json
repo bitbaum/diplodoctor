@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "sh scripts/record-build-ref.sh",
     "start": "next start",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

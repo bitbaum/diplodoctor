@@ -60,7 +60,9 @@ export default function RecordsPage() {
   }, [rows, query]);
 
   function go(next: typeof query) {
-    const qs = writeQuery(params, next, SPEC, query).toString();
+    const next_ = writeQuery(params, next, SPEC, query);
+    next_.delete("saved");
+    const qs = next_.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname);
   }
 
@@ -113,6 +115,12 @@ export default function RecordsPage() {
           </Link>
         </div>
       </div>
+
+      {params.get("saved") === "1" && (
+        <p role="status" className="mt-6 text-sm text-status-positive">
+          {t("saved")}
+        </p>
+      )}
 
       {error && (
         <p role="alert" className="mt-6 text-sm text-accent">
@@ -194,7 +202,15 @@ export default function RecordsPage() {
                 )}
               </span>
               <span className="text-sm sm:text-right">
-                <span className="block">{r.date ? formatDate(r.date, locale) : t("undated")}</span>
+                {r.date ? (
+                  <span className="block">
+                    {formatDate(r.date, locale)}
+                    {r.time ? ` · ${r.time}` : ""}
+                  </span>
+                ) : (
+                  // A medicine need not have a start; nothing is not "no date".
+                  r.kind !== "medication" && <span className="block">{t("undated")}</span>
+                )}
                 {r.kind === "report" && r.flagged > 0 && (
                   <span className="block font-mono text-xs text-status-warning">
                     {t("outside", {

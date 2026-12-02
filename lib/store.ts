@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { isByokConfig, type ByokConfig } from "@bitbaum/ai-kit/byok";
-import { parseItem, type HealthItem } from "./health-item";
+import { parseItem, upsertById, type HealthItem } from "./health-item";
 import { parseReport, type ReportFile } from "./report";
 
 /**
@@ -115,12 +115,7 @@ export function onFileDataChange(listener: () => void): () => void {
 }
 
 export function saveItem(item: HealthItem) {
-  const list = items.read();
-  items.write(
-    list.some((x) => x.id === item.id)
-      ? list.map((x) => (x.id === item.id ? item : x))
-      : [item, ...list],
-  );
+  items.write(upsertById(items.read(), item));
 }
 
 export function deleteItem(id: string) {

@@ -83,6 +83,7 @@ function ResultRow({
   previous: ReturnType<typeof previousValue>;
 }) {
   const t = useTranslations("Report");
+  const checkedNote = result.checked ? t("checked") : t("notChecked");
   const locale = useLocale();
   const style = FLAG_STYLE[result.flag];
   return (
@@ -128,19 +129,19 @@ function ResultRow({
       {result.note && (
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-fg-secondary">{result.note}</p>
       )}
-      <details className="mt-1 text-sm">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center text-fg-secondary">
-          {t("source")}
-        </summary>
-        {result.quote && (
+      {result.quote ? (
+        <details className="mt-1 text-sm">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center text-fg-secondary">
+            {t("source")}
+          </summary>
           <blockquote lang="de" className="border-l-2 border-border pl-3 font-mono text-xs italic">
             {result.quote}
           </blockquote>
-        )}
-        <p className="mt-2 text-xs text-fg-secondary">
-          {result.checked ? t("checked") : t("notChecked")}
-        </p>
-      </details>
+          <p className="mt-2 text-xs text-fg-secondary">{checkedNote}</p>
+        </details>
+      ) : (
+        <p className="mt-2 text-xs text-fg-secondary">{checkedNote}</p>
+      )}
     </li>
   );
 }

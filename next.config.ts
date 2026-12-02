@@ -6,18 +6,19 @@ import { SECURITY_HEADERS } from "./lib/security";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 /**
- * The commit this build was made from, so /api/health can say what production
- * runs (the auto-merge sweep's reconciler compares it to main). The deploy
- * builds inside GitHub Actions, where GITHUB_SHA is set; a local build asks
- * git; anything else is reported as unknown, never guessed.
+ * The commit this build was made from, a fallback for /api/health when no
+ * .build-ref was written (scripts/record-build-ref.sh). Git HEAD comes first:
+ * on Gitea Actions GITHUB_SHA is the runner's own repo, not this one. Anything
+ * else is reported as unknown, never guessed.
  */
 function buildCommit(): string {
-  if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA;
   try {
-    return execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+    const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+    if (head) return head;
   } catch {
-    return "";
+    // not a git checkout
   }
+  return process.env.GITHUB_SHA ?? "";
 }
 
 const nextConfig: NextConfig = {

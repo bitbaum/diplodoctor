@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { sql } from "drizzle-orm";
 import { getDb, isDatabaseConfigured } from "@/lib/db/client";
 
@@ -41,4 +42,33 @@ export function summarise(input: Omit<Health, "ok">): Health {
 /** The commit next.config.ts stamped into this build, or null when unknown. */
 export function buildCommit(value: string | undefined = process.env.BUILD_COMMIT): string | null {
   return value && /^[0-9a-f]{40}$/.test(value) ? value : null;
+}
+
+const SHA = /^[0-9a-f]{40}$/;
+
+/**
+ * The commit recorded next to the running server (scripts/record-build-ref.sh),
+ * tried in each of `paths` in turn; null when none holds a full commit.
+ */
+export function readBuildRef(
+  paths: string[] = [".build-ref", ".next/standalone/.build-ref"],
+  read: (path: string) => string = (p) => readFileSync(p, "utf8"),
+): string | null {
+  for (const path of paths) {
+    try {
+      const ref = read(path).trim();
+      if (SHA.test(ref)) return ref;
+    } catch {
+      // absent: try the next place
+    }
+  }
+  return null;
+}
+
+let recorded: string | null | undefined;
+
+/** What this process was built from: the build ref, else the stamped BUILD_COMMIT, else null. Read once. */
+export function runningCommit(): string | null {
+  recorded ??= readBuildRef() ?? buildCommit();
+  return recorded;
 }

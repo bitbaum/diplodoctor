@@ -317,7 +317,8 @@
       "newest": "Neueste zuerst",
       "oldest": "Älteste zuerst"
     },
-    "count": "{count} Einträge",
+    "count": "{count, plural, one {# Eintrag} other {# Einträge}}",
+    "saved": "Gespeichert.",
     "empty": "Noch nichts hier.",
     "noMatch": "Keine Treffer.",
     "clear": "Zurücksetzen",
@@ -866,12 +867,14 @@
     },
     "hints": {
       "schedule": "Zum Beispiel: morgens und abends",
-      "who": "Eine Ärztin, eine Praxis"
+      "who": "Eine Ärztin, eine Praxis",
+      "when": "Wählen Sie Tag und Uhrzeit, zum Beispiel 14:30."
     },
     "save": "Speichern",
     "delete": "Löschen",
     "cancel": "Abbrechen",
     "error": "Bitte füllen Sie das Pflichtfeld aus.",
+    "whenError": "Wählen Sie einen gültigen Tag und eine gültige Uhrzeit.",
     "notFound": "Dieser Eintrag ist nicht auf diesem Gerät."
   },
   "Ask": {
