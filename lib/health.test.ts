@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCommit, probeDatabase, summarise } from "./health";
+import { buildCommit, probeDatabase, readBuildRef, summarise } from "./health";
 
 describe("summarise", () => {
   const base = { commit: null, accounts: true, mail: false, ai: false } as const;
@@ -36,5 +36,32 @@ describe("buildCommit", () => {
     expect(buildCommit("main")).toBeNull();
     expect(buildCommit("")).toBeNull();
     expect(buildCommit(undefined)).toBeNull();
+  });
+});
+
+describe("readBuildRef", () => {
+  const sha = "0123456789abcdef0123456789abcdef01234567";
+  const other = "fedcba9876543210fedcba9876543210fedcba98";
+
+  it("reads the first place that holds a commit, trimmed", () => {
+    const files: Record<string, string> = { a: `${sha}\n`, b: other };
+    expect(readBuildRef(["a", "b"], (p) => files[p]!)).toBe(sha);
+  });
+
+  it("skips a missing file and a file that is not a commit", () => {
+    const files: Record<string, string> = { b: "not a sha", c: other };
+    const read = (p: string) => {
+      if (!(p in files)) throw new Error("ENOENT");
+      return files[p]!;
+    };
+    expect(readBuildRef(["a", "b", "c"], read)).toBe(other);
+  });
+
+  it("is null when nothing is recorded", () => {
+    expect(
+      readBuildRef(["a"], () => {
+        throw new Error("ENOENT");
+      }),
+    ).toBeNull();
   });
 });

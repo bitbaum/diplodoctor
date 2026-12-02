@@ -16,6 +16,7 @@ import { byokChain, isByokConfig } from "@bitbaum/ai-kit/byok";
 import { z } from "zod";
 import { MAX_IMAGE_B64, MAX_PAGES, MAX_TEXT } from "./analyze-limits";
 import { SITE } from "./site";
+import { backfillQuotes } from "./source-quote";
 import { newId, parseReport, type ReportFile } from "./report";
 
 /**
@@ -258,7 +259,9 @@ export async function analyzeReport(
       signal: options.signal,
       fetchImpl: options.fetchImpl,
     });
-    const parsed = reportFromReply(result.text);
+    const read = reportFromReply(result.text);
+    // Free models often leave out the line a value came from; the document has it.
+    const parsed = read ? backfillQuotes(read, [request.text, read.texts[0]?.text]) : null;
     return parsed
       ? { ok: true, report: parsed, servedBy: result.id, ownModel }
       : { ok: false, error: "unreadable_analysis" };

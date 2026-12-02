@@ -11,6 +11,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import {
   ITEM_KINDS,
   newItemId,
+  normalizeWhen,
   parseItem,
   type HealthItem,
   type ItemKind,
@@ -67,6 +68,13 @@ function Form({ existing, initialKind }: { existing?: HealthItem; initialKind: I
   const today = useToday() ?? "";
   const [kind, setKind] = useState<ItemKind>(existing?.kind ?? initialKind);
   const [error, setError] = useState(false);
+  const [whenError, setWhenError] = useState(false);
+  const [saving, setSaving] = useState(false);
+  // One id and one creation time per form session: a second click is the same record.
+  const [identity] = useState(() => ({
+    id: existing?.id ?? newItemId(),
+    createdAt: existing?.createdAt ?? new Date().toISOString(),
+  }));
   // Every field as text; the schema decides what is valid when saving.
   const [v, setV] = useState<Record<string, string>>(() => ({
     name: existing?.kind === "medication" ? existing.name : "",
@@ -86,10 +94,8 @@ function Form({ existing, initialKind }: { existing?: HealthItem; initialKind: I
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const common = {
-      id: existing?.id ?? newItemId(),
-      createdAt: existing?.createdAt ?? new Date().toISOString(),
-    };
+    if (saving) return;
+    const common = identity;
     const draft =
       kind === "medication"
         ? {
@@ -102,15 +108,27 @@ function Form({ existing, initialKind }: { existing?: HealthItem; initialKind: I
             notes: v.notes,
           }
         : kind === "appointment"
-          ? { ...common, kind, title: v.title, when: v.when, who: v.who, notes: v.notes }
+          ? {
+              ...common,
+              kind,
+              title: v.title,
+              when: normalizeWhen(v.when ?? ""),
+              who: v.who,
+              notes: v.notes,
+            }
           : { ...common, kind, text: v.text, date: v.date || today };
     const item = parseItem(draft);
     if (!item) {
-      setError(true);
+      const badWhen = kind === "appointment" && (v.title ?? "").trim() !== "";
+      setWhenError(badWhen);
+      setError(!badWhen);
       return;
     }
+    setError(false);
+    setWhenError(false);
+    setSaving(true);
     saveItem(item);
-    router.push(ROUTES.today);
+    router.replace(`${ROUTES.records}?saved=1`);
   }
 
   return (
@@ -189,7 +207,12 @@ function Form({ existing, initialKind }: { existing?: HealthItem; initialKind: I
                 className={field}
               />
             </Field>
-            <Field id="when" label={t("fields.when")}>
+            <Field
+              id="when"
+              label={t("fields.when")}
+              hint={t("hints.when")}
+              error={whenError ? t("whenError") : undefined}
+            >
               <DateInput
                 id="when"
                 type="datetime-local"
@@ -250,7 +273,7 @@ function Form({ existing, initialKind }: { existing?: HealthItem; initialKind: I
         )}
 
         <div className="flex flex-wrap items-center gap-3">
-          <button type="submit" className={btnPrimary}>
+          <button type="submit" disabled={saving} className={`${btnPrimary} disabled:opacity-60`}>
             {t("save")}
           </button>
           <Link href={ROUTES.today} className={btnQuiet}>
@@ -278,11 +301,13 @@ function Field({
   id,
   label: text,
   hint,
+  error,
   children,
 }: {
   id: string;
   label: string;
   hint?: string;
+  error?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -292,6 +317,11 @@ function Field({
       </label>
       <div className="mt-1.5">{children}</div>
       {hint && <p className="mt-1 text-xs text-fg-tertiary">{hint}</p>}
+      {error && (
+        <p role="alert" className="mt-1 text-sm text-status-negative">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

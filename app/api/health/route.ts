@@ -1,6 +1,6 @@
 import { freeAvailability } from "@/lib/analyze";
 import { authStatus } from "@/lib/auth/server";
-import { buildCommit, probeDatabase, summarise } from "@/lib/health";
+import { probeDatabase, runningCommit, summarise } from "@/lib/health";
 import { mailConfigured } from "@/lib/mail";
 
 /**
@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const analysis = freeAvailability(process.env);
   const health = summarise({
-    commit: buildCommit(),
+    commit: runningCommit(),
     db: await probeDatabase(),
     accounts: authStatus().ready,
     mail: mailConfigured(),

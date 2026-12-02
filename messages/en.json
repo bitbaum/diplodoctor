@@ -317,7 +317,8 @@
       "newest": "Newest",
       "oldest": "Oldest"
     },
-    "count": "{count} records",
+    "count": "{count, plural, one {# record} other {# records}}",
+    "saved": "Saved.",
     "empty": "Nothing here yet.",
     "noMatch": "No match.",
     "clear": "Clear",
@@ -866,12 +867,14 @@
     },
     "hints": {
       "schedule": "For example: morning and evening",
-      "who": "A doctor, a clinic"
+      "who": "A doctor, a clinic",
+      "when": "Pick a day and a time, for example 14:30."
     },
     "save": "Save",
     "delete": "Delete",
     "cancel": "Cancel",
     "error": "Fill in the required field.",
+    "whenError": "Choose a valid day and time.",
     "notFound": "That record is not on this device."
   },
   "Ask": {

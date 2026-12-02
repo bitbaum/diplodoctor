@@ -3,7 +3,9 @@ import {
   appointmentTime,
   itemDate,
   itemTitle,
+  normalizeWhen,
   parseItem,
+  upsertById,
   upcomingAppointments,
   type HealthItem,
 } from "./health-item";
@@ -67,5 +69,56 @@ describe("rows for the records list", () => {
         flagged: 0,
       }),
     ]);
+  });
+});
+
+describe("normalizeWhen", () => {
+  it("cuts seconds and milliseconds, so a datetime-local value is accepted", () => {
+    expect(normalizeWhen("2026-10-05T10:00:00")).toBe("2026-10-05T10:00");
+    expect(normalizeWhen("2026-10-05T10:00:00.000")).toBe("2026-10-05T10:00");
+    expect(normalizeWhen(" 2026-10-05 10:00 ")).toBe("2026-10-05T10:00");
+    expect(appt("a", normalizeWhen("2026-10-05T10:00:00"))).not.toBeNull();
+  });
+
+  it("leaves a day, a minute value and nonsense alone", () => {
+    expect(normalizeWhen("2026-10-05")).toBe("2026-10-05");
+    expect(normalizeWhen("2026-10-05T10:00")).toBe("2026-10-05T10:00");
+    expect(normalizeWhen("tomorrow")).toBe("tomorrow");
+  });
+
+  it("is what the schema needs: seconds alone are refused", () => {
+    expect(
+      parseItem({ ...base, kind: "appointment", title: "x", when: "2026-10-05T10:00:00" }),
+    ).toBeNull();
+  });
+});
+
+describe("upsertById", () => {
+  it("saving the same id twice keeps one record, the later one", () => {
+    const first = appt("i_9", "2026-10-05T10:00");
+    const second = appt("i_9", "2026-10-06T11:30");
+    const once = upsertById([], first);
+    const twice = upsertById(upsertById(once, first), second);
+    expect(once).toHaveLength(1);
+    expect(twice).toEqual([second]);
+  });
+
+  it("puts a new id first and leaves the others", () => {
+    const a = appt("a", "2026-10-05");
+    const b = appt("b", "2026-10-06");
+    expect(upsertById([a], b).map((x) => x.id)).toEqual(["b", "a"]);
+  });
+});
+
+describe("a row", () => {
+  it("carries an appointment's time and none for a day-only one", () => {
+    const rows = toRows([], [appt("a", "2026-10-05T14:30"), appt("b", "2026-10-05")]);
+    expect(rows.find((r) => r.id === "a")).toMatchObject({ date: "2026-10-05", time: "14:30" });
+    expect(rows.find((r) => r.id === "b")?.time).toBeNull();
+  });
+
+  it("gives a medicine without a start no date and no time", () => {
+    const m = parseItem({ ...base, kind: "medication", name: "Metformin" })!;
+    expect(toRows([], [m])[0]).toMatchObject({ date: null, time: null });
   });
 });

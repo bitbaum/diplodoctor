@@ -1,4 +1,4 @@
-import { itemDate, itemTitle, type HealthItem } from "./health-item";
+import { appointmentTime, itemDate, itemTitle, type HealthItem } from "./health-item";
 import { reportDate, type ReportFile } from "./report";
 import { ROUTES } from "./routes";
 
@@ -16,6 +16,8 @@ export type RecordRow = {
   /** Who or where: the lab, the doctor, the dose. */
   detail: string;
   date: string | null;
+  /** HH:MM, for an appointment that has a time; null otherwise. */
+  time: string | null;
   /** Values outside their range, for a report; 0 for everything else. */
   flagged: number;
   href: string;
@@ -30,6 +32,7 @@ export function toRows(reports: ReportFile[], items: HealthItem[]): RecordRow[] 
     title: r.title,
     detail: [r.provider, r.reference].filter(Boolean).join(" · "),
     date: reportDate(r) || null,
+    time: null,
     flagged: r.results.filter((x) => x.flag !== "normal").length,
     href: ROUTES.reportById(r.id),
   }));
@@ -44,6 +47,7 @@ export function toRows(reports: ReportFile[], items: HealthItem[]): RecordRow[] 
           ? (i.who ?? "")
           : "",
     date: itemDate(i) ?? null,
+    time: i.kind === "appointment" ? appointmentTime(i) : null,
     flagged: 0,
     href: `${ROUTES.addRecord}?edit=${i.id}`,
     itemId: i.id,

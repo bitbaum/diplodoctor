@@ -96,3 +96,22 @@ export function upcomingAppointments(items: HealthItem[], today: string): Appoin
 export function appointmentTime(a: Pick<Appointment, "when">): string | null {
   return a.when.length > 10 ? a.when.slice(11, 16) : null;
 }
+
+/**
+ * A date-time as the form's schema takes it: YYYY-MM-DDTHH:mm. Browsers (and
+ * pickers) may hand over seconds ("T10:00:00") or a space; both are cut down
+ * rather than rejected, because nobody chose them. Anything else is returned
+ * trimmed and left for the schema to refuse.
+ */
+export function normalizeWhen(value: string): string {
+  const v = value.trim();
+  const m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?$/.exec(v);
+  return m ? `${m[1]}T${m[2]}` : v;
+}
+
+/** The list with `item` in place of the one with its id, or at the front if new. Saving twice is saving once. */
+export function upsertById<T extends { id: string }>(list: T[], item: T): T[] {
+  return list.some((x) => x.id === item.id)
+    ? list.map((x) => (x.id === item.id ? item : x))
+    : [item, ...list];
+}
