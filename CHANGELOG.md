@@ -4,6 +4,26 @@ What changed for the people who use Diplodoctor, newest first. Every entry
 comes from a change merged into this repository; where there is a number in
 brackets, it is the pull request to read for the detail.
 
+## 2026-12-04 — QA walk: lasting problems, better Find care matches
+
+### Fixed
+
+- **A problem that has lasted weeks is no longer called routine.** If a symptom
+  has lasted two weeks or more and you can no longer do something (grip, walk,
+  lift), or it is not getting better after an injury, the check-in says at
+  least "soon" and points to a GP or a specialist, whatever the model answered.
+- **Find care, hand and bones:** a place needs an orthopaedics, hand-surgery or
+  trauma tag (or such a name); "sport" in a name alone no longer counts, and
+  practices listing many unrelated specialties are out unless one is orthopaedics.
+  Orthopaedics and hand surgery rank above sports medicine.
+- **Find care, GPs:** gynaecology, Spiraldynamik and aesthetic or surgical
+  clinics are no longer shown as GPs; practices tagged only general rank first.
+- **Opening hours in plain words:** "Open 24 hours" and "incl. public holidays"
+  in every language, and hours that cannot be read are hidden, not shown raw.
+- **Find care on a phone:** after a search the results come into view.
+- **Roadmap:** goals show as Now, Next or Later as in ROADMAP.md, with a short
+  lead about what is live.
+
 ## 2026-12-04 — A walk through every page, fixed
 
 ### Fixed

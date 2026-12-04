@@ -3,6 +3,7 @@ import {
   cacheKey,
   fallbackMapUrl,
   overpassQuery,
+  byFit,
   parseOverpass,
   roundCoord,
   type CareRequest,
@@ -269,7 +270,10 @@ export async function searchCare(req: CareRequest, deps: Deps = {}): Promise<Car
     }
     const key = cacheKey(origin.lat, origin.lon, req.radius);
     const pick = (all: Found) =>
-      (req.specialty ? all.filter((p) => p.specialty === req.specialty) : all).slice(0, 40);
+      (req.specialty
+        ? all.filter((p) => p.specialty === req.specialty).toSorted(byFit)
+        : all
+      ).slice(0, 40);
     const cached = areas.get(key);
     if (cached) return { ok: true, result: { origin, places: pick(cached) }, cached: true };
 

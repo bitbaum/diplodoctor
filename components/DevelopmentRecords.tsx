@@ -47,11 +47,15 @@ export async function DevelopmentRecords({
   // The roadmap is read as Now / Next / Later, with a short lead; the changelog is shown as it is.
   const shaped =
     section === "roadmap"
-      ? shapeRoadmap(development, {
-          now: t("stage.now"),
-          next: t("stage.next"),
-          later: t("stage.later"),
-        })
+      ? shapeRoadmap(
+          development,
+          {
+            now: t("stage.now"),
+            next: t("stage.next"),
+            later: t("stage.later"),
+          },
+          t("lead"),
+        )
       : { profile: development, lead: "", rest: "" };
 
   return (

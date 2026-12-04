@@ -59,7 +59,7 @@ describe("a symptom reading", () => {
   });
 
   it("raises the model's urgency from what the person said, and never lowers it", () => {
-    expect(readingFromReply(reply({ urgency: "routine" }), SAID)?.urgency).toBe("routine");
+    expect(readingFromReply(reply({ urgency: "routine" }), SAID)?.urgency).toBe("soon");
     const numb = `${SAID}, and the tip is numb and cold`;
     const raised = readingFromReply(reply({ urgency: "routine", redFlags: [] }), numb);
     expect(raised?.urgency).toBe("emergency");
@@ -193,5 +193,76 @@ describe("checkSymptom over the free chain", () => {
     });
     expect(out).toEqual({ ok: false, error: "busy" });
     expect(Date.now() - started).toBeLessThan(4_000);
+  });
+});
+
+describe("the lasting-problem floor", () => {
+  const WALK = "My index finger has hurt for two months since it was squeezed; I can't grip.";
+  const weak = {
+    urgency: "routine",
+    nextStep: "Mention it at your next appointment.",
+    redFlags: [],
+  };
+
+  it("raises the walk prompt to soon with a GP-or-specialist step, whatever the model says", () => {
+    for (const said of [
+      WALK,
+      SAID,
+      "two months since it was squeezed, can't grip or unscrew caps, not hot, not improving",
+    ]) {
+      const r = readingFromReply(reply(weak), said);
+      expect(r?.urgency).toBe("soon");
+      expect(r?.nextStep).toMatch(/GP or a specialist/);
+    }
+  });
+
+  it("does not need the model's fields: the words alone do it", () => {
+    const r = readingFromReply(
+      reply({ ...weak, duration: null, mechanism: null, functionLost: [] }),
+      WALK,
+    );
+    expect(r?.urgency).toBe("soon");
+  });
+
+  it("localises the step", () => {
+    const r = readingFromReply(
+      reply(weak),
+      "Mein Finger tut seit zwei Monaten weh, ich kann nicht greifen",
+      "de",
+    );
+    expect(r?.urgency).toBe("soon");
+    expect(r?.nextStep).toMatch(/Hausärztin/);
+  });
+
+  it("leaves an emergency an emergency, with the emergency step", () => {
+    const r = readingFromReply(reply({ urgency: "emergency" }), WALK);
+    expect(r?.urgency).toBe("emergency");
+    expect(r?.nextStep).toBe(EMERGENCY_GUIDANCE.en.nextStep);
+  });
+
+  it("lets a short, improving bruise stay routine", () => {
+    const r = readingFromReply(
+      reply({ ...weak, duration: "3 days", mechanism: "bumped", functionLost: [] }),
+      "I bumped my arm three days ago, there is a small bruise and it is getting better",
+    );
+    expect(r?.urgency).toBe("routine");
+  });
+
+  it("lets a three-week problem with no lost function and no injury stay routine", () => {
+    const r = readingFromReply(
+      reply({ ...weak, duration: "3 weeks", mechanism: null, functionLost: [] }),
+      "My knee has ached for three weeks, mostly in the evening",
+    );
+    expect(r?.urgency).toBe("routine");
+  });
+
+  it("uses the onset date against today", () => {
+    const r = readingFromReply(
+      reply({ ...weak, onset: "2026-09-01", duration: null, functionLost: ["walk"] }),
+      "it hurts",
+      "en",
+      "2026-12-04",
+    );
+    expect(r?.urgency).toBe("soon");
   });
 });

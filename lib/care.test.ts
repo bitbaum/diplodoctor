@@ -12,6 +12,7 @@ import {
   safeWebsite,
   specialtyForSymptom,
   specialtyOf,
+  formatOpeningHours,
 } from "./care";
 import { resetCareState, searchCare } from "./care-server";
 
@@ -261,14 +262,12 @@ describe("hand and bones matching", () => {
   });
 
   it("includes untagged doctors by name", () => {
-    for (const name of [
-      "Handzentrum Muster",
-      "Ortho Example",
-      "Sportarzt Beispiel",
-      "Unfallpraxis",
-      "Trauma Sample",
-    ])
+    for (const name of ["Handzentrum Muster", "Ortho Example", "Unfallpraxis", "Trauma Sample"])
       expect(specialtyOf(doctor(name)), name).toBe("hand");
+  });
+
+  it("does not take a name with only 'sport' for hand and bones", () => {
+    expect(specialtyOf(doctor("Sportarzt Beispiel"))).toBe("other");
   });
 
   it("excludes dermatology, neurosurgery and radiology", () => {
@@ -302,8 +301,8 @@ describe("filtering a fixture by specialty", () => {
   };
   it("keeps the GPs and drops the eye and foot practices", () => {
     expect(parseOverpass(fixture, ORIGIN, "gp").map((p) => p.name)).toEqual([
-      "Praxis Muster",
       "Praxis Beispiel",
+      "Praxis Muster",
     ]);
   });
   it("keeps hand and bones apart from dermatology", () => {
@@ -420,5 +419,124 @@ describe("searchCare", () => {
       sleep: async (ms) => void waits.push(ms),
     });
     expect(out.ok && out.result.origin).toMatchObject({ lat: 48.86, lon: 2.35 });
+  });
+});
+
+describe("mixed specialties, rank and exclusions", () => {
+  const at = (id: number, name: string, spec: string | undefined, lon: number) => ({
+    type: "node",
+    id,
+    lat: 47.37,
+    lon,
+    tags: doctor(name, spec),
+  });
+
+  it("keeps a many-specialty place without ortho or hand out of hand, and one with ortho in", () => {
+    const mixed = "allergology;general;dermatology;gynaecology";
+    expect(specialtyOf(doctor("Praxisgemeinschaft Beispiel", mixed))).not.toBe("hand");
+    expect(specialtyOf(doctor("Praxisgemeinschaft Beispiel", `${mixed};sports_medicine`))).not.toBe(
+      "hand",
+    );
+    expect(specialtyOf(doctor("Ärzte Beispiel", `${mixed};orthopaedics`))).toBe("hand");
+    expect(specialtyOf(doctor("Ärzte Beispiel", "general;dermatology;hand_surgery"))).toBe("hand");
+  });
+
+  it("shows a fifth tag, so a match on it is visible", () => {
+    const [p] = parseOverpass(
+      { elements: [at(1, "Ärzte Beispiel", "a;b;c;d;orthopaedics", 8.54)] },
+      ORIGIN,
+    );
+    expect(p?.specialities).toContain("orthopaedics");
+  });
+
+  it("ranks orthopaedics and hand surgery above mixed, then sports medicine, then distance", () => {
+    const json = {
+      elements: [
+        at(1, "Sport Beispiel", "sports_medicine", 8.5401),
+        at(2, "Ärzte Beispiel", "general;dermatology;orthopaedics", 8.5402),
+        at(3, "Ortho Far", "orthopaedics", 8.56),
+        at(4, "Hand Far", "hand_surgery", 8.57),
+      ],
+    };
+    const names = parseOverpass(json, ORIGIN, "hand").map((p) => p.name);
+    expect(names).toEqual(["Ortho Far", "Hand Far", "Ärzte Beispiel", "Sport Beispiel"]);
+  });
+
+  it("keeps Spiraldynamik, gynaecology and aesthetic or surgical clinics out of GP", () => {
+    for (const name of [
+      "Spiraldynamik Med Center",
+      "Sihlmed Gynäkologie",
+      "Frauenarztpraxis Beispiel",
+      "Clinic Utoquai",
+      "Beispiel Klinik für Plastische Chirurgie",
+      "Aesthetic Clinic Example",
+    ]) {
+      expect(specialtyOf(doctor(name)), name).not.toBe("gp");
+      expect(specialtyOf(doctor(name, "general")), `${name} (general)`).not.toBe("gp");
+    }
+    expect(specialtyOf(doctor("StockerDocs"))).toBe("gp");
+    expect(specialtyOf(doctor("Praxisklinik Urania"))).toBe("gp");
+    expect(specialtyOf(doctor("Arzthaus Beispiel"))).toBe("gp");
+  });
+
+  it("ranks tagged-only-general above multi-specialty GPs, then by distance", () => {
+    const json = {
+      elements: [
+        at(1, "Multi Near", "general;allergology;dermatology", 8.5401),
+        at(2, "StockerDocs", undefined, 8.545),
+        at(3, "General Far", "general", 8.56),
+      ],
+    };
+    const names = parseOverpass(json, ORIGIN, "gp").map((p) => p.name);
+    expect(names).toEqual(["General Far", "StockerDocs", "Multi Near"]);
+  });
+});
+
+describe("opening hours in plain words", () => {
+  it("says open 24 hours for 24/7 and every day 00:00-24:00, with or without PH", () => {
+    for (const raw of [
+      "24/7",
+      "Mo-Su 00:00-24:00",
+      "PH,Mo-Su 00:00-24:00",
+      "PH, Mo-Su 00:00-24:00",
+    ])
+      expect(formatOpeningHours(raw), raw).toBe("Open 24 hours");
+    expect(formatOpeningHours("Mo-Fr 00:00-24:00; Sa 00:00-24:00; Su 00:00-24:00")).toBe(
+      "Open 24 hours",
+    );
+  });
+
+  it("keeps simple ranges readable and never shows PH raw", () => {
+    expect(formatOpeningHours("Mo-Fr 08:00-18:00")).toBe("Mo-Fr 08:00-18:00");
+    expect(formatOpeningHours("Mo-Fr 08:00-12:00,14:00-18:00; Sa 09:00-12:00")).toBe(
+      "Mo-Fr 08:00-12:00, 14:00-18:00; Sa 09:00-12:00",
+    );
+    expect(formatOpeningHours("PH,Mo-Fr 08:00-18:00")).toBe(
+      "Mo-Fr 08:00-18:00 (incl. public holidays)",
+    );
+    expect(formatOpeningHours("PH,Mo-Fr 08:00-18:00")).not.toMatch(/PH,/);
+  });
+
+  it("hides what it cannot read", () => {
+    for (const raw of ["sunrise-sunset", 'Mo-Fr 08:00-18:00 open "by appointment"', "", undefined])
+      expect(formatOpeningHours(raw as string | undefined)).toBeUndefined();
+  });
+
+  it("puts clean hours on the place and nothing raw", () => {
+    const el = (hours: string) => ({
+      elements: [
+        {
+          type: "node",
+          id: 1,
+          lat: 47.37,
+          lon: 8.54,
+          tags: { ...doctor("Praxis X"), opening_hours: hours },
+        },
+      ],
+    });
+    expect(parseOverpass(el("PH,Mo-Su 00:00-24:00"), ORIGIN)[0]).toMatchObject({
+      openingHours: "24/7",
+    });
+    expect(parseOverpass(el("weird stuff"), ORIGIN)[0]?.openingHours).toBeUndefined();
   });
 });
