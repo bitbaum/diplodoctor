@@ -1,6 +1,13 @@
 import type { DevelopmentProfile } from "@bitbaum/bip-kit";
 import { describe, expect, it } from "vitest";
-import { shapeRoadmap, splitSentences, stageOf, stageOverride } from "./roadmap-view";
+import {
+  parseRoadmapMd,
+  shapeRoadmap,
+  splitSentences,
+  stageOf,
+  stageOverride,
+} from "./roadmap-view";
+import { readFileSync } from "node:fs";
 
 const LABELS = { now: "Now", next: "Next", later: "Later" };
 
@@ -87,5 +94,102 @@ describe("roadmap view", () => {
     expect(shaped.lead).toBe("Live today.");
     expect(shaped.rest).toBe("");
     expect(stageOverride({ title: "x", source: "ROADMAP.md#core" })).toBe("next");
+  });
+
+  const MD = `# Roadmap
+
+Prose.
+
+## Now
+
+### Find care {#care}
+
+- [x] Search
+- [ ] More
+
+## Next
+
+### A care-home round {#round}
+
+- [ ] Pick a resident
+
+### Measurement import {#import}
+
+- [ ] Import a CSV
+
+### A doctor finder by insurance and cost {#finder}
+
+- [ ] Filter by model
+
+## Later
+
+- [ ] Care abroad
+- [ ] The EPD
+`;
+  const stale = (): DevelopmentProfile => ({
+    slug: "x",
+    name: "Example",
+    what: "A. B.",
+    roadmap: ["Vita portal", "Diplodoc engine", "compliance engine"].map((title) => ({
+      title,
+      status: "active",
+      progress: 0,
+      targetDate: null,
+      milestones: [],
+      source: null,
+    })),
+    changelog: [],
+  });
+
+  it("parses ROADMAP.md into goals with a stage, an id and milestones", () => {
+    const goals = parseRoadmapMd(MD);
+    expect(goals.map((g) => [g.id, g.stage])).toEqual([
+      ["care", "now"],
+      ["round", "next"],
+      ["import", "next"],
+      ["finder", "next"],
+      [null, "later"],
+      [null, "later"],
+    ]);
+    expect(goals[0]?.title).toBe("Find care");
+    expect(goals[0]?.milestones).toEqual([
+      { title: "Search", done: true },
+      { title: "More", done: false },
+    ]);
+  });
+
+  it("renders Now, Next and Later from ROADMAP.md when the map lacks its ids", () => {
+    const out = shapeRoadmap(stale(), LABELS, "Lead.", MD);
+    const stages = new Set(out.profile?.roadmap.map((g) => g.status));
+    expect(stages).toEqual(new Set(["Now", "Next", "Later"]));
+    expect(out.profile?.roadmap.filter((g) => g.status === "Next").map((g) => g.title)).toEqual([
+      "A care-home round",
+      "Measurement import",
+      "A doctor finder by insurance and cost",
+    ]);
+  });
+
+  it("keeps the map as the source when it carries ROADMAP.md ids", () => {
+    const p = stale();
+    p.roadmap.push({ ...p.roadmap[0]!, title: "Find care", source: "ROADMAP.md#care" });
+    const out = shapeRoadmap(p, LABELS, "Lead.", MD);
+    expect(out.profile?.roadmap).toHaveLength(4);
+  });
+
+  it("falls back to the map without the file", () => {
+    expect(shapeRoadmap(stale(), LABELS, "Lead.", null).profile?.roadmap).toHaveLength(3);
+  });
+
+  it("the real ROADMAP.md has all three stages, with the finder and import under Next", () => {
+    const goals = parseRoadmapMd(readFileSync("ROADMAP.md", "utf8"));
+    for (const stage of ["now", "next", "later"])
+      expect(
+        goals.some((g) => g.stage === stage),
+        stage,
+      ).toBe(true);
+    for (const id of ["round", "import", "finder"])
+      expect(goals.find((g) => g.id === id)?.stage, id).toBe("next");
+    for (const g of goals.filter((x) => x.id))
+      expect(stageOverride({ title: g.title, source: `ROADMAP.md#${g.id}` }), g.id!).toBe(g.stage);
   });
 });

@@ -1054,6 +1054,8 @@
       "other": "Andere"
     },
     "results": "{count, plural, one {# Ort in der Nähe} other {# Orte in der Nähe}}",
+    "groupSpecialist": "Hand- und Knochenspezialisten",
+    "groupAlso": "Bietet auch Orthopädie an",
     "none": "Hier nichts gefunden. Versuchen Sie einen grösseren Umkreis.",
     "wider": "{km} km durchsuchen",
     "coverage": "Fragen Sie Ihre Versicherung nach der Kostenübernahme.",

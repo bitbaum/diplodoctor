@@ -31,6 +31,8 @@ export const CareRequestSchema = z
   .refine((r) => (r.lat !== undefined && r.lon !== undefined) || r.q !== undefined);
 export type CareRequest = z.output<typeof CareRequestSchema>;
 
+export type PlaceGroup = "specialist" | "also";
+
 export type Place = {
   id: string;
   name: string;
@@ -47,8 +49,12 @@ export type Place = {
   openingHours?: string;
   /** The hours also hold on public holidays (OSM "PH"), when that adds meaning. */
   hoursHolidays?: boolean;
-  /** Rank within its specialty, 0 first: see rankTier. Sorting only; not shown. */
-  tier?: number;
+  /**
+   * Hand and bones only: "specialist" is a place whose main work is orthopaedics,
+   * hand surgery or trauma; "also" is a mixed practice that offers orthopaedics
+   * among several other specialties, or sports medicine. Specialists list first.
+   */
+  group?: PlaceGroup;
 };
 
 export type CareResult = {
@@ -131,22 +137,22 @@ const NOT_GP_NAME =
  * "klinik": a Praxisklinik or Arzthaus stays.
  */
 const NOT_GP_ALWAYS_NAME =
-  /gyn|\bfrauen(?!feld)|spiraldynami|aesthet|asthet|\bplast|chirurg|\bsurg|utoquai/;
+  /gyn|\bfrauen(?!feld)|spiraldynami|aesthet|asthet|\bplast|chirurg|\bsurg|utoquai|praenatal|pranatal|prenatal/;
 const PAEDIATRIC_NAME = /kinder|paediatr|pediatr/;
 const PAEDIATRIC_TAGS = /paediatr|pediatr/;
 
-/** Where a place falls: one of our five filters, and its rank within it (0 is best). */
-export type Classified = { specialty: Specialty; tier: number };
+/** Where a place falls: one of our five filters and, for hand and bones, its group. */
+export type Classified = { specialty: Specialty; group?: PlaceGroup };
 
 /**
  * Which of our five filters a mapped place falls under, and how directly it
  * fits. `wanted` only matters for paediatrics: children's doctors are kept out
  * of "GP" unless the person asked for them.
  *
- * Tiers. Hand: 0 a dedicated orthopaedics, hand-surgery or trauma place (or
- * one named so and untagged); 1 one with such a tag among unrelated ones; 2
- * sports medicine only. GP: 0 tagged only general; 1 untagged; 2 several
- * specialties.
+ * Groups (hand only). "specialist": orthopaedics, hand surgery or trauma is the
+ * first or the only specialty beside related ones, or an untagged place named
+ * so. "also": such a tag among three or more unrelated specialties, or sports
+ * medicine. GP has no groups: it is plain distance order.
  */
 export function classify(tags: Tags, wanted?: Specialty | "paediatrics"): Classified {
   const kind = tags.healthcare ?? tags.amenity ?? "";
@@ -157,7 +163,10 @@ export function classify(tags: Tags, wanted?: Specialty | "paediatrics"): Classi
     .filter(Boolean);
   const name = foldName(tags.name ?? "");
   const isDoctor = kind === "doctor" || tags.amenity === "doctors";
-  const as = (specialty: Specialty, tier = 0): Classified => ({ specialty, tier });
+  const as = (specialty: Specialty, group?: PlaceGroup): Classified => ({
+    specialty,
+    ...(group ? { group } : {}),
+  });
   if (kind === "pharmacy" || tags.amenity === "pharmacy") return as("pharmacy");
   if (kind === "hospital" || tags.amenity === "hospital" || tags.emergency === "yes")
     return as("emergency");
@@ -165,31 +174,32 @@ export function classify(tags: Tags, wanted?: Specialty | "paediatrics"): Classi
   const usable = tokens.filter((t) => !NOT_HAND_TAGS.test(t));
   const strong = usable.filter((t) => HAND_STRONG_TAGS.test(t));
   if (strong.length > 0) {
-    const mixed = tokens.some(
+    const others = tokens.filter(
       (t) => !HAND_STRONG_TAGS.test(t) && !HAND_SPORT_TAGS.test(t) && !HAND_RELATED_TAGS.test(t),
     );
-    return as("hand", mixed ? 1 : 0);
+    const primary = HAND_STRONG_TAGS.test(tokens[0]!) && !NOT_HAND_TAGS.test(tokens[0]!);
+    return as("hand", others.length >= 3 && !primary ? "also" : "specialist");
   }
   // Sports medicine qualifies on its own (or beside general medicine), not among unrelated specialties.
   if (
     usable.some((t) => HAND_SPORT_TAGS.test(t)) &&
     tokens.every((t) => HAND_SPORT_TAGS.test(t) || HAND_RELATED_TAGS.test(t) || GP_TAGS.test(t))
   )
-    return as("hand", 2);
+    return as("hand", "also");
   if (tokens.some((t) => GP_TAGS.test(t))) {
     if (NOT_GP_ALWAYS_NAME.test(name)) return as("other");
-    return as("gp", tokens.every((t) => GP_TAGS.test(t)) ? 0 : 2);
+    return as("gp");
   }
   if (tokens.some((t) => PAEDIATRIC_TAGS.test(t)))
     return as(wanted === "paediatrics" ? "gp" : "other");
   if (tokens.length === 0 && isDoctor) {
     if (HAND_NAME.test(name) && !NOT_HAND_NAME.test(name) && !THERAPY_ONLY_NAME.test(name))
-      return as("hand");
-    if (PAEDIATRIC_NAME.test(name) && wanted === "paediatrics") return as("gp", 1);
+      return as("hand", "specialist");
+    if (PAEDIATRIC_NAME.test(name) && wanted === "paediatrics") return as("gp");
     if (NOT_GP_NAME.test(name) || NOT_GP_ALWAYS_NAME.test(name) || THERAPY_ONLY_NAME.test(name))
       return as("other");
     // An untagged doctor's practice is, in practice, a GP.
-    return as("gp", 1);
+    return as("gp");
   }
   return as("other");
 }
@@ -198,11 +208,16 @@ export function specialtyOf(tags: Tags, wanted?: Specialty | "paediatrics"): Spe
   return classify(tags, wanted).specialty;
 }
 
-/** Best fit first within a kind of care, then the nearest. */
+const GROUP_RANK: Record<PlaceGroup, number> = { specialist: 0, also: 1 };
+
+/**
+ * Within a kind of care: hand and bones lists its specialists before the
+ * mixed practices, each nearest first; everything else, GP included, is plain
+ * distance order.
+ */
 export function byFit(a: Place, b: Place): number {
-  return (
-    (a.tier ?? 0) - (b.tier ?? 0) || a.distanceKm - b.distanceKm || a.name.localeCompare(b.name)
-  );
+  const rank = (p: Place) => (p.group ? GROUP_RANK[p.group] : 0);
+  return rank(a) - rank(b) || a.distanceKm - b.distanceKm || a.name.localeCompare(b.name);
 }
 
 const DAY = "(?:Mo|Tu|We|Th|Fr|Sa|Su)";
@@ -327,7 +342,7 @@ export function parseOverpass(
     const lat = el.lat ?? el.center?.lat;
     const lon = el.lon ?? el.center?.lon;
     if (!name || typeof lat !== "number" || typeof lon !== "number") continue;
-    const { specialty: kind, tier } = classify(tags);
+    const { specialty: kind, group } = classify(tags);
     if (specialty && kind !== specialty) continue;
     const id = `${el.type ?? "n"}${el.id ?? `${lat},${lon}`}`;
     if (seen.has(id)) continue;
@@ -348,7 +363,7 @@ export function parseOverpass(
       phone: safePhone(tags.phone ?? tags["contact:phone"]),
       website: safeWebsite(tags.website ?? tags["contact:website"]),
       ...hoursOf(tags.opening_hours),
-      tier,
+      ...(group ? { group } : {}),
     });
   }
   return places.toSorted(specialty ? byFit : byDistance);

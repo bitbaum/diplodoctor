@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { btnPrimary, btnQuiet, chip, field, lead, link, pageTitle, shell } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import {
@@ -314,9 +314,26 @@ export default function CarePage() {
               <p className="mt-2 text-fg-secondary">{t("none")}</p>
             ) : (
               <ul className="mt-4 grid gap-3">
-                {result.places.map((p) => (
-                  <PlaceCard key={p.id} place={p} km={km.format(p.distanceKm)} />
-                ))}
+                {result.places.map((p, i) => {
+                  // Headings only in a hand-and-bones list; "All" is plain distance order.
+                  const group = result.places.every((x) => x.specialty === "hand")
+                    ? p.group
+                    : undefined;
+                  const heading = group && group !== result.places[i - 1]?.group;
+                  return (
+                    <Fragment key={p.id}>
+                      {heading && (
+                        <li
+                          role="presentation"
+                          className="mt-2 text-sm font-semibold uppercase tracking-wide text-fg-secondary first:mt-0"
+                        >
+                          {t(group === "also" ? "groupAlso" : "groupSpecialist")}
+                        </li>
+                      )}
+                      <PlaceCard place={p} km={km.format(p.distanceKm)} />
+                    </Fragment>
+                  );
+                })}
               </ul>
             )}
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">

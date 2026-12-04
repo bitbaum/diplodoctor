@@ -33,7 +33,7 @@ const BUDGETS: Record<string, number> = {
   // The result, around the values themselves.
   Report: 350,
   // Find care: a search, a filter and two honest "coming" cards.
-  Care: 220,
+  Care: 230,
   Measure: 140,
   Profile: 110,
   Platform: 700,

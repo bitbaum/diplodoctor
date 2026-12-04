@@ -1054,6 +1054,8 @@
       "other": "Other"
     },
     "results": "{count, plural, one {# place nearby} other {# places nearby}}",
+    "groupSpecialist": "Hand and bone specialists",
+    "groupAlso": "Also offers orthopaedics",
     "none": "Nothing found here. Try a wider area.",
     "wider": "Search {km} km",
     "coverage": "Check coverage with your insurer.",

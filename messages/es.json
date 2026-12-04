@@ -1054,6 +1054,8 @@
       "other": "Otro"
     },
     "results": "{count, plural, one {# lugar cercano} other {# lugares cercanos}}",
+    "groupSpecialist": "Especialistas en mano y huesos",
+    "groupAlso": "También ofrece ortopedia",
     "none": "No se encontró nada aquí. Pruebe una zona más amplia.",
     "wider": "Buscar a {km} km",
     "coverage": "Compruebe la cobertura con su aseguradora.",

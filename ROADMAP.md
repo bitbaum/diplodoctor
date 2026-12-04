@@ -119,6 +119,18 @@ A round of vitals through a home, on made-up residents only, with a file to take
 - [ ] An end-of-round CSV export (PDF after)
 - [ ] Synthetic residents in a clearly labelled demo; nothing near real residents without an explicit yes and a legal review
 
+### Measurement import {#import}
+
+- [ ] Bring measurements in from a file (CSV from a meter, a spreadsheet) instead of typing each one, with a preview before anything is saved
+- [ ] Say what was read, what was skipped and why; the person decides what lands in the file
+
+### A doctor finder by insurance and cost {#finder}
+
+Find care today shows who is near. The next step is who is near AND fits your cover.
+
+- [ ] Filter Find care by the insurance model on your profile (family doctor, HMO, Telmed) and by whether a practice takes new patients
+- [ ] What a visit may cost you (franchise, retention), explained in plain words and labelled as an estimate
+
 ### Practices and clinics {#clinics}
 
 - [ ] A patient hands a practice their file by choice, anonymised until they decide otherwise

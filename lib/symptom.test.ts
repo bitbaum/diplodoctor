@@ -234,6 +234,35 @@ describe("the lasting-problem floor", () => {
     expect(r?.nextStep).toMatch(/Hausärztin/);
   });
 
+  it("gives a model step that names a doctor but not when the timing, once", () => {
+    const soon = { urgency: "soon", redFlags: [] };
+    const r = readingFromReply(
+      reply({ ...soon, nextStep: "Schedule an appointment with a GP or hand specialist" }),
+      WALK,
+    );
+    expect(r?.urgency).toBe("soon");
+    expect(r?.nextStep).toBe(
+      "Schedule an appointment with a GP or hand specialist in the next few days.",
+    );
+    const again = readingFromReply(
+      reply({ ...soon, nextStep: "See a GP in the next few days." }),
+      WALK,
+    );
+    expect(again?.nextStep).toBe("See a GP in the next few days.");
+    expect(again?.nextStep.match(/next few days/g)).toHaveLength(1);
+    const de = readingFromReply(
+      reply({ ...soon, nextStep: "Gehen Sie zum Hausarzt." }),
+      "Mein Finger tut seit zwei Monaten weh, ich kann nicht greifen",
+      "de",
+    );
+    expect(de?.nextStep).toBe("Gehen Sie zum Hausarzt in den nächsten Tagen.");
+  });
+
+  it("always carries the timing when the floor raises, in every language", () => {
+    const r = readingFromReply(reply({ ...weak }), WALK);
+    expect(r?.nextStep).toMatch(/next few days/);
+  });
+
   it("leaves an emergency an emergency, with the emergency step", () => {
     const r = readingFromReply(reply({ urgency: "emergency" }), WALK);
     expect(r?.urgency).toBe("emergency");

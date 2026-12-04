@@ -14,12 +14,7 @@ import { SIDES, URGENCIES, type Urgency } from "./health-item";
 import { applyFloor, findRedFlags, mergeFlags, type FlagState } from "./red-flags";
 import { localeEnglishNames } from "@/i18n/routing";
 import { EMERGENCY_GUIDANCE, emergencyOnly } from "./emergency";
-import {
-  applyLastingFloor,
-  LASTING_NEXT_STEP,
-  lastingFloorApplies,
-  namesDoctor,
-} from "./lasting-floor";
+import { applyLastingFloor, lastingNextStep, lastingFloorApplies } from "./lasting-floor";
 import { SITE } from "./site";
 
 /**
@@ -181,13 +176,9 @@ export function readingFromReply(
     today,
   };
   const urgency = applyLastingFloor(applyFloor(r.urgency, redFlags), lasting);
-  // Lasting problem: the next step is a GP or specialist, unless the model's own already is
-  // one and it is not the weak "routine" kind of answer. Emergency text is replaced by emergencyOnly.
+  // Lasting problem: the next step is a GP or specialist and always says when.
   const raised = lastingFloorApplies(lasting) && urgency === "soon";
-  const nextStep =
-    raised && (r.urgency === "routine" || !namesDoctor(r.nextStep))
-      ? LASTING_NEXT_STEP[locale]
-      : r.nextStep;
+  const nextStep = raised ? lastingNextStep(r.nextStep, r.urgency, locale) : r.nextStep;
   return emergencyOnly({ ...r, redFlags, urgency, nextStep }, locale);
 }
 
