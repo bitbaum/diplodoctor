@@ -21,7 +21,7 @@ function words(tree: string | Tree): number {
 
 const BUDGETS: Record<string, number> = {
   // What a first visit reads. One screen of essentials and a few lines more.
-  Home: 240,
+  Home: 140,
   // The page people return to, and the list behind it: short by construction.
   Today: 90,
   Records: 110,
@@ -32,8 +32,10 @@ const BUDGETS: Record<string, number> = {
   NewReport: 380,
   // The result, around the values themselves.
   Report: 350,
-  // Explains a choice; reference rather than landing.
-  People: 400,
+  // Find care: a search, a filter and two honest "coming" cards.
+  Care: 220,
+  Measure: 140,
+  Profile: 110,
   Platform: 700,
   Security: 480,
 };

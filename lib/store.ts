@@ -4,6 +4,8 @@ import { useSyncExternalStore } from "react";
 import { isByokConfig, type ByokConfig } from "@bitbaum/ai-kit/byok";
 import { parseItem, upsertById, type HealthItem } from "./health-item";
 import { parseReport, type ReportFile } from "./report";
+import { parseProfile, type Profile } from "./profile";
+import { SCHEDULES, type Schedule } from "./measurement";
 
 /**
  * Things kept in THIS BROWSER and nowhere else: the reports, and the reader's
@@ -161,6 +163,37 @@ const ownWords = createBrowserStore<string[]>("diplodoctor.hide.v1", NO_WORDS, (
 
 export const useOwnWords = ownWords.use;
 export const saveOwnWords = (words: string[]) => ownWords.write(words.length ? words : NO_WORDS);
+
+/** The local profile (lib/profile.ts). Not part of the synced file: it stays on this device. */
+const NO_PROFILE: Profile = {};
+const profile = createBrowserStore<Profile>("diplodoctor.profile.v1", NO_PROFILE, parseProfile);
+export const useProfile = profile.use;
+export function saveProfile(next: Profile) {
+  profile.write(Object.keys(next).length ? next : NO_PROFILE);
+}
+
+/** How often each measurement should be logged, by measurement key. Local, no push. */
+const NO_REMINDERS: Record<string, Schedule> = {};
+const reminders = createBrowserStore<Record<string, Schedule>>(
+  "diplodoctor.reminders.v1",
+  NO_REMINDERS,
+  (raw) =>
+    raw && typeof raw === "object" && !Array.isArray(raw)
+      ? Object.fromEntries(
+          Object.entries(raw as Record<string, unknown>).filter(
+            (e): e is [string, Schedule] =>
+              typeof e[1] === "string" && (SCHEDULES as readonly string[]).includes(e[1]),
+          ),
+        )
+      : NO_REMINDERS,
+);
+export const useReminders = reminders.use;
+export function saveReminder(key: string, schedule: Schedule) {
+  const next = { ...reminders.read() };
+  if (schedule === "none") delete next[key];
+  else next[key] = schedule;
+  reminders.write(Object.keys(next).length ? next : NO_REMINDERS);
+}
 
 /** Today as YYYY-MM-DD on the client, null while server-rendering. */
 export function useToday(): string | null {

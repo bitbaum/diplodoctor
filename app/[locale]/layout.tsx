@@ -63,7 +63,7 @@ export default async function LocaleLayout({
   return (
     // The class is set before paint by THEME_BOOT, so React must not insist on
     // the server's. Light is the default; dark follows the device or the toggle.
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning data-fc-place="bottom-left">
       <head>
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>
@@ -88,6 +88,7 @@ export default async function LocaleLayout({
             strategy="afterInteractive"
             nonce={nonce}
             data-fc-project={process.env.NEXT_PUBLIC_FC_WIDGET_TOKEN}
+            data-fc-bottom="72"
           />
         )}
       </body>

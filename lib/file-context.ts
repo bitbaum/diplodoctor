@@ -1,5 +1,7 @@
 import { itemDate, itemTitle, type HealthItem } from "./health-item";
 import { reportDate, type ReportFile } from "./report";
+import { latestByType, measurementContext } from "./measurement";
+import { profileContext, type Profile } from "./profile";
 
 /**
  * A person's file as plain text for a model to answer from. It is built in the
@@ -36,12 +38,32 @@ function itemLine(i: HealthItem): string {
     return `- ${i.when.replace("T", " ")}: ${i.title}${i.who ? ` (${i.who})` : ""}`;
   if (i.kind === "symptom")
     return `- ${i.date}: ${[itemTitle(i), i.mechanism && `after: ${i.mechanism}`, i.functionLost.length > 0 && `cannot: ${i.functionLost.join(", ")}`, `how soon: ${i.urgency}`].filter(Boolean).join("; ")}`;
+  if (i.kind === "measurement") return "";
   return `- ${itemDate(i) ?? ""}: ${i.text.replace(/\s+/g, " ")}`;
 }
 
-export function buildFileContext(reports: ReportFile[], items: HealthItem[]): string {
+/** Profile facts and the latest measurements, short enough to ride along with any question. */
+export function personalContext(items: HealthItem[], profile: Profile = {}): string {
+  const weight = latestByType(items).find((l) => l.item.mtype === "weight")?.item.value;
+  const about = profileContext(profile, weight);
+  const measures = measurementContext(items);
+  return [
+    about.length ? ["ABOUT THE PERSON", ...about].join("\n") : "",
+    measures.length ? ["MEASUREMENTS (latest, with trend)", ...measures].join("\n") : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+export function buildFileContext(
+  reports: ReportFile[],
+  items: HealthItem[],
+  profile: Profile = {},
+): string {
   const newest = reports.toSorted((a, b) => reportDate(b).localeCompare(reportDate(a)));
   const sections: string[] = [];
+  const personal = personalContext(items, profile);
+  if (personal) sections.push(personal);
   const meds = items.filter((i) => i.kind === "medication");
   const appts = items.filter((i) => i.kind === "appointment");
   const notes = items.filter((i) => i.kind === "note");

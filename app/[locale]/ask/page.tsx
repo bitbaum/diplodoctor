@@ -10,16 +10,22 @@ import {
 import "@bitbaum/chatkit/styles.css";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
-import { btnPrimary, btnQuiet, card, link, shell } from "@/components/ui";
+import { btnPrimary, btnQuiet, link, pageTitle, shell, soft } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { buildFileContext } from "@/lib/file-context";
 import { findRedFlags } from "@/lib/red-flags";
 import { applyRedactions, assignTokens, findPersonalData, restore } from "@/lib/redact";
 import { API, ROUTES } from "@/lib/routes";
 import { SITE } from "@/lib/site";
-import { useHydrated, useItems, useOwnModel, useOwnWords, useReports } from "@/lib/store";
+import {
+  useHydrated,
+  useItems,
+  useOwnModel,
+  useOwnWords,
+  useProfile,
+  useReports,
+} from "@/lib/store";
 
-const ERRORS = new Set(["not_configured", "busy"]);
 /** Words that make a message a symptom; only decides whether to offer the check-in. */
 const SYMPTOM_WORDS =
   /\b(hurts?|pain(?:ful)?|aches?|aching|swollen|swelling|sore|dizzy|nausea|rash|itch\w*|cough\w*|symptoms?)\b|schmerz|weh\b|tut weh|geschwollen|schwindel|übel|ausschlag|juck|husten|douleur|dolor|dolore|mal de/i;
@@ -42,6 +48,7 @@ export default function AskPage() {
   const items = useItems();
   const ownModel = useOwnModel();
   const ownWords = useOwnWords();
+  const profile = useProfile();
   const hydrated = useHydrated();
   const [messages, setMessages] = useState<ChatMessageData[]>([]);
   const [sending, setSending] = useState(false);
@@ -57,7 +64,7 @@ export default function AskPage() {
 
   async function ask(history: ChatMessageData[]): Promise<ChatMessageData> {
     const id = `a${++counter.current}`;
-    const raw = buildFileContext(reports, items);
+    const raw = buildFileContext(reports, items, profile);
     const typed = history.map((m) => m.content).join("\n");
     // One set of placeholders for the file AND the questions, so a name typed
     // in a question is hidden the same way as the one in a report.
@@ -79,8 +86,8 @@ export default function AskPage() {
         }),
       });
       if (!res.ok) {
-        const code = ((await res.json().catch(() => ({}))) as { error?: string }).error ?? "";
-        const key = res.status === 429 ? "rate" : ERRORS.has(code) ? code : "generic";
+        // Rate limits wait; everything else is "our side", and Retry resends the same question.
+        const key = res.status === 429 ? "rate" : "server";
         return { id, role: "assistant", content: t(`errors.${key}`), failed: true };
       }
       // The server has already taken the replies block out of the text; a
@@ -95,7 +102,7 @@ export default function AskPage() {
     } catch (error) {
       if ((error as Error).name === "AbortError")
         return { id, role: "assistant", content: "", failed: true };
-      return { id, role: "assistant", content: t("errors.generic"), failed: true };
+      return { id, role: "assistant", content: t("errors.server"), failed: true };
     }
   }
 
@@ -122,11 +129,11 @@ export default function AskPage() {
 
   if (hydrated && empty) {
     return (
-      <main className={`${shell} py-10 sm:py-14`}>
-        <h1 className="headline text-4xl sm:text-5xl">{t("title")}</h1>
+      <main className={`${shell} py-8 sm:py-12`}>
+        <h1 className={pageTitle}>{t("title")}</h1>
         <p className="mt-2 text-sm text-fg-secondary">{t("subtitle")}</p>
-        <div className={`${card} mt-10 sm:p-8`}>
-          <h2 className="text-2xl font-semibold tracking-tight">{t("empty.title")}</h2>
+        <div className={`${soft} mt-8`}>
+          <h2 className="text-xl font-semibold tracking-tight">{t("empty.title")}</h2>
           <p className="mt-2 max-w-prose text-fg-secondary">{t("empty.body")}</p>
           <p className="mt-4 flex flex-wrap items-center gap-x-5">
             <Link href={ROUTES.symptom} className={btnPrimary}>

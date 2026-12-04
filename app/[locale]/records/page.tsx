@@ -5,7 +5,7 @@ import { createSearch } from "@bitbaum/searchkit";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { btnPrimary, btnQuiet, card, field, link, shell } from "@/components/ui";
+import { btnPrimary, btnQuiet, card, chip, field, link, pageTitle, shell } from "@/components/ui";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { formatDate, parseReport } from "@/lib/report";
 import { RECORD_KINDS, toRows, type RecordRow } from "@/lib/records";
@@ -46,7 +46,7 @@ export default function RecordsPage() {
   const params = useSearchParams();
   const [error, setError] = useState(false);
 
-  const rows = useMemo(() => toRows(reports, items), [reports, items]);
+  const rows = useMemo(() => toRows(reports, items, locale), [reports, items, locale]);
   const query = parseQuery(params, SPEC);
   const narrowed = isNarrowed(query);
 
@@ -95,9 +95,9 @@ export default function RecordsPage() {
   const flaggedOn = (query.facets.flagged ?? []).length > 0;
 
   return (
-    <main className={`${shell} py-10 sm:py-14`}>
+    <main className={`${shell} py-8 sm:py-12`}>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="headline text-4xl sm:text-5xl">{t("title")}</h1>
+        <h1 className={pageTitle}>{t("title")}</h1>
         <div className="flex flex-wrap gap-3">
           <label className={`${btnQuiet} cursor-pointer focus-within:outline-2`}>
             {t("import")}
@@ -148,7 +148,7 @@ export default function RecordsPage() {
               type="button"
               aria-pressed={kindsOn.includes(k)}
               onClick={() => toggleKind(k)}
-              className={`${chip} ${kindsOn.includes(k) ? chipOn : ""}`}
+              className={chip}
             >
               {t(`kinds.${k}`)}
               <span className="ml-1.5 font-mono text-xs text-fg-tertiary">
@@ -162,7 +162,7 @@ export default function RecordsPage() {
             onClick={() =>
               go({ ...query, facets: { ...query.facets, flagged: flaggedOn ? [] : ["true"] } })
             }
-            className={`${chip} ${flaggedOn ? chipOn : ""}`}
+            className={chip}
           >
             {t("flagged")}
           </button>
@@ -277,7 +277,3 @@ export default function RecordsPage() {
     </main>
   );
 }
-
-const chip =
-  "inline-flex min-h-11 items-center rounded-control border border-border px-3 text-sm text-fg-primary transition-colors hover:border-fg-muted";
-const chipOn = "border-accent bg-accent/10";

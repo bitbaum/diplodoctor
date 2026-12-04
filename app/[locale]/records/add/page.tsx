@@ -34,10 +34,12 @@ export default function AddRecordPage() {
   // A symptom is opened where it was written, not in this form.
   useEffect(() => {
     if (found?.kind === "symptom") router.replace(ROUTES.symptomById(found.id));
+    if (found?.kind === "measurement") router.replace(ROUTES.measureOf(found.mtype));
   }, [found, router]);
-  const existing = found && found.kind !== "symptom" ? found : undefined;
+  const existing =
+    found && found.kind !== "symptom" && found.kind !== "measurement" ? found : undefined;
 
-  if (found?.kind === "symptom") return null;
+  if (found?.kind === "symptom" || found?.kind === "measurement") return null;
   if (editId && hydrated && !existing) return <NotFound />;
   // Keyed so switching between records resets the form rather than mixing state.
   return (
@@ -73,7 +75,7 @@ function Form({
   existing,
   initialKind,
 }: {
-  existing?: Exclude<HealthItem, { kind: "symptom" }>;
+  existing?: Exclude<HealthItem, { kind: "symptom" | "measurement" }>;
   initialKind: ItemKind;
 }) {
   const t = useTranslations("Add");

@@ -37,6 +37,8 @@ export const limits = {
   modelCheck: slidingWindow({ limit: 30, windowMs: 10 * 60_000 }),
   // A spoken take or a photographed page each cost a model call on the shared free tier.
   transcribe: slidingWindow({ limit: 40, windowMs: 10 * 60_000 }),
+  /** Find care: geocoder and map-data lookups are shared free services. */
+  care: slidingWindow({ limit: 40, windowMs: 10 * 60_000 }),
   pages: slidingWindow({ limit: 20, windowMs: 60 * 60_000 }),
 };
 

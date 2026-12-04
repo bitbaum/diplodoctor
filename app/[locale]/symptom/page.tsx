@@ -2,19 +2,30 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
-import { SymptomResult } from "@/components/SymptomResult";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { SymptomFacts, SymptomResult } from "@/components/SymptomResult";
 import { TextBox } from "@/components/TextBox";
-import { btnPrimary, btnQuiet, eyebrow, link, shell } from "@/components/ui";
+import { btnPrimary, btnQuiet, eyebrow, lead, link, pageTitle, shell } from "@/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
+import { personalContext } from "@/lib/file-context";
+import { specialtyForSymptom } from "@/lib/care";
 import { newItemId, parseItem, type Symptom } from "@/lib/health-item";
 import { applyRedactions, assignTokens, findPersonalData, mapStrings, restore } from "@/lib/redact";
 import { formatDate } from "@/lib/report";
 import { API, ROUTES } from "@/lib/routes";
-import { deleteItem, saveItem, useHydrated, useItems, useOwnModel, useOwnWords } from "@/lib/store";
+import {
+  deleteItem,
+  saveItem,
+  useHydrated,
+  useItems,
+  useOwnModel,
+  useOwnWords,
+  useProfile,
+} from "@/lib/store";
 import { MAX_SAID, saidText, type SymptomReading } from "@/lib/symptom";
 
-const ERRORS = new Set(["not_configured", "busy", "unreadable"]);
+/** Only these say anything but "our side": a rate limit waits, an unreadable reply may be reworded. */
+const KNOWN = new Set(["unreadable"]);
 
 /**
  * Tell us what's wrong: said or typed in the person's own words, read into a
@@ -29,10 +40,15 @@ export default function SymptomPage() {
 function CheckIn() {
   const t = useTranslations("Symptom");
   const locale = useLocale();
-  const router = useRouter();
   const ownModel = useOwnModel();
   const ownWords = useOwnWords();
+  const items = useItems();
+  const profile = useProfile();
   const [said, setSaid] = useState("");
+  // The form folds away once there is a result, so the result is what is on screen.
+  const [editing, setEditing] = useState(true);
+  const [saved, setSaved] = useState(false);
+  const resultRef = useRef<HTMLElement>(null);
   const [answers, setAnswers] = useState<{ question: string; answer: string }[]>([]);
   const [draft, setDraft] = useState<string[]>([]);
   const [reading, setReading] = useState<SymptomReading | null>(null);
@@ -47,7 +63,8 @@ function CheckIn() {
     setBusy(true);
     setFailure(null);
     // One set of placeholders for the words and the answers, as in Ask.
-    const all = [text, ...nextAnswers.map((a) => a.answer)].join("\n");
+    const background = personalContext(items, profile);
+    const all = [text, ...nextAnswers.map((a) => a.answer), background].join("\n");
     const redactions = assignTokens(findPersonalData(all, ownWords));
     try {
       const res = await fetch(API.symptom, {
@@ -60,6 +77,7 @@ function CheckIn() {
             answer: applyRedactions(a.answer, redactions),
           })),
           today: new Date().toISOString().slice(0, 10),
+          context: background ? applyRedactions(background, redactions).slice(0, 1500) : undefined,
           locale,
           byok: ownModel ?? undefined,
         }),
@@ -70,14 +88,16 @@ function CheckIn() {
       };
       if (!res.ok || !body.reading) {
         const code = body.error ?? "";
-        return setFailure(res.status === 429 ? "rate" : ERRORS.has(code) ? code : "generic");
+        return setFailure(res.status === 429 ? "rate" : KNOWN.has(code) ? code : "server");
       }
       // The real words go back in here, on the device.
       setReading(mapStrings(body.reading, (s) => restore(s, redactions)));
       setAnswers(nextAnswers);
       setDraft([]);
+      setEditing(false);
+      setSaved(false);
     } catch {
-      setFailure("generic");
+      setFailure("server");
     } finally {
       setBusy(false);
     }
@@ -102,67 +122,116 @@ function CheckIn() {
       said: saidText({ said: said.trim(), answers }).slice(0, MAX_SAID),
       ...fields,
     });
-    if (!item) return setFailure("generic");
+    if (!item) return setFailure("server");
     saveItem(item);
-    router.replace(ROUTES.today);
+    setSaved(true);
   }
 
-  return (
-    <main className={`${shell} py-10 sm:py-14`}>
-      <h1 className="headline text-4xl sm:text-5xl">{t("title")}</h1>
-      <p className="mt-3 max-w-prose leading-relaxed text-fg-secondary">{t("lead")}</p>
+  // A new result takes the screen: scrolled to, and focused so a screen reader
+  // reads it; an urgent one first of all.
+  useEffect(() => {
+    if (!reading || editing) return;
+    const el = resultRef.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  }, [reading, editing]);
 
-      <form
-        className="mt-8 grid max-w-3xl gap-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void run(answers);
-        }}
-      >
-        <TextBox
-          id="said"
-          label={t("label")}
-          rows={6}
-          maxLength={MAX_SAID}
-          value={said}
-          onValueChange={setSaid}
-          placeholder={t("placeholder")}
-        />
-        <p className="text-xs text-fg-secondary">{t("speechNote")}</p>
-        <div>
-          <button
-            type="submit"
-            disabled={busy || !said.trim()}
-            className={`${reading ? btnQuiet : btnPrimary} disabled:opacity-60`}
-          >
-            {busy ? t("checking") : t("check")}
+  const emergency = reading?.urgency === "emergency";
+  const careTarget = reading ? specialtyForSymptom(reading.bodyPart, reading.urgency) : "gp";
+
+  return (
+    <main className={`${shell} py-8 sm:py-12`}>
+      <h1 className={pageTitle}>{t("title")}</h1>
+      {!reading && <p className={lead}>{t("lead")}</p>}
+
+      {reading && !editing ? (
+        <div className="card-soft mt-6 flex max-w-3xl items-start justify-between gap-4">
+          <div>
+            <p className={eyebrow}>{t("yourWords")}</p>
+            <p className="mt-1 line-clamp-3 leading-relaxed">{said}</p>
+          </div>
+          <button type="button" onClick={() => setEditing(true)} className={`${btnQuiet} shrink-0`}>
+            {t("edit")}
           </button>
         </div>
-      </form>
+      ) : (
+        <form
+          className="mt-6 grid max-w-3xl gap-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void run(answers);
+          }}
+        >
+          <TextBox
+            id="said"
+            label={t("label")}
+            rows={6}
+            maxLength={MAX_SAID}
+            value={said}
+            onValueChange={setSaid}
+            placeholder={t("placeholder")}
+          />
+          <p className="text-sm text-fg-secondary">{t("speechNote")}</p>
+          <div>
+            <button
+              type="submit"
+              disabled={busy || !said.trim()}
+              className={`${btnPrimary} w-full sm:w-auto`}
+            >
+              {busy ? t("checking") : t("check")}
+            </button>
+          </div>
+        </form>
+      )}
 
       {failure && (
         <div
           role="alert"
-          className="mt-6 max-w-3xl rounded-control border border-accent px-4 py-3 text-sm"
+          className="mt-6 max-w-3xl rounded-control border border-accent px-4 py-3 text-base"
         >
-          <p>{t(`errors.${failure}`)}</p>
-          {(failure === "not_configured" || failure === "busy") && (
-            <Link href={ROUTES.ownModel} className={`${link} inline-flex min-h-11 items-center`}>
-              {t("useOwn")}
-            </Link>
+          <p>{t(`errors.${failure as "server" | "rate" | "unreadable"}`)}</p>
+          {failure !== "rate" && (
+            <p className="mt-2 flex flex-wrap items-center gap-x-5">
+              {/* The same words go again: nothing to retype or record. */}
+              <button
+                type="button"
+                className={btnQuiet}
+                disabled={busy}
+                onClick={() => void run(answers)}
+              >
+                {busy ? t("checking") : t("retry")}
+              </button>
+              {failure === "server" && (
+                <Link
+                  href={ROUTES.ownModel}
+                  className={`${link} inline-flex min-h-11 items-center`}
+                >
+                  {t("useOwn")}
+                </Link>
+              )}
+            </p>
           )}
         </div>
       )}
 
-      {reading && (
-        <section aria-live="polite" className="mt-10 grid max-w-3xl gap-6">
+      {reading && !editing && (
+        <section
+          ref={resultRef}
+          tabIndex={-1}
+          aria-live={emergency ? "assertive" : "polite"}
+          aria-label={t("result")}
+          className="mt-6 grid max-w-3xl gap-5 scroll-mt-20 outline-none"
+        >
           <SymptomResult
             urgency={reading.urgency}
             answer={reading.answer}
             nextStep={reading.nextStep}
           />
+          <SymptomFacts facts={reading} />
 
-          {reading.followUps.length > 0 && (
+          {!emergency && reading.followUps.length > 0 && (
             <div className="grid gap-4">
               <p className={eyebrow}>{t("followUps")}</p>
               {reading.followUps.map((question, i) => (
@@ -183,17 +252,60 @@ function CheckIn() {
                   disabled={busy || draft.every((d) => !d?.trim())}
                   className={`${btnQuiet} disabled:opacity-60`}
                 >
-                  {t("update")}
+                  {busy ? t("checking") : t("update")}
                 </button>
               </div>
             </div>
           )}
 
-          <div>
-            <button type="button" onClick={save} disabled={busy} className={btnPrimary}>
-              {t("save")}
-            </button>
+          {/* The next step is the one primary button: call, or find care. */}
+          <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+            {emergency ? (
+              <>
+                <a href="tel:144" className={btnPrimary}>
+                  {t("call144")}
+                </a>
+                <a href="tel:112" className={btnQuiet}>
+                  {t("call112")}
+                </a>
+                <Link href={ROUTES.careFor("emergency")} className={btnQuiet}>
+                  {t("nextCare.emergency")}
+                </Link>
+              </>
+            ) : (
+              <Link href={ROUTES.careFor(careTarget)} className={btnPrimary}>
+                {t(`nextCare.${careTarget === "hand" ? "hand" : "gp"}`)}
+              </Link>
+            )}
+            {!saved && (
+              <button type="button" onClick={save} disabled={busy} className={btnQuiet}>
+                {t("save")}
+              </button>
+            )}
           </div>
+
+          {saved && (
+            <div role="status" className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <p className="font-semibold text-status-positive">
+                <span aria-hidden="true">✓ </span>
+                {t("saved")}
+              </p>
+              <Link
+                href={ROUTES.symptomById(identity.id)}
+                className={`${link} inline-flex min-h-11 items-center`}
+              >
+                {t("openRecord")}
+              </Link>
+              {!emergency && (
+                <Link
+                  href={ROUTES.careFor(careTarget)}
+                  className={`${link} inline-flex min-h-11 items-center`}
+                >
+                  {t("findCare")}
+                </Link>
+              )}
+            </div>
+          )}
         </section>
       )}
     </main>
@@ -224,36 +336,28 @@ function Saved({ id }: { id: string }) {
     ) : null;
   }
 
-  const facts: [string, string | undefined][] = [
-    [
-      t("facts.where"),
-      [item.bodyPart, item.side && t(`side.${item.side}`)].filter(Boolean).join(", "),
-    ],
-    [t("facts.duration"), item.duration],
-    [t("facts.mechanism"), item.mechanism],
-    [t("facts.lost"), item.functionLost.join(", ")],
-  ];
+  const careTarget = specialtyForSymptom(item.bodyPart, item.urgency);
 
   return (
-    <main className={`${shell} py-10 sm:py-14`}>
+    <main className={`${shell} py-8 sm:py-12`}>
       <p className="text-sm text-fg-secondary">{formatDate(item.date, locale)}</p>
-      <h1 className="headline mt-1 text-4xl sm:text-5xl">{t("savedTitle")}</h1>
+      <h1 className={`${pageTitle} mt-1`}>{t("savedTitle")}</h1>
       <div className="mt-8 grid max-w-3xl gap-6">
         <blockquote className="border-l-2 border-border pl-4 leading-relaxed">
           {item.said}
         </blockquote>
-        <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
-          {facts
-            .filter(([, v]) => v)
-            .map(([k, v]) => (
-              <div key={k} className="contents">
-                <dt className="font-semibold text-fg-secondary">{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-        </dl>
+        <SymptomFacts facts={item} />
         <SymptomResult urgency={item.urgency} answer={item.answer} nextStep={item.nextStep} />
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+          {item.urgency === "emergency" ? (
+            <a href="tel:144" className={btnPrimary}>
+              {t("call144")}
+            </a>
+          ) : (
+            <Link href={ROUTES.careFor(careTarget)} className={btnPrimary}>
+              {t(`nextCare.${careTarget === "hand" ? "hand" : "gp"}`)}
+            </Link>
+          )}
           <Link href={ROUTES.today} className={btnQuiet}>
             {t("back")}
           </Link>

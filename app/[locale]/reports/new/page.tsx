@@ -39,6 +39,10 @@ const WAYS_OUT: Record<string, { ownModel?: boolean; byHand?: boolean }> = {
   unknown: {},
 };
 type ErrorCode = keyof typeof WAYS_OUT;
+/** Our side, or the network: the same words for all of them, and Retry resends what is on screen. */
+const OUR_SIDE = new Set(["not_configured", "busy", "offline", "unknown"]);
+/** Where trying again can help; the others need the person to change something first. */
+const CAN_RETRY = new Set([...OUR_SIDE, "busy_own", "unreadable_analysis"]);
 
 interface Page extends ShrunkImage {
   id: string;
@@ -133,8 +137,8 @@ export default function NewReportPage() {
     setPages((current) => [...current, ...added].slice(0, MAX_PAGES));
   }
 
-  async function analyse(e: React.FormEvent) {
-    e.preventDefault();
+  async function analyse(e?: React.FormEvent) {
+    e?.preventDefault();
     setFailure(null);
     if (!text.trim() && pages.length === 0) return fail("empty");
     setBusy(true);
@@ -438,7 +442,19 @@ export default function NewReportPage() {
 
         {failure && (
           <div role="alert" className="rounded-control border border-accent px-4 py-3 text-sm">
-            <p>{t(`errors.${failure}`, { max: MAX_PAGES })}</p>
+            <p>{t(`errors.${OUR_SIDE.has(failure) ? "server" : failure}`, { max: MAX_PAGES })}</p>
+            {CAN_RETRY.has(failure) && (
+              <p className="mt-2">
+                <button
+                  type="button"
+                  className={btnQuiet}
+                  disabled={busy}
+                  onClick={() => void analyse()}
+                >
+                  {busy ? t("busy") : t("retry")}
+                </button>
+              </p>
+            )}
             {WAYS_OUT[failure]?.ownModel && (
               <p className="mt-1">
                 <Link

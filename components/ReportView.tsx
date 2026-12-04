@@ -3,11 +3,12 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { analyteLabel, formatValue } from "@/lib/format";
 import { formatDate, type Flag, type ReportFile, type ReportResult } from "@/lib/report";
 import { anonymisedReport } from "@/lib/report-export";
 import { previousValue } from "@/lib/report-trends";
 import { ROUTES } from "@/lib/routes";
-import { btnQuiet, card, eyebrow, link } from "./ui";
+import { btnPrimary, btnQuiet, card, eyebrow } from "./ui";
 
 interface Props {
   data: ReportFile;
@@ -78,28 +79,30 @@ function CopyButton({ text }: { text: string }) {
 function ResultRow({
   result,
   previous,
+  showSource = false,
 }: {
   result: ReportResult;
   previous: ReturnType<typeof previousValue>;
+  /** Open the source line from the start (the in-range list, once expanded). */
+  showSource?: boolean;
 }) {
   const t = useTranslations("Report");
   const checkedNote = result.checked ? t("checked") : t("notChecked");
   const locale = useLocale();
   const style = FLAG_STYLE[result.flag];
+  const label = analyteLabel(result.name, result.analyte);
   return (
     <li className="py-4">
       <div className="grid gap-x-6 gap-y-1 sm:grid-cols-[1fr_11rem_9rem] sm:items-baseline">
         <div>
-          <span className="font-semibold text-fg-primary">{result.name}</span>
-          {result.analyte && result.analyte.toLowerCase() !== result.name.toLowerCase() && (
-            <span className="ml-2 text-sm text-fg-tertiary">{result.analyte}</span>
-          )}
+          <span className="font-semibold text-fg-primary">{label.name}</span>
+          {label.alt && <span className="ml-2 text-sm text-fg-secondary">{label.alt}</span>}
         </div>
         <div className={`tabular font-mono text-lg ${style.text}`}>
           <span aria-hidden="true" className="mr-1.5">
             {style.mark}
           </span>
-          {result.value}
+          {formatValue(result.value, locale)}
           {result.unit && <span className="ml-1 text-sm text-fg-secondary">{result.unit}</span>}
           <span className="ml-2 font-sans text-xs font-bold uppercase tracking-caps">
             {t(`flag.${result.flag}`)}
@@ -112,7 +115,7 @@ function ResultRow({
       {previous && (
         <p className="mt-1 text-sm text-fg-secondary">
           {t("before", {
-            value: `${previous.value}${result.unit ? ` ${result.unit}` : ""}`,
+            value: `${formatValue(previous.value, locale)}${result.unit ? ` ${result.unit}` : ""}`,
             date: formatDate(previous.date, locale),
           })}
           {previous.direction && previous.direction !== "same" && (
@@ -130,7 +133,7 @@ function ResultRow({
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-fg-secondary">{result.note}</p>
       )}
       {result.quote ? (
-        <details className="mt-1 text-sm">
+        <details className="mt-1 text-sm" open={showSource}>
           <summary className="inline-flex min-h-11 cursor-pointer items-center text-fg-secondary">
             {t("source")}
           </summary>
@@ -150,6 +153,8 @@ export function ReportView({ data, others = [], onChange, onDelete, onSaveCopy }
   const t = useTranslations("Report");
   const locale = useLocale();
   const [lang, setLang] = useState(0);
+  // In-range values start folded away unless there is nothing else to show.
+  const [showInside, setShowInside] = useState(data.results.every((r) => r.flag === "normal"));
   const shown = data.texts[Math.min(lang, data.texts.length - 1)];
   const doneCount = data.followUps.filter((f) => f.done).length;
   // A report with no reading at all (filed by hand) has nothing an AI wrote.
@@ -228,16 +233,37 @@ export function ReportView({ data, others = [], onChange, onDelete, onSaveCopy }
             </ul>
           )}
           {inside.length > 0 && (
-            <details className="mt-6" open={outside.length === 0}>
-              <summary className="inline-flex min-h-11 cursor-pointer items-center text-lg font-semibold tracking-tight">
-                {t("insideTitle", { count: inside.length })}
-              </summary>
-              <ul className="mt-2 divide-y divide-border-subtle border-y border-border-subtle">
-                {inside.map((r) => (
-                  <ResultRow key={r.id} result={r} previous={previousOf(r)} />
-                ))}
-              </ul>
-            </details>
+            <div className="mt-6">
+              <button
+                type="button"
+                aria-expanded={showInside}
+                aria-controls="inside-list"
+                onClick={() => setShowInside(!showInside)}
+                className="flex min-h-12 w-full items-center justify-between gap-3 rounded-control border border-border bg-surface-raised px-4 text-left text-lg font-semibold tracking-tight transition-colors hover:border-fg-muted"
+              >
+                <span>{t("insideTitle", { count: inside.length })}</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  className={`h-5 w-5 shrink-0 transition-transform ${showInside ? "rotate-180" : ""}`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="m5 8 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              {showInside && (
+                <ul
+                  id="inside-list"
+                  className="mt-2 divide-y divide-border-subtle border-y border-border-subtle"
+                >
+                  {inside.map((r) => (
+                    <ResultRow key={r.id} result={r} previous={previousOf(r)} showSource />
+                  ))}
+                </ul>
+              )}
+            </div>
           )}
         </section>
       )}
@@ -367,8 +393,8 @@ export function ReportView({ data, others = [], onChange, onDelete, onSaveCopy }
             {t("whoTitle")}
           </h2>
           <p className="mt-2 max-w-prose leading-relaxed text-fg-secondary">{t("whoBody")}</p>
-          <p className="mt-2">
-            <Link href={ROUTES.people} className={`${link} inline-flex min-h-11 items-center`}>
+          <p className="mt-4">
+            <Link href={ROUTES.care} className={btnPrimary}>
               {t("findClinician")}
             </Link>
           </p>
