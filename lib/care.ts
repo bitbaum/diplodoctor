@@ -66,6 +66,13 @@ export function distanceKm(a: { lat: number; lon: number }, b: { lat: number; lo
   return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
 
+/**
+ * Generous on purpose: one query serves every kind of care and pharmacies
+ * outnumber doctors, so a small limit cut doctors off. We filter by specialty,
+ * sort by distance and cut to the page size locally.
+ */
+export const OVERPASS_LIMIT = 800;
+
 export function overpassQuery(lat: number, lon: number, radiusKm: number): string {
   const around = `(around:${Math.round(radiusKm * 1000)},${roundCoord(lat)},${roundCoord(lon)})`;
   return [
@@ -74,7 +81,7 @@ export function overpassQuery(lat: number, lon: number, radiusKm: number): strin
     `nwr${around}["healthcare"~"^(doctor|clinic|hospital|pharmacy)$"];`,
     `nwr${around}["amenity"~"^(doctors|clinic|hospital|pharmacy)$"];`,
     ");",
-    "out center tags 120;",
+    `out center tags ${OVERPASS_LIMIT};`,
   ].join("\n");
 }
 

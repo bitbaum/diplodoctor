@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CareRequestSchema, fallbackMapUrl } from "./care";
+import { CareRequestSchema, OVERPASS_LIMIT, fallbackMapUrl } from "./care";
 import { OVERPASS_ENDPOINTS, parseOverpassBody, resetCareState, searchCare } from "./care-server";
 
-const [A, B, C] = OVERPASS_ENDPOINTS;
+const [A, B] = OVERPASS_ENDPOINTS;
 
 const DATA = {
   elements: [
@@ -44,6 +44,45 @@ afterEach(() => {
 });
 
 describe("Overpass servers in turn", () => {
+  it("asks the Swiss server first, then the French mirror", async () => {
+    expect(OVERPASS_ENDPOINTS[0]).toBe("https://overpass.osm.ch/api/interpreter");
+    expect(OVERPASS_ENDPOINTS[1]).toBe("https://overpass.openstreetmap.fr/api/interpreter");
+    const { fetchImpl, urls } = fake(() => Response.json(DATA));
+    await searchCare(req(46.2, 7.2), { fetchImpl, sleep: noSleep });
+    expect(urls).toEqual([A]);
+  });
+
+  it("asks for a generous limit and still yields doctors listed after 150 pharmacies", async () => {
+    const pharmacies = Array.from({ length: 150 }, (_, i) => ({
+      type: "node",
+      id: 1000 + i,
+      lat: 47.37 + i * 0.0001,
+      lon: 8.54,
+      tags: { amenity: "pharmacy", name: `Pharmacy ${i}` },
+    }));
+    const doctors = Array.from({ length: 5 }, (_, i) => ({
+      type: "node",
+      id: 2000 + i,
+      lat: 47.38 + i * 0.001,
+      lon: 8.54,
+      tags: { amenity: "doctors", name: `Doctor ${i}`, "healthcare:speciality": "general" },
+    }));
+    const { fetchImpl } = fake(() => Response.json({ elements: [...pharmacies, ...doctors] }));
+    const all = await searchCare(req(47.37, 8.54, { radius: 5 }), { fetchImpl, sleep: noSleep });
+    expect(all.ok && all.result.places).toHaveLength(40);
+    resetCareState();
+    const gp = await searchCare(req(47.37, 8.54, { radius: 5, specialty: "gp" }), {
+      fetchImpl,
+      sleep: noSleep,
+    });
+    expect(gp.ok && gp.result.places.map((p) => p.name)).toEqual(doctors.map((d) => d.tags.name));
+    const sent = String(
+      (fetchImpl as unknown as { mock: { calls: [string, RequestInit][] } }).mock.calls[0]![1].body,
+    );
+    expect(decodeURIComponent(sent)).toContain(`out center tags ${OVERPASS_LIMIT};`);
+    expect(OVERPASS_LIMIT).toBeGreaterThanOrEqual(800);
+  });
+
   it("moves to the next server when the first answers 502", async () => {
     const { fetchImpl, urls } = fake((u) =>
       u === A ? new Response("busy", { status: 502 }) : Response.json(DATA),
@@ -79,7 +118,7 @@ describe("Overpass servers in turn", () => {
     );
     const out = await searchCare(req(46.3, 7.3), { fetchImpl, sleep: noSleep });
     expect(out.ok).toBe(true);
-    expect(urls).toEqual([A, B, C]);
+    expect(urls).toEqual([...OVERPASS_ENDPOINTS].slice(0, 3));
   });
 
   it("gives up on a server after its own timeout and goes on", async () => {
@@ -92,7 +131,7 @@ describe("Overpass servers in turn", () => {
         : Response.json(DATA),
     );
     const p = searchCare(req(46.4, 7.4), { fetchImpl, sleep: noSleep });
-    await vi.advanceTimersByTimeAsync(7_900);
+    await vi.advanceTimersByTimeAsync(9_900);
     expect(urls).toEqual([A]);
     await vi.advanceTimersByTimeAsync(200);
     const out = await p;
@@ -106,7 +145,7 @@ describe("Overpass servers in turn", () => {
       fetchImpl,
       sleep: noSleep,
     });
-    expect(urls).toEqual([A, B, C]);
+    expect(urls).toEqual([...OVERPASS_ENDPOINTS]);
     expect(out).toEqual({
       ok: false,
       error: "unavailable",
