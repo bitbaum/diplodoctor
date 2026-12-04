@@ -190,19 +190,21 @@ export class TtlCache<V> {
   constructor(
     private max: number,
     private ttlMs: number,
-    private now: () => number = Date.now,
+    private now: () => number = () => Date.now(),
   ) {}
   get(key: string): V | undefined {
     const hit = this.map.get(key);
     if (!hit) return undefined;
-    if (this.now() - hit.at > this.ttlMs) {
-      this.map.delete(key);
-      return undefined;
-    }
+    // Expired entries stay (the LRU bound removes them): getStale can still serve them.
+    if (this.now() - hit.at > this.ttlMs) return undefined;
     // Re-insert so the most recently used sits last.
     this.map.delete(key);
     this.map.set(key, hit);
     return hit.value;
+  }
+  /** The entry even when it has expired: for "better old than nothing" when upstream is down. */
+  getStale(key: string): V | undefined {
+    return this.map.get(key)?.value;
   }
   set(key: string, value: V): void {
     this.map.delete(key);
@@ -251,4 +253,38 @@ export function directionsHref(p: Pick<Place, "lat" | "lon">): string {
 }
 export function mapHref(p: Pick<Place, "lat" | "lon">): string {
   return `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=17/${p.lat}/${p.lon}`;
+}
+
+const OSM = "https://www.openstreetmap.org";
+const SEARCH_WORD: Record<Specialty, string> = {
+  gp: "doctor",
+  hand: "orthopaedics",
+  emergency: "hospital",
+  pharmacy: "pharmacy",
+  other: "clinic",
+};
+
+/**
+ * The link we hand over when no map server answers: OpenStreetMap's own search
+ * for what was typed, or its map at the rounded position. Built from the
+ * request only, so the person can still act.
+ */
+export function fallbackMapUrl(req: {
+  lat?: number;
+  lon?: number;
+  q?: string;
+  specialty?: Specialty;
+}): string {
+  if (req.lat !== undefined && req.lon !== undefined) {
+    const lat = roundCoord(req.lat);
+    const lon = roundCoord(req.lon);
+    return `${OSM}/?mlat=${lat}&mlon=${lon}#map=14/${lat}/${lon}`;
+  }
+  const word = SEARCH_WORD[req.specialty ?? "gp"];
+  return `${OSM}/search?query=${encodeURIComponent(`${word} near ${(req.q ?? "").trim()}`)}`;
+}
+
+/** Only an OpenStreetMap address is trusted as the fallback link. */
+export function isOsmUrl(u: unknown): u is string {
+  return typeof u === "string" && u.startsWith(`${OSM}/`);
 }

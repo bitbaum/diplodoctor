@@ -1044,11 +1044,13 @@
     "directions": "Itinéraire",
     "errors": {
       "not_found": "Nous n’avons pas trouvé ce lieu.",
-      "unavailable": "Le service de cartes ne répond pas. Réessayez dans un instant.",
+      "unavailable": "Le service de cartes est surchargé en ce moment.",
       "rate": "Trop de recherches. Réessayez plus tard.",
       "denied": "La position n’a pas été partagée. Saisissez plutôt un code postal ou une ville.",
       "no_location": "Cet appareil ne peut pas partager sa position. Saisissez un code postal ou une ville."
     },
+    "openMap": "Ouvrir la recherche sur la carte",
+    "retry": "Réessayer",
     "soon": {
       "title": "Bientôt",
       "badge": "Bientôt"

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   CareRequestSchema,
   TtlCache,
@@ -13,7 +13,7 @@ import {
   specialtyForSymptom,
   specialtyOf,
 } from "./care";
-import { searchCare } from "./care-server";
+import { resetCareState, searchCare } from "./care-server";
 
 const ORIGIN = { lat: 47.37, lon: 8.54 };
 
@@ -185,6 +185,7 @@ describe("the cache", () => {
 });
 
 describe("searchCare", () => {
+  beforeEach(() => resetCareState());
   afterEach(() => vi.restoreAllMocks());
 
   it("sends only rounded coordinates outbound and answers the second ask from the cache", async () => {
@@ -213,7 +214,10 @@ describe("searchCare", () => {
       async () => new Response("no", { status: 504 }),
     ) as unknown as typeof fetch;
     const out = await searchCare(CareRequestSchema.parse({ lat: 10.5, lon: 10.5 }), { fetchImpl });
-    expect(out).toEqual({ ok: false, error: "unavailable" });
+    expect(out).toMatchObject({ ok: false, error: "unavailable" });
+    expect(out.ok === false && out.error === "unavailable" && out.fallback.mapUrl).toContain(
+      "openstreetmap.org",
+    );
   });
 
   it("geocodes a Swiss postcode at geo.admin.ch and rounds what it found", async () => {

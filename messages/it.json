@@ -1044,11 +1044,13 @@
     "directions": "Percorso",
     "errors": {
       "not_found": "Non abbiamo trovato quel luogo.",
-      "unavailable": "Il servizio di mappe non risponde. Riprovi tra un momento.",
+      "unavailable": "Il servizio di mappe è sovraccarico in questo momento.",
       "rate": "Troppe ricerche. Riprovi più tardi.",
       "denied": "La posizione non è stata condivisa. Inserisca invece un CAP o una città.",
       "no_location": "Questo dispositivo non può condividere la posizione. Inserisca un CAP o una città."
     },
+    "openMap": "Apri la ricerca sulla mappa",
+    "retry": "Riprova",
     "soon": {
       "title": "In arrivo",
       "badge": "In arrivo"

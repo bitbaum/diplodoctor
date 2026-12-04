@@ -4,7 +4,25 @@ What changed for the people who use Diplodoctor, newest first. Every entry
 comes from a change merged into this repository; where there is a number in
 brackets, it is the pull request to read for the detail.
 
-## 2026-12-04 — Find care, measurements, a profile, and a calmer look
+## 2026-12-04 — Find care that works, and the platform roadmap
+
+### Changed
+
+- **Find care no longer stops when one map server is busy.** It now asks
+  several public OpenStreetMap servers in turn, remembers one that failed for a
+  few minutes, keeps an answer for a day and shows an older one rather than
+  none. Your position is still rounded to about 1 km and not stored or logged.
+- **When no map server answers, you still get a next step.** The screen says
+  the map service is busy, offers "Open the map search" (OpenStreetMap's own
+  search for what you typed) and a Retry button, in all five languages.
+- **The roadmap, changelog and README describe one health platform**: your
+  personal file, symptom check-in, measurements and Find care are live; goods
+  and services through OrangeCat, a care-home round and practices are next;
+  care abroad, pharmacies and hospitals are later, with the rules they need
+  said plainly. New: `docs/platform.md`.
+- "Browse OrangeCat" on Find care now opens OrangeCat's service listings.
+
+## 2026-12-04 — Find care, measurements, a profile, and a calmer look (#119)
 
 ### Added
 

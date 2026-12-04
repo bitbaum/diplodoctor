@@ -1044,11 +1044,13 @@
     "directions": "Cómo llegar",
     "errors": {
       "not_found": "No encontramos ese lugar.",
-      "unavailable": "El servicio de mapas no responde. Inténtelo de nuevo en un momento.",
+      "unavailable": "El servicio de mapas está saturado en este momento.",
       "rate": "Demasiadas búsquedas. Inténtelo más tarde.",
       "denied": "No se compartió la ubicación. Escriba un código postal o una ciudad.",
       "no_location": "Este dispositivo no puede compartir la ubicación. Escriba un código postal o una ciudad."
     },
+    "openMap": "Abrir la búsqueda en el mapa",
+    "retry": "Reintentar",
     "soon": {
       "title": "Próximamente",
       "badge": "Próximamente"

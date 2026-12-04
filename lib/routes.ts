@@ -44,6 +44,7 @@ export const API = {
 export const EXTERNAL = {
   repo: "https://github.com/bitbaum/diplodoctor",
   orangecat: "https://orangecat.ch",
+  orangecatServices: "https://orangecat.ch/discover?type=services",
   orangecatOfferService: "https://orangecat.ch/dashboard/services/create",
   loki: "https://loki.orangecat.ch",
   solon: "https://solon.orangecat.ch",
