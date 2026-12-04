@@ -13,7 +13,7 @@ import { z } from "zod";
 export const SPECIALTIES = ["gp", "hand", "emergency", "pharmacy", "other"] as const;
 export type Specialty = (typeof SPECIALTIES)[number];
 
-export const RADII_KM = [5, 15, 40] as const;
+export const RADII_KM = [2, 5, 15, 30] as const;
 export type RadiusKm = (typeof RADII_KM)[number];
 
 export const CareRequestSchema = z
@@ -24,7 +24,7 @@ export const CareRequestSchema = z
     q: z.string().trim().min(2).max(80).optional(),
     specialty: z.enum(SPECIALTIES).optional(),
     radius: z
-      .union([z.literal(5), z.literal(15), z.literal(40)])
+      .union([z.literal(2), z.literal(5), z.literal(15), z.literal(30)])
       .optional()
       .default(5),
   })
@@ -87,22 +87,51 @@ export function overpassQuery(lat: number, lon: number, radiusKm: number): strin
 
 type Tags = Record<string, string | undefined>;
 
-const GP_WORDS = /general|family|internal|primary|gp\b|allgemein|hausarzt|generalist/i;
-const HAND_WORDS = /hand|orthop|trauma|musculo|sport|surgery/i;
 const EMERGENCY_WORDS = /emergency|notfall/i;
 
-/** Which of our five filters a mapped place falls under. */
-export function specialtyOf(tags: Tags): Specialty {
+/** Tag values (one `;`-separated token at a time) that make a doctor a GP. */
+const GP_TAGS =
+  /^(general|general_practice|general_practitioner|family_medicine|internal|internal_medicine|gp)$/;
+/** Tag tokens for hand and bones; dermatology, neurosurgery and radiology never count. */
+const HAND_TAGS = /hand|orthop|trauma|musculo|sport/;
+const NOT_HAND_TAGS = /derma|neuro|radio/;
+/** Names that point at hand and bones when nothing is tagged. */
+const HAND_NAME = /hand|ortho|sport|unfall|trauma/i;
+const NOT_HAND_NAME = /derma|neuro|radio|haut/i;
+/** Untagged "doctors" with these in the name are not general practitioners. */
+const NOT_GP_NAME =
+  /augen|\beye|laser|fuss|fuß|foot|podo|psych|\btcm\b|chinese|chinesisch|dental|zahn|derma|haut|radio|neuro|aesthetic|ästhetik|kinder|paediatr|pediatr|pädiatr/i;
+const PAEDIATRIC_NAME = /kinder|paediatr|pediatr|pädiatr/i;
+const PAEDIATRIC_TAGS = /paediatr|pediatr/;
+
+/**
+ * Which of our five filters a mapped place falls under. `wanted` only matters
+ * for paediatrics: children's doctors are kept out of "GP" unless the person
+ * asked for them.
+ */
+export function specialtyOf(tags: Tags, wanted?: Specialty | "paediatrics"): Specialty {
   const kind = tags.healthcare ?? tags.amenity ?? "";
-  const spec = tags["healthcare:speciality"] ?? "";
+  const spec = (tags["healthcare:speciality"] ?? "").toLowerCase();
+  const tokens = spec
+    .split(";")
+    .map((t) => t.trim().replace(/[\s-]+/g, "_"))
+    .filter(Boolean);
+  const name = tags.name ?? "";
+  const isDoctor = kind === "doctor" || tags.amenity === "doctors";
   if (kind === "pharmacy" || tags.amenity === "pharmacy") return "pharmacy";
   if (kind === "hospital" || tags.amenity === "hospital" || tags.emergency === "yes")
     return "emergency";
   if (EMERGENCY_WORDS.test(spec)) return "emergency";
-  if (HAND_WORDS.test(spec)) return "hand";
-  if (GP_WORDS.test(spec)) return "gp";
-  // A doctor's practice with no speciality tagged is, in practice, a GP.
-  if (!spec && (kind === "doctor" || tags.amenity === "doctors")) return "gp";
+  if (tokens.some((t) => HAND_TAGS.test(t) && !NOT_HAND_TAGS.test(t))) return "hand";
+  if (tokens.some((t) => GP_TAGS.test(t))) return "gp";
+  if (tokens.some((t) => PAEDIATRIC_TAGS.test(t))) return wanted === "paediatrics" ? "gp" : "other";
+  if (tokens.length === 0 && isDoctor) {
+    if (HAND_NAME.test(name) && !NOT_HAND_NAME.test(name)) return "hand";
+    if (PAEDIATRIC_NAME.test(name) && wanted === "paediatrics") return "gp";
+    if (NOT_GP_NAME.test(name)) return "other";
+    // An untagged doctor's practice is, in practice, a GP.
+    return "gp";
+  }
   return "other";
 }
 
@@ -230,11 +259,17 @@ export function cacheKey(lat: number, lon: number, radius: number, specialty?: S
 export const INSURANCE_MODELS = ["standard", "family_doctor", "hmo", "telmed"] as const;
 export type InsuranceModel = (typeof INSURANCE_MODELS)[number];
 
-/** The message key for the insurance hint, or null when the model needs no step first. */
-export function insuranceHintKey(model: InsuranceModel | undefined): string | null {
+/**
+ * The message key for the insurance hint shown above every result list: the
+ * model-specific one when the profile has a model that needs a step first, the
+ * generic one otherwise.
+ */
+export function insuranceHintKey(
+  model: InsuranceModel | undefined,
+): "hintGp" | "hintTelmed" | "hintGeneric" {
   if (model === "family_doctor" || model === "hmo") return "hintGp";
   if (model === "telmed") return "hintTelmed";
-  return null;
+  return "hintGeneric";
 }
 
 /** The specialty a symptom's body part points to, for a prefiltered search. */

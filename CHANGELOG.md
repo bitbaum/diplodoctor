@@ -4,6 +4,40 @@ What changed for the people who use Diplodoctor, newest first. Every entry
 comes from a change merged into this repository; where there is a number in
 brackets, it is the pull request to read for the detail.
 
+## 2026-12-04 — A walk through every page, fixed
+
+### Fixed
+
+- **The home page no longer shows raw text** ("Home.can.ask.title") in place of
+  the Ask card, in any language, and a test now fails when a message the home
+  page uses is missing in a language.
+
+### Changed
+
+- **Find care matches better.** A GP is a doctor tagged general, family or
+  internal medicine, or an untagged one whose name does not say eye, foot,
+  psychiatry, Chinese medicine, dental, skin or children's medicine; "hand and
+  bones" is orthopaedics, hand surgery, trauma and sports medicine, never
+  dermatology, neurosurgery or radiology. You choose 2, 5, 15 or 30 km next to
+  the search (kept in the address), the insurance note is always the first
+  thing above the results, and a link with a kind of care and a postcode
+  searches by itself.
+- **Measurements:** with one reading you see the value and "Log again to see
+  your trend", blood pressure names its two lines, the doubled axis label is
+  gone, and after saving there is a link to Today.
+- **Records** read "Blood pressure 128/82 mmHg, pulse 72" instead of a stored key.
+- **Profile** saves with a visible "Saved", asks only for what Find care and Ask
+  use (optional fields no longer count towards the meter), and uses two columns
+  on wide screens.
+- **Symptom check-in** shows what was understood first, with an icon and a
+  three-step "how soon" scale written out in words.
+- **Today** stacks measurement cards in one column on small phones and shows
+  the profile as a card with a button.
+- **Roadmap** opens with two sentences and a "More" toggle, and each goal says
+  Now, Next or Later instead of "0% recorded progress".
+- **Ask** says what it can see: how many measurements and symptoms, and how
+  complete the profile is, counted on your device.
+
 ## 2026-12-04 — Find care that works, and the platform roadmap
 
 ### Changed

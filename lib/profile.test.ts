@@ -16,7 +16,8 @@ describe("the profile", () => {
   it("measures completeness and names the one next field", () => {
     expect(completeness({})).toMatchObject({ done: 0, percent: 0, next: "birthYear" });
     expect(completeness({ birthYear: 1980, sex: "female" })).toMatchObject({
-      done: 2,
+      done: 1,
+      total: 4,
       next: "heightCm",
     });
     const full = parseProfile({
@@ -31,6 +32,23 @@ describe("the profile", () => {
     });
     expect(completeness(full)).toMatchObject({ percent: 100, next: null });
     expect(completeness({ languages: [] }).done).toBe(0);
+  });
+
+  it("skips optional fields: not in the meter, never the next one", () => {
+    const core = {
+      birthYear: 1980,
+      heightCm: 180,
+      insuranceModel: "telmed",
+      postcode: "8001",
+    } as const;
+    expect(completeness(core)).toMatchObject({ done: 4, total: 4, percent: 100, next: null });
+    expect(completeness({ ...core, sex: "male", canton: "ZH" })).toMatchObject({ percent: 100 });
+    expect(completeness({ sex: "male", canton: "ZH", languages: ["de"] })).toMatchObject({
+      done: 0,
+      percent: 0,
+      next: "birthYear",
+    });
+    expect(completeness({ birthYear: 1980, heightCm: 180 }).next).toBe("insuranceModel");
   });
 
   it("computes BMI to one decimal and only with both numbers", () => {

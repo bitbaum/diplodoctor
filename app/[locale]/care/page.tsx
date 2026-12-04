@@ -42,8 +42,11 @@ export default function CarePage() {
   const profile = useProfile();
   const start = params.get("specialty");
   const [specialty, setSpecialty] = useState<Specialty | null>(isSpecialty(start) ? start : null);
-  const [radius, setRadius] = useState<RadiusKm>(5);
-  const [query, setQuery] = useState("");
+  const startRadius = Number(params.get("radius"));
+  const [radius, setRadius] = useState<RadiusKm>(
+    (RADII_KM as readonly number[]).includes(startRadius) ? (startRadius as RadiusKm) : 5,
+  );
+  const [query, setQuery] = useState(params.get("postcode")?.trim().slice(0, 80) ?? "");
   const [origin, setOrigin] = useState<Origin | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>("");
@@ -51,7 +54,7 @@ export default function CarePage() {
   const [mapUrl, setMapUrl] = useState("");
   const last = useRef<{ from: Origin; spec: Specialty | null; km: RadiusKm } | null>(null);
   const resultsRef = useRef<HTMLHeadingElement>(null);
-  const prefilled = useRef(false);
+  const prefilled = useRef(Boolean(params.get("postcode")));
 
   // The profile's postcode is offered, never searched on its own.
   useEffect(() => {
@@ -121,16 +124,50 @@ export default function CarePage() {
     );
   }
 
+  /** Keep the chosen kind of care and distance in the address, so a reload or a shared link repeats them. */
+  function remember(spec: Specialty | null, km: RadiusKm) {
+    const url = new URL(window.location.href);
+    if (spec) url.searchParams.set("specialty", spec);
+    else url.searchParams.delete("specialty");
+    url.searchParams.set("radius", String(km));
+    window.history.replaceState(null, "", url);
+  }
+
   function pick(next: Specialty | null) {
     setSpecialty(next);
+    remember(next, radius);
     if (origin) void search(origin, next, radius);
   }
 
-  function wider() {
-    const next = RADII_KM[Math.min(RADII_KM.indexOf(radius) + 1, RADII_KM.length - 1)]!;
+  function chooseRadius(next: RadiusKm) {
     setRadius(next);
+    remember(specialty, next);
     if (origin) void search(origin, specialty, next);
+    else if (query.trim().length >= 2 && status !== "idle")
+      void search({ q: query.trim() }, specialty, next);
   }
+
+  function wider() {
+    chooseRadius(RADII_KM[Math.min(RADII_KM.indexOf(radius) + 1, RADII_KM.length - 1)]!);
+  }
+
+  // Opened from a link with a kind of care and a postcode (?specialty=hand&postcode=8001): search once.
+  const autoRan = useRef(false);
+  useEffect(() => {
+    const postcode = params.get("postcode")?.trim() ?? "";
+    const wanted = params.get("specialty");
+    if (postcode.length < 2 || postcode.length > 80 || !isSpecialty(wanted)) return;
+    // After the first paint, and guarded when it runs (not when it is scheduled),
+    // so a development double-mount neither skips the search nor repeats it.
+    const timer = setTimeout(() => {
+      if (autoRan.current) return;
+      autoRan.current = true;
+      void search({ q: postcode }, wanted, radius);
+    }, 0);
+    return () => clearTimeout(timer);
+    // Once, on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const hintKey = insuranceHintKey(profile.insuranceModel);
   const busy = status === "loading" || status === "locating";
@@ -182,6 +219,20 @@ export default function CarePage() {
             {busy ? t("searching") : t("search")}
           </button>
         </div>
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("radius")}>
+          <span className="text-sm font-semibold text-fg-secondary">{t("radius")}</span>
+          {RADII_KM.map((r) => (
+            <button
+              key={r}
+              type="button"
+              className={chip}
+              aria-pressed={radius === r}
+              onClick={() => chooseRadius(r)}
+            >
+              {t("km", { km: r })}
+            </button>
+          ))}
+        </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <button type="button" className={btnQuiet} onClick={locate} disabled={busy}>
             {t("useLocation")}
@@ -189,12 +240,6 @@ export default function CarePage() {
           <p className="text-sm text-fg-secondary">{t("consent")}</p>
         </div>
       </form>
-
-      {hintKey && (
-        <p role="note" className="card-soft mt-6 max-w-2xl text-base">
-          {t(hintKey)}
-        </p>
-      )}
 
       <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={t("filter")}>
         <button
@@ -252,6 +297,9 @@ export default function CarePage() {
             >
               {t("results", { count: result.places.length })}
             </h2>
+            <p role="note" className="card-soft mt-3 max-w-2xl text-base">
+              {t(hintKey)}
+            </p>
             {result.places.length === 0 ? (
               <p className="mt-2 text-fg-secondary">{t("none")}</p>
             ) : (

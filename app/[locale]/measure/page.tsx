@@ -130,6 +130,9 @@ function Logger({ type, onType }: { type: MeasureType; onType: (t: MeasureType) 
             <button type="button" className={btnPrimary} onClick={another}>
               {t("another")}
             </button>
+            <Link href={ROUTES.today} className={btnQuiet}>
+              {t("seeToday")}
+            </Link>
             {saved.flag && saved.flag !== "normal" && (
               <Link href={ROUTES.careFor("gp")} className={btnQuiet}>
                 {t("findCare")}
@@ -286,12 +289,19 @@ function Logger({ type, onType }: { type: MeasureType; onType: (t: MeasureType) 
               </span>{" "}
               · {formatDate(latest.takenAt.slice(0, 10), locale)}
             </p>
-            {points.length > 0 ? (
+            {list.length < 2 ? (
+              <p className="mt-3 text-fg-secondary">{t("logAgain")}</p>
+            ) : points.length > 0 ? (
               <div className="mt-3 max-w-2xl">
                 <TrendChart
                   points={points}
                   locale={locale}
                   unit={type === "bp" ? "mmHg" : shownUnit}
+                  legend={
+                    type === "bp"
+                      ? { first: t("systolicShort"), second: t("diastolicShort") }
+                      : undefined
+                  }
                   label={t("chartLabel", {
                     name: type === "other" ? name || t("types.other") : t(`types.${type}`),
                     count: points.length,

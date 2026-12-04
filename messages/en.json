@@ -99,6 +99,10 @@
       "care": {
         "title": "Find care",
         "body": "Doctors, clinics and pharmacies near you."
+      },
+      "ask": {
+        "title": "Ask about your file",
+        "body": "Answers from what you saved."
       }
     }
   },
@@ -748,7 +752,10 @@
     "nudge": "Time to log your {name}",
     "nudgeLabel": "Reminders",
     "logNow": "Log now",
-    "profile": "Profile, {percent}% complete"
+    "profile": "Profile, {percent}% complete",
+    "profileCta": "Complete your profile",
+    "profileOpen": "Open your profile",
+    "profileMeter": "Profile completeness"
   },
   "Add": {
     "title": {
@@ -833,7 +840,8 @@
       "rate": "Too many questions for now. Try again later."
     },
     "disclaimer": "Information, not a diagnosis.",
-    "offer": "Save this as a symptom check-in"
+    "offer": "Save this as a symptom check-in",
+    "seen": "I can see: {measurements, plural, one {# measurement} other {# measurements}}, {symptoms, plural, one {# symptom} other {# symptoms}}, profile {percent}%. Read here on your device; nothing is sent for this."
   },
   "DevelopmentRecords": {
     "roadmap": "Roadmap",
@@ -847,7 +855,13 @@
     "emptyChangelog": "No changes have been recorded yet.",
     "progress": "recorded progress",
     "target": "Target",
-    "englishOnly": ""
+    "englishOnly": "",
+    "stage": {
+      "now": "Now",
+      "next": "Next",
+      "later": "Later"
+    },
+    "more": "More"
   },
   "Symptom": {
     "cta": "Tell us what's wrong",
@@ -911,7 +925,8 @@
     "saved": "Saved to your file.",
     "openRecord": "Open record",
     "findCare": "Find care",
-    "retry": "Retry"
+    "retry": "Retry",
+    "scale": "How soon: three steps"
   },
   "Measure": {
     "title": "Log a measurement",
@@ -963,7 +978,11 @@
     },
     "reminderNote": "Shown on Today when due. Stays on this device.",
     "confirmDelete": "Delete this entry?",
-    "delete": "Delete"
+    "delete": "Delete",
+    "logAgain": "Log again to see your trend.",
+    "seeToday": "See it on Today",
+    "systolicShort": "Systolic (top)",
+    "diastolicShort": "Diastolic (bottom)"
   },
   "Profile": {
     "title": "Profile",
@@ -1007,7 +1026,8 @@
     },
     "findCare": "Find care",
     "clear": "Clear profile",
-    "confirmClear": "Delete your profile from this device?"
+    "confirmClear": "Delete your profile from this device?",
+    "saved": "Saved"
   },
   "Care": {
     "title": "Find care",
@@ -1064,6 +1084,8 @@
       "title": "Goods and services",
       "body": "Aids, therapy and services from people on OrangeCat.",
       "cta": "Browse OrangeCat"
-    }
+    },
+    "hintGeneric": "Check with your insurer whether a visit is covered, and whether you need a referral or a call first.",
+    "radius": "Distance"
   }
 }

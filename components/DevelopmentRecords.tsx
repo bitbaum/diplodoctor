@@ -6,6 +6,7 @@ import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { FLEET_PROFILE_URL, loadFleetPresence } from "@/lib/fleet";
 import { ROUTES } from "@/lib/routes";
+import { shapeRoadmap } from "@/lib/roadmap-view";
 
 const LABELS = [
   "roadmap",
@@ -43,12 +44,32 @@ export async function DevelopmentRecords({
   // bip-kit renders plain anchors, so the language prefix is applied here.
   const at = (href: string) => getPathname({ href, locale });
   const note = t("englishOnly");
+  // The roadmap is read as Now / Next / Later, with a short lead; the changelog is shown as it is.
+  const shaped =
+    section === "roadmap"
+      ? shapeRoadmap(development, {
+          now: t("stage.now"),
+          next: t("stage.next"),
+          later: t("stage.later"),
+        })
+      : { profile: development, lead: "", rest: "" };
 
   return (
     <main className={`${shell} py-10 sm:py-14`}>
       {note && <p className="mb-6 text-sm text-fg-secondary">{note}</p>}
+      {shaped.lead && (
+        <div className="mb-6 max-w-3xl text-fg-secondary">
+          <p>{shaped.lead}</p>
+          {shaped.rest && (
+            <details className="mt-1">
+              <summary className="text-link cursor-pointer">{t("more")}</summary>
+              <p className="mt-2">{shaped.rest}</p>
+            </details>
+          )}
+        </div>
+      )}
       <DevelopmentPage
-        profile={development}
+        profile={shaped.profile}
         section={section}
         homeHref={at(ROUTES.home)}
         roadmapHref={at(ROUTES.roadmap)}

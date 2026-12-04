@@ -224,12 +224,14 @@ function CheckIn() {
           aria-label={t("result")}
           className="mt-6 grid max-w-3xl gap-5 scroll-mt-20 outline-none"
         >
+          {/* What was understood comes first; the prose follows. An emergency still leads. */}
+          {!emergency && <SymptomFacts facts={reading} />}
           <SymptomResult
             urgency={reading.urgency}
             answer={reading.answer}
             nextStep={reading.nextStep}
           />
-          <SymptomFacts facts={reading} />
+          {emergency && <SymptomFacts facts={reading} />}
 
           {!emergency && reading.followUps.length > 0 && (
             <div className="grid gap-4">
@@ -343,11 +345,15 @@ function Saved({ id }: { id: string }) {
       <p className="text-sm text-fg-secondary">{formatDate(item.date, locale)}</p>
       <h1 className={`${pageTitle} mt-1`}>{t("savedTitle")}</h1>
       <div className="mt-8 grid max-w-3xl gap-6">
-        <blockquote className="border-l-2 border-border pl-4 leading-relaxed">
-          {item.said}
-        </blockquote>
-        <SymptomFacts facts={item} />
+        {item.urgency !== "emergency" && <SymptomFacts facts={item} />}
         <SymptomResult urgency={item.urgency} answer={item.answer} nextStep={item.nextStep} />
+        {item.urgency === "emergency" && <SymptomFacts facts={item} />}
+        <div>
+          <p className={eyebrow}>{t("yourWords")}</p>
+          <blockquote className="mt-1 border-l-2 border-border pl-4 leading-relaxed">
+            {item.said}
+          </blockquote>
+        </div>
         <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
           {item.urgency === "emergency" ? (
             <a href="tel:144" className={btnPrimary}>

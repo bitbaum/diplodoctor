@@ -126,7 +126,7 @@ export default function TodayPage() {
           ))}
         </div>
         {latestValues.length > 0 && (
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-3 grid grid-cols-1 gap-2 min-[480px]:grid-cols-2 lg:grid-cols-3">
             {latestValues.slice(0, 6).map(({ item, direction, flag }) => (
               <li key={item.id}>
                 <Link
@@ -331,7 +331,30 @@ export default function TodayPage() {
         </div>
       )}
 
-      <p className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-1">
+      {hydrated && (
+        <aside aria-labelledby="profile-card" className={`${soft} mt-10 max-w-xl`}>
+          <h2 id="profile-card" className="text-lg font-semibold tracking-tight">
+            {t("profile", { percent: profileStep.percent })}
+          </h2>
+          <div
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={profileStep.percent}
+            aria-label={t("profileMeter")}
+            className="mt-2 h-2 overflow-hidden rounded-full bg-border-subtle"
+          >
+            <div className="h-full bg-accent" style={{ width: `${profileStep.percent}%` }} />
+          </div>
+          <p className="mt-3">
+            <Link href={ROUTES.profile} className={btnQuiet}>
+              {profileStep.percent < 100 ? t("profileCta") : t("profileOpen")}
+            </Link>
+          </p>
+        </aside>
+      )}
+
+      <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
         <Link href={ROUTES.records} className={`${link} inline-flex min-h-11 items-center`}>
           {t("all")}
         </Link>
@@ -340,9 +363,6 @@ export default function TodayPage() {
         </Link>
         <Link href={addHref("appointment")} className={`${link} inline-flex min-h-11 items-center`}>
           {t("add.appointment")}
-        </Link>
-        <Link href={ROUTES.profile} className={`${link} inline-flex min-h-11 items-center`}>
-          {t("profile", { percent: profileStep.percent })}
         </Link>
       </p>
     </main>

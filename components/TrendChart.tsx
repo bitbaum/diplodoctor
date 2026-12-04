@@ -13,11 +13,14 @@ export function TrendChart({
   locale,
   label,
   unit = "",
+  legend,
 }: {
   points: Point[];
   locale: string;
   label: string;
   unit?: string;
+  /** Names of the solid and the dashed line, for a two-line chart (blood pressure). */
+  legend?: { first: string; second: string };
 }) {
   if (points.length === 0) return null;
   const W = 600;
@@ -107,15 +110,41 @@ export function TrendChart({
           )}
         </g>
       </svg>
+      {hasSecond && legend && (
+        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-fg-secondary">
+          <li className="flex items-center gap-2">
+            <svg width="28" height="8" aria-hidden="true">
+              <line x1="0" x2="28" y1="4" y2="4" stroke="currentColor" strokeWidth="2.5" />
+            </svg>
+            {legend.first}
+          </li>
+          <li className="flex items-center gap-2">
+            <svg width="28" height="8" aria-hidden="true">
+              <line
+                x1="0"
+                x2="28"
+                y1="4"
+                y2="4"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeDasharray="6 5"
+              />
+            </svg>
+            {legend.second}
+          </li>
+        </ul>
+      )}
       <figcaption className="mt-1 flex justify-between font-mono text-xs text-fg-secondary">
         <span>
           {num.format(Math.min(...values))}
           {unit && ` ${unit}`}
         </span>
-        <span>
-          {num.format(Math.max(...values))}
-          {unit && ` ${unit}`}
-        </span>
+        {Math.min(...values) !== Math.max(...values) && (
+          <span>
+            {num.format(Math.max(...values))}
+            {unit && ` ${unit}`}
+          </span>
+        )}
       </figcaption>
     </figure>
   );
