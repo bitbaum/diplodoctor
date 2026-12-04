@@ -201,7 +201,8 @@
       "too_many_pages": "Sono più di {max} pagine. Aggiunga le pagine che contengono i valori.",
       "offline": "Diplodoctor non è raggiungibile. Controlli la connessione e riprovi.",
       "unknown": "La lettura non è andata a buon fine. Riprovi tra un minuto."
-    }
+    },
+    "example": "Prima veda un esempio"
   },
   "Report": {
     "sampleBanner": "Un esempio svolto. Ogni dato personale è inventato.",
@@ -308,7 +309,8 @@
       "report": "Referti",
       "medication": "Farmaci",
       "appointment": "Appuntamenti",
-      "note": "Note"
+      "note": "Note",
+      "symptom": "Sintomi"
     },
     "kind": "Tipo",
     "flagged": "Da guardare",
@@ -329,7 +331,8 @@
     "importError": "Questo file non è un file Diplodoctor.",
     "add": "Aggiungi",
     "outside": "{outside} su {total} fuori intervallo",
-    "undated": "Senza data"
+    "undated": "Senza data",
+    "readReport": "Leggere un referto"
   },
   "Redact": {
     "title": "Anonimizzare prima dell’invio",
@@ -834,7 +837,9 @@
       "body": "Aggiunga ciò che ha. Resta su questo dispositivo.",
       "example": "Vedere un esempio"
     },
-    "synced": "Conservato su questo dispositivo e nel Suo account."
+    "synced": "Conservato su questo dispositivo e nel Suo account.",
+    "notes": "Sintomi e note",
+    "noNotes": "Ancora niente."
   },
   "Add": {
     "title": {
@@ -875,7 +880,8 @@
     "cancel": "Annulla",
     "error": "Compili il campo obbligatorio.",
     "whenError": "Scelga un giorno e un’ora validi.",
-    "notFound": "Questa voce non è su questo dispositivo."
+    "notFound": "Questa voce non è su questo dispositivo.",
+    "confirmDelete": "Eliminare dalla Sua cartella?"
   },
   "Ask": {
     "title": "Domande",
@@ -888,8 +894,8 @@
     },
     "empty": {
       "title": "Ancora niente da chiedere",
-      "body": "Aggiunga prima un referto o un farmaco.",
-      "cta": "Aggiungi"
+      "body": "Dica prima cosa non va o legga un referto, poi chieda.",
+      "report": "Leggere un referto"
     },
     "thread": {
       "copy": "Copia",
@@ -919,7 +925,8 @@
       "rate": "Troppe domande per ora. Riprovi più tardi.",
       "generic": "Non ha funzionato."
     },
-    "disclaimer": "Informazione, non una diagnosi."
+    "disclaimer": "Informazione, non una diagnosi.",
+    "offer": "Salva come controllo del sintomo"
   },
   "DevelopmentRecords": {
     "roadmap": "Tabella di marcia",
@@ -934,5 +941,58 @@
     "progress": "avanzamento registrato",
     "target": "Obiettivo",
     "englishOnly": "Queste voci sono redatte in inglese."
+  },
+  "Symptom": {
+    "cta": "Ci dica cosa non va",
+    "title": "Ci dica cosa non va",
+    "lead": "Lo dica o lo scriva con parole Sue: dove, da quando, come è iniziato, cosa non riesce più a fare.",
+    "label": "Cosa non va?",
+    "placeholder": "Per esempio: l’indice mi fa male da due mesi, da quando è stato schiacciato, e non riesco più a stringere.",
+    "speechNote": "Il parlato viene trasformato in testo sul nostro server da un servizio vocale gratuito; la registrazione non viene conservata. Può anche scrivere.",
+    "check": "Controlla",
+    "checking": "Controllo in corso…",
+    "save": "Salva nella mia cartella",
+    "notice": "Informazione sulla salute, non una diagnosi.",
+    "nextStep": "Prossimo passo",
+    "followUps": "Qualche dettaglio aiuterebbe",
+    "update": "Aggiorna",
+    "useOwn": "Usi la Sua chiave",
+    "urgency": {
+      "routine": {
+        "title": "Al prossimo appuntamento",
+        "chip": "Di routine"
+      },
+      "soon": {
+        "title": "A breve, entro alcuni giorni",
+        "chip": "A breve"
+      },
+      "emergency": {
+        "title": "Chieda aiuto subito",
+        "chip": "Urgente"
+      }
+    },
+    "errors": {
+      "not_configured": "Al momento nessun modello è disponibile.",
+      "busy": "I modelli gratuiti sono occupati. Riprovi tra un momento.",
+      "rate": "Troppi controlli per ora. Riprovi più tardi.",
+      "unreadable": "Non è stato possibile leggerlo. Riprovi con altre parole.",
+      "generic": "Non ha funzionato."
+    },
+    "savedTitle": "Sintomo",
+    "facts": {
+      "where": "Dove",
+      "duration": "Da quanto",
+      "mechanism": "Come è iniziato",
+      "lost": "Non riesce più a"
+    },
+    "side": {
+      "left": "sinistra",
+      "right": "destra",
+      "both": "entrambi i lati"
+    },
+    "back": "Torna a Oggi",
+    "delete": "Elimina",
+    "confirmDelete": "Eliminare dalla Sua cartella?",
+    "notFound": "Non è su questo dispositivo."
   }
 }

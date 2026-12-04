@@ -3,7 +3,12 @@
 import { useLocale, useTranslations } from "next-intl";
 import { btnPrimary, btnQuiet, card, link, shell } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
-import { appointmentTime, upcomingAppointments, type Medication } from "@/lib/health-item";
+import {
+  appointmentTime,
+  itemTitle,
+  upcomingAppointments,
+  type Medication,
+} from "@/lib/health-item";
 import { formatDate, reportDate } from "@/lib/report";
 import { useFileCopy } from "@/lib/file-sync";
 import { ROUTES } from "@/lib/routes";
@@ -26,6 +31,7 @@ const addHref = (kind: string) => `${ROUTES.addRecord}?kind=${kind}`;
 export default function TodayPage() {
   const t = useTranslations("Today");
   const r = useTranslations("Records");
+  const s = useTranslations("Symptom");
   const locale = useLocale();
   const reports = useReports();
   const items = useItems();
@@ -38,6 +44,15 @@ export default function TodayPage() {
     .toSorted((a, b) => reportDate(b).localeCompare(reportDate(a)))
     .slice(0, LATEST);
   const medicines = items.filter((i): i is Medication => i.kind === "medication");
+  const notes = items
+    .filter((i) => i.kind === "symptom" || i.kind === "note")
+    .toSorted(
+      (a, b) =>
+        (b.kind === "symptom" || b.kind === "note" ? b.date : "").localeCompare(
+          a.kind === "symptom" || a.kind === "note" ? a.date : "",
+        ) || b.createdAt.localeCompare(a.createdAt),
+    )
+    .slice(0, LATEST);
   const todo = reports.flatMap((rep) =>
     rep.followUps.filter((f) => !f.done).map((f) => ({ ...f, report: rep })),
   );
@@ -50,24 +65,37 @@ export default function TodayPage() {
           <h1 className="headline text-4xl sm:text-5xl">{t("title")}</h1>
           <p className="mt-2 text-sm text-fg-secondary">{t(copy === "on" ? "synced" : "local")}</p>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Link href={ROUTES.newReport} className={btnPrimary}>
-            {t("add.report")}
-          </Link>
-          <Link href={addHref("medication")} className={btnQuiet}>
-            {t("add.medication")}
-          </Link>
-          <Link href={addHref("appointment")} className={btnQuiet}>
-            {t("add.appointment")}
-          </Link>
-        </div>
+        {!empty && (
+          <div className="flex flex-wrap gap-3">
+            <Link href={ROUTES.symptom} className={btnPrimary}>
+              {s("cta")}
+            </Link>
+            <Link href={ROUTES.newReport} className={btnQuiet}>
+              {t("add.report")}
+            </Link>
+            <Link href={addHref("medication")} className={btnQuiet}>
+              {t("add.medication")}
+            </Link>
+            <Link href={addHref("appointment")} className={btnQuiet}>
+              {t("add.appointment")}
+            </Link>
+          </div>
+        )}
       </div>
 
       {empty && (
         <div className={`${card} mt-10 sm:p-8`}>
           <h2 className="text-2xl font-semibold tracking-tight">{t("start.title")}</h2>
           <p className="mt-2 max-w-prose text-fg-secondary">{t("start.body")}</p>
-          <p className="mt-3">
+          <p className="mt-4">
+            <Link href={ROUTES.symptom} className={btnPrimary}>
+              {s("cta")}
+            </Link>
+          </p>
+          <p className="mt-2 flex flex-wrap gap-x-5">
+            <Link href={ROUTES.newReport} className={`${link} inline-flex min-h-11 items-center`}>
+              {t("add.report")}
+            </Link>
             <Link
               href={ROUTES.sampleReport}
               className={`${link} inline-flex min-h-11 items-center`}
@@ -183,6 +211,44 @@ export default function TodayPage() {
                           {[m.dose, m.schedule].filter(Boolean).join(" · ")}
                         </span>
                       )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section aria-labelledby="notes">
+            <h2 id="notes" className="kicker">
+              {t("notes")}
+            </h2>
+            {notes.length === 0 ? (
+              <p className="mt-3 text-fg-secondary">{t("noNotes")}</p>
+            ) : (
+              <ul className="mt-3 grid gap-2">
+                {notes.map((n) => (
+                  <li key={n.id}>
+                    <Link
+                      href={
+                        n.kind === "symptom"
+                          ? ROUTES.symptomById(n.id)
+                          : `${ROUTES.addRecord}?edit=${n.id}`
+                      }
+                      className={`${card} block transition-colors hover:border-fg-muted`}
+                    >
+                      <span className="block font-semibold">{itemTitle(n)}</span>
+                      <span className="mt-1 block text-sm text-fg-secondary">
+                        {n.kind === "symptom" || n.kind === "note"
+                          ? formatDate(n.date, locale)
+                          : ""}
+                        {n.kind === "symptom" && (
+                          <span
+                            className={`ml-3 font-mono text-xs ${n.urgency === "routine" ? "" : n.urgency === "soon" ? "text-status-warning" : "text-status-negative"}`}
+                          >
+                            {s(`urgency.${n.urgency}.chip`)}
+                          </span>
+                        )}
+                      </span>
                     </Link>
                   </li>
                 ))}

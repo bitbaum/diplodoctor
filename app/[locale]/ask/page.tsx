@@ -10,15 +10,19 @@ import {
 import "@bitbaum/chatkit/styles.css";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
-import { btnPrimary, card, shell } from "@/components/ui";
+import { btnPrimary, btnQuiet, card, link, shell } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { buildFileContext } from "@/lib/file-context";
+import { findRedFlags } from "@/lib/red-flags";
 import { applyRedactions, assignTokens, findPersonalData, restore } from "@/lib/redact";
 import { API, ROUTES } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 import { useHydrated, useItems, useOwnModel, useOwnWords, useReports } from "@/lib/store";
 
 const ERRORS = new Set(["not_configured", "busy"]);
+/** Words that make a message a symptom; only decides whether to offer the check-in. */
+const SYMPTOM_WORDS =
+  /\b(hurts?|pain(?:ful)?|aches?|aching|swollen|swelling|sore|dizzy|nausea|rash|itch\w*|cough\w*|symptoms?)\b|schmerz|weh\b|tut weh|geschwollen|schwindel|übel|ausschlag|juck|husten|douleur|dolor|dolore|mal de/i;
 
 /**
  * Ask about your own file, in the fleet's one chat (chatkit), as the whole
@@ -32,6 +36,7 @@ const ERRORS = new Set(["not_configured", "busy"]);
  */
 export default function AskPage() {
   const t = useTranslations("Ask");
+  const s = useTranslations("Symptom");
   const locale = useLocale();
   const reports = useReports();
   const items = useItems();
@@ -44,6 +49,11 @@ export default function AskPage() {
   const abort = useRef<AbortController | null>(null);
 
   const empty = reports.length === 0 && items.length === 0;
+  // The last thing said describes a symptom: offer the check-in, which saves it to the file.
+  const lastUser = messages.findLast((m) => m.role === "user" && !m.failed)?.content ?? "";
+  const offerCheckIn =
+    messages.length > 0 &&
+    (SYMPTOM_WORDS.test(lastUser) || findRedFlags(lastUser).some((f) => f.present));
 
   async function ask(history: ChatMessageData[]): Promise<ChatMessageData> {
     const id = `a${++counter.current}`;
@@ -118,9 +128,12 @@ export default function AskPage() {
         <div className={`${card} mt-10 sm:p-8`}>
           <h2 className="text-2xl font-semibold tracking-tight">{t("empty.title")}</h2>
           <p className="mt-2 max-w-prose text-fg-secondary">{t("empty.body")}</p>
-          <p className="mt-4">
-            <Link href={ROUTES.addRecord} className={btnPrimary}>
-              {t("empty.cta")}
+          <p className="mt-4 flex flex-wrap items-center gap-x-5">
+            <Link href={ROUTES.symptom} className={btnPrimary}>
+              {s("cta")}
+            </Link>
+            <Link href={ROUTES.newReport} className={`${link} inline-flex min-h-11 items-center`}>
+              {t("empty.report")}
             </Link>
           </p>
         </div>
@@ -130,12 +143,10 @@ export default function AskPage() {
 
   return (
     <main>
+      <h1 className="sr-only">{t("title")}</h1>
       <ChatScreen
         fill="viewport"
         className="ask-screen"
-        // The site header already holds the way home, so the floating row is
-        // the page's name alone, as one frosted pill over the words.
-        header={<h1 className="ck-glass ask-title">{t("title")}</h1>}
         composer={
           <Composer
             onSend={(text) => send(text)}
@@ -159,12 +170,27 @@ export default function AskPage() {
           share={{ title: SITE.title }}
           labels={{ ...t.raw("thread") }}
           empty={
-            <ChatStarters
-              starters={[t("starters.s1"), t("starters.s2"), t("starters.s3")]}
-              onPick={send}
-            />
+            <>
+              <ChatStarters
+                starters={[t("starters.s1"), t("starters.s2"), t("starters.s3")]}
+                onPick={send}
+              />
+              <p className="mt-4 text-center">
+                <Link href={ROUTES.symptom} className={btnQuiet}>
+                  {s("cta")}
+                </Link>
+              </p>
+            </>
           }
-        />
+        >
+          {offerCheckIn && !sending && (
+            <p className="mt-4 text-center">
+              <Link href={ROUTES.symptom} className={`${link} inline-flex min-h-11 items-center`}>
+                {t("offer")}
+              </Link>
+            </p>
+          )}
+        </ChatThread>
       </ChatScreen>
     </main>
   );

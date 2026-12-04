@@ -201,7 +201,8 @@
       "too_many_pages": "That is more than {max} pages. Add the pages that carry the values.",
       "offline": "Diplodoctor could not be reached. Check your connection and try again.",
       "unknown": "The reading did not go through. Try again in a minute."
-    }
+    },
+    "example": "See an example first"
   },
   "Report": {
     "sampleBanner": "A worked example. Every personal detail is invented.",
@@ -308,7 +309,8 @@
       "report": "Reports",
       "medication": "Medicines",
       "appointment": "Appointments",
-      "note": "Notes"
+      "note": "Notes",
+      "symptom": "Symptoms"
     },
     "kind": "Type",
     "flagged": "Needs a look",
@@ -329,7 +331,8 @@
     "importError": "That file is not a Diplodoctor file.",
     "add": "Add",
     "outside": "{outside} of {total} outside range",
-    "undated": "No date"
+    "undated": "No date",
+    "readReport": "Read a report"
   },
   "Redact": {
     "title": "Anonymise before sending",
@@ -834,7 +837,9 @@
       "body": "Add what you have. It stays on this device.",
       "example": "See an example"
     },
-    "synced": "Kept on this device and in your account."
+    "synced": "Kept on this device and in your account.",
+    "notes": "Symptoms and notes",
+    "noNotes": "Nothing yet."
   },
   "Add": {
     "title": {
@@ -875,7 +880,8 @@
     "cancel": "Cancel",
     "error": "Fill in the required field.",
     "whenError": "Choose a valid day and time.",
-    "notFound": "That record is not on this device."
+    "notFound": "That record is not on this device.",
+    "confirmDelete": "Delete this from your file?"
   },
   "Ask": {
     "title": "Ask",
@@ -888,8 +894,8 @@
     },
     "empty": {
       "title": "Nothing to ask about yet",
-      "body": "Add a report or a medicine first.",
-      "cta": "Add"
+      "body": "Tell us what's wrong or read a report first, then ask.",
+      "report": "Read a report"
     },
     "thread": {
       "copy": "Copy",
@@ -919,7 +925,8 @@
       "rate": "Too many questions for now. Try again later.",
       "generic": "That did not work."
     },
-    "disclaimer": "Information, not a diagnosis."
+    "disclaimer": "Information, not a diagnosis.",
+    "offer": "Save this as a symptom check-in"
   },
   "DevelopmentRecords": {
     "roadmap": "Roadmap",
@@ -934,5 +941,58 @@
     "progress": "recorded progress",
     "target": "Target",
     "englishOnly": ""
+  },
+  "Symptom": {
+    "cta": "Tell us what's wrong",
+    "title": "Tell us what's wrong",
+    "lead": "Say it or type it in your own words: where it is, since when, how it started, what you can no longer do.",
+    "label": "What is wrong?",
+    "placeholder": "For example: my index finger has hurt for two months since it was squeezed, and I can't grip.",
+    "speechNote": "Speech is turned into text on our server by a free speech service; the audio is not kept. You can also type.",
+    "check": "Check",
+    "checking": "Checking…",
+    "save": "Save to my file",
+    "notice": "Health information, not a diagnosis.",
+    "nextStep": "Next step",
+    "followUps": "A few details would help",
+    "update": "Update",
+    "useOwn": "Use your own key",
+    "urgency": {
+      "routine": {
+        "title": "At your next appointment",
+        "chip": "Routine"
+      },
+      "soon": {
+        "title": "Soon, within days",
+        "chip": "Soon"
+      },
+      "emergency": {
+        "title": "Get help now",
+        "chip": "Urgent"
+      }
+    },
+    "errors": {
+      "not_configured": "No model is available right now.",
+      "busy": "The free models are busy. Try again in a moment.",
+      "rate": "Too many checks for now. Try again later.",
+      "unreadable": "That could not be read. Try again, in other words.",
+      "generic": "That did not work."
+    },
+    "savedTitle": "Symptom",
+    "facts": {
+      "where": "Where",
+      "duration": "How long",
+      "mechanism": "How it started",
+      "lost": "Can no longer"
+    },
+    "side": {
+      "left": "left",
+      "right": "right",
+      "both": "both sides"
+    },
+    "back": "Back to Today",
+    "delete": "Delete",
+    "confirmDelete": "Delete this from your file?",
+    "notFound": "That is not on this device."
   }
 }

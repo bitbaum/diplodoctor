@@ -201,7 +201,8 @@
       "too_many_pages": "Cela fait plus de {max} pages. Ajoutez les pages qui portent les valeurs.",
       "offline": "Diplodoctor est injoignable. Vérifiez votre connexion et réessayez.",
       "unknown": "La lecture n'a pas abouti. Réessayez dans une minute."
-    }
+    },
+    "example": "Voir d’abord un exemple"
   },
   "Report": {
     "sampleBanner": "Un exemple détaillé. Tous les détails personnels sont inventés.",
@@ -308,7 +309,8 @@
       "report": "Rapports",
       "medication": "Médicaments",
       "appointment": "Rendez-vous",
-      "note": "Notes"
+      "note": "Notes",
+      "symptom": "Symptômes"
     },
     "kind": "Type",
     "flagged": "À regarder de près",
@@ -329,7 +331,8 @@
     "importError": "Ce fichier n’est pas un fichier Diplodoctor.",
     "add": "Ajouter",
     "outside": "{outside} sur {total} hors intervalle",
-    "undated": "Sans date"
+    "undated": "Sans date",
+    "readReport": "Lire un rapport"
   },
   "Redact": {
     "title": "Anonymiser avant l'envoi",
@@ -834,7 +837,9 @@
       "body": "Ajoutez ce que vous avez. Cela reste sur cet appareil.",
       "example": "Voir un exemple"
     },
-    "synced": "Conservé sur cet appareil et dans votre compte."
+    "synced": "Conservé sur cet appareil et dans votre compte.",
+    "notes": "Symptômes et notes",
+    "noNotes": "Rien pour l’instant."
   },
   "Add": {
     "title": {
@@ -875,7 +880,8 @@
     "cancel": "Annuler",
     "error": "Remplissez le champ obligatoire.",
     "whenError": "Choisissez un jour et une heure valides.",
-    "notFound": "Cet élément n’est pas sur cet appareil."
+    "notFound": "Cet élément n’est pas sur cet appareil.",
+    "confirmDelete": "Supprimer de votre dossier ?"
   },
   "Ask": {
     "title": "Poser une question",
@@ -888,8 +894,8 @@
     },
     "empty": {
       "title": "Rien à interroger pour l’instant",
-      "body": "Ajoutez d’abord un rapport ou un médicament.",
-      "cta": "Ajouter"
+      "body": "Dites d’abord ce qui ne va pas ou lisez un rapport, puis posez votre question.",
+      "report": "Lire un rapport"
     },
     "thread": {
       "copy": "Copier",
@@ -919,7 +925,8 @@
       "rate": "Trop de questions pour l’instant. Réessayez plus tard.",
       "generic": "Cela n’a pas fonctionné."
     },
-    "disclaimer": "De l’information, pas un diagnostic."
+    "disclaimer": "De l’information, pas un diagnostic.",
+    "offer": "Enregistrer comme bilan de symptôme"
   },
   "DevelopmentRecords": {
     "roadmap": "Feuille de route",
@@ -934,5 +941,58 @@
     "progress": "progression enregistrée",
     "target": "Échéance",
     "englishOnly": "Ces entrées sont tenues en anglais."
+  },
+  "Symptom": {
+    "cta": "Dites-nous ce qui ne va pas",
+    "title": "Dites-nous ce qui ne va pas",
+    "lead": "Dites-le ou écrivez-le avec vos mots : où, depuis quand, comment cela a commencé, ce que vous ne pouvez plus faire.",
+    "label": "Qu’est-ce qui ne va pas ?",
+    "placeholder": "Par exemple : mon index me fait mal depuis deux mois, depuis qu’il a été écrasé, et je ne peux plus serrer.",
+    "speechNote": "La parole est transformée en texte sur notre serveur par un service vocal gratuit ; l’enregistrement n’est pas conservé. Vous pouvez aussi écrire.",
+    "check": "Vérifier",
+    "checking": "Vérification…",
+    "save": "Enregistrer dans mon dossier",
+    "notice": "Information de santé, pas un diagnostic.",
+    "nextStep": "Prochaine étape",
+    "followUps": "Quelques précisions aideraient",
+    "update": "Mettre à jour",
+    "useOwn": "Utiliser votre propre clé",
+    "urgency": {
+      "routine": {
+        "title": "Lors de votre prochain rendez-vous",
+        "chip": "Routine"
+      },
+      "soon": {
+        "title": "Bientôt, sous quelques jours",
+        "chip": "Bientôt"
+      },
+      "emergency": {
+        "title": "Demandez de l’aide maintenant",
+        "chip": "Urgent"
+      }
+    },
+    "errors": {
+      "not_configured": "Aucun modèle n’est disponible pour l’instant.",
+      "busy": "Les modèles gratuits sont occupés. Réessayez dans un instant.",
+      "rate": "Trop de vérifications pour l’instant. Réessayez plus tard.",
+      "unreadable": "Cela n’a pas pu être lu. Réessayez avec d’autres mots.",
+      "generic": "Cela n’a pas fonctionné."
+    },
+    "savedTitle": "Symptôme",
+    "facts": {
+      "where": "Où",
+      "duration": "Depuis combien de temps",
+      "mechanism": "Comment cela a commencé",
+      "lost": "Ne peut plus"
+    },
+    "side": {
+      "left": "gauche",
+      "right": "droite",
+      "both": "des deux côtés"
+    },
+    "back": "Retour à Aujourd’hui",
+    "delete": "Supprimer",
+    "confirmDelete": "Supprimer de votre dossier ?",
+    "notFound": "Ce n’est pas sur cet appareil."
   }
 }
