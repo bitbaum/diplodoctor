@@ -301,8 +301,8 @@ describe("filtering a fixture by specialty", () => {
   };
   it("keeps the GPs and drops the eye and foot practices", () => {
     expect(parseOverpass(fixture, ORIGIN, "gp").map((p) => p.name)).toEqual([
-      "Praxis Beispiel",
       "Praxis Muster",
+      "Praxis Beispiel",
     ]);
   });
   it("keeps hand and bones apart from dermatology", () => {
@@ -449,17 +449,33 @@ describe("mixed specialties, rank and exclusions", () => {
     expect(p?.specialities).toContain("orthopaedics");
   });
 
-  it("ranks orthopaedics and hand surgery above mixed, then sports medicine, then distance", () => {
+  it("groups hand and bones: specialists first, then practices that also offer it, each by distance", () => {
     const json = {
       elements: [
         at(1, "Sport Beispiel", "sports_medicine", 8.5401),
-        at(2, "Ärzte Beispiel", "general;dermatology;orthopaedics", 8.5402),
+        at(
+          2,
+          "Aerzte Beispiel",
+          "general;dermatology;gynaecology;allergology;orthopaedics",
+          8.5402,
+        ),
         at(3, "Ortho Far", "orthopaedics", 8.56),
         at(4, "Hand Far", "hand_surgery", 8.57),
+        at(5, "Praxis Duo", "general;orthopaedics", 8.58),
+        at(6, "Orthopaedie Muster", undefined, 8.59),
+        at(7, "Ortho First Tag", "orthopaedics;general;dermatology;allergology;urology", 8.6),
       ],
     };
-    const names = parseOverpass(json, ORIGIN, "hand").map((p) => p.name);
-    expect(names).toEqual(["Ortho Far", "Hand Far", "Ärzte Beispiel", "Sport Beispiel"]);
+    const places = parseOverpass(json, ORIGIN, "hand");
+    expect(places.map((p) => [p.name, p.group])).toEqual([
+      ["Ortho Far", "specialist"],
+      ["Hand Far", "specialist"],
+      ["Praxis Duo", "specialist"],
+      ["Orthopaedie Muster", "specialist"],
+      ["Ortho First Tag", "specialist"],
+      ["Aerzte Beispiel", "also"],
+      ["Sport Beispiel", "also"],
+    ]);
   });
 
   it("keeps Spiraldynamik, gynaecology and aesthetic or surgical clinics out of GP", () => {
@@ -479,16 +495,28 @@ describe("mixed specialties, rank and exclusions", () => {
     expect(specialtyOf(doctor("Arzthaus Beispiel"))).toBe("gp");
   });
 
-  it("ranks tagged-only-general above multi-specialty GPs, then by distance", () => {
+  it("orders GPs by distance only, whatever their tags", () => {
     const json = {
       elements: [
         at(1, "Multi Near", "general;allergology;dermatology", 8.5401),
-        at(2, "StockerDocs", undefined, 8.545),
+        at(2, "StockerDocs", undefined, 8.5405),
         at(3, "General Far", "general", 8.56),
       ],
     };
-    const names = parseOverpass(json, ORIGIN, "gp").map((p) => p.name);
-    expect(names).toEqual(["General Far", "StockerDocs", "Multi Near"]);
+    const places = parseOverpass(json, ORIGIN, "gp");
+    expect(places.map((p) => p.name)).toEqual(["Multi Near", "StockerDocs", "General Far"]);
+    expect(places.every((p) => p.group === undefined)).toBe(true);
+  });
+
+  it("keeps prenatal diagnostics out of GP, tagged or not, in any spelling", () => {
+    for (const name of [
+      "Centre for Prenatal Diagnostics",
+      "Praxis Beispiel, Pränatale Diagnostik",
+      "Praenatal Zentrum Beispiel",
+    ]) {
+      expect(specialtyOf(doctor(name)), name).not.toBe("gp");
+      expect(specialtyOf(doctor(name, "general")), `${name} (general)`).not.toBe("gp");
+    }
   });
 });
 

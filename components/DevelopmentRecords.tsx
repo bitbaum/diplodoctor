@@ -6,6 +6,7 @@ import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { FLEET_PROFILE_URL, loadFleetPresence } from "@/lib/fleet";
 import { ROUTES } from "@/lib/routes";
+import { readRoadmapMd } from "@/lib/roadmap-file";
 import { shapeRoadmap } from "@/lib/roadmap-view";
 
 const LABELS = [
@@ -55,6 +56,7 @@ export async function DevelopmentRecords({
             later: t("stage.later"),
           },
           t("lead"),
+          readRoadmapMd(),
         )
       : { profile: development, lead: "", rest: "" };
 

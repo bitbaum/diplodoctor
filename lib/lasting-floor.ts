@@ -199,3 +199,25 @@ const SEES_DOCTOR_RE =
 
 /** Whether the model's own next step already sends the person to a doctor. */
 export const namesDoctor = (step: string) => SEES_DOCTOR_RE.test(fold(step));
+
+/** The timing every lasting-problem next step carries, in the person's language. */
+export const LASTING_TIMING: Record<Lang, string> = {
+  en: "in the next few days",
+  de: "in den nächsten Tagen",
+  fr: "dans les prochains jours",
+  it: "nei prossimi giorni",
+  es: "en los próximos días",
+};
+
+/**
+ * The next step when the lasting floor holds at "soon": the fixed step when the
+ * model's own does not send the person to a doctor (or the model said
+ * "routine"), else the model's step with the timing appended when it lacks it.
+ */
+export function lastingNextStep(modelStep: string, modelUrgency: Urgency, locale: Lang): string {
+  if (modelUrgency === "routine" || !namesDoctor(modelStep)) return LASTING_NEXT_STEP[locale];
+  const timing = LASTING_TIMING[locale];
+  if (fold(modelStep).includes(fold(timing))) return modelStep;
+  const base = modelStep.trim().replace(/[.!\s]+$/, "");
+  return `${base} ${timing}.`;
+}
