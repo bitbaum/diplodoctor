@@ -43,7 +43,12 @@ export type Place = {
   address?: string;
   phone?: string;
   website?: string;
+  /** Cleaned opening hours (never the raw OSM string); "24/7" means always open. */
   openingHours?: string;
+  /** The hours also hold on public holidays (OSM "PH"), when that adds meaning. */
+  hoursHolidays?: boolean;
+  /** Rank within its specialty, 0 first: see rankTier. Sorting only; not shown. */
+  tier?: number;
 };
 
 export type CareResult = {
@@ -92,8 +97,13 @@ const EMERGENCY_WORDS = /emergency|notfall/i;
 /** Tag values (one `;`-separated token at a time) that make a doctor a GP. */
 const GP_TAGS =
   /^(general|general_practice|general_practitioner|family_medicine|internal|internal_medicine|gp)$/;
-/** Tag tokens for hand and bones; dermatology, neurosurgery and radiology never count. */
-const HAND_TAGS = /hand|orthop|trauma|musculo|sport/;
+/** Tag tokens for hand and bones proper: orthopaedics, hand surgery, trauma. */
+const HAND_STRONG_TAGS = /hand|orthop|trauma|unfall/;
+/** Sports medicine and musculoskeletal tags still qualify, but rank below the above. */
+const HAND_SPORT_TAGS = /sport|musculo/;
+/** Tag tokens that sit naturally beside the ones above and do not make a place "mixed". */
+const HAND_RELATED_TAGS = /^(?:surgery|physical_medicine|rehabilitation|physiotherapy)$/;
+/** Dermatology, neurosurgery and radiology never count. */
 const NOT_HAND_TAGS = /derma|neuro|radio/;
 /** Lowercase and spell umlauts out (ä/ö/ü/ß to ae/oe/ue/ss), so patterns need one spelling. */
 export function foldName(name: string): string {
@@ -106,24 +116,39 @@ export function foldName(name: string): string {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
 }
-/** Names that point at hand and bones when nothing is tagged (folded form). */
-const HAND_NAME = /hand|ortho|sport|unfall|trauma/;
+/** Names that point at hand and bones when nothing is tagged (folded form). "Sport" alone does not. */
+const HAND_NAME = /hand|ortho|unfall|trauma/;
 const NOT_HAND_NAME = /derma|neuro|radio|haut/;
 /** Physio and therapy-only centres are not hand and bones unless tagged so (folded form). */
 const THERAPY_ONLY_NAME =
   /physio|ergotherap|therapiezentrum|therapy cent(?:er|re)|\btherapie\b|\btherapy\b/;
 /** Untagged "doctors" with these in the name are not general practitioners (folded form). */
 const NOT_GP_NAME =
-  /augen|\beye|laser|fuss|foot|podo|psych|\btcm\b|chinese|chinesisch|dental|zahn|derma|haut|radio|neuro|physio|ergotherap|\bhno\b|\bent\b|otorhino|aesthet|asthet|beauty|cosmetic|schoenheit|schonheit|kinder|paediatr|pediatr/;
+  /sport|augen|\beye|laser|fuss|foot|podo|psych|\btcm\b|chinese|chinesisch|dental|zahn|derma|haut|radio|neuro|physio|ergotherap|\bhno\b|\bent\b|otorhino|aesthet|asthet|beauty|cosmetic|schoenheit|schonheit|kinder|paediatr|pediatr/;
+/**
+ * Never a general practitioner, tagged or not (folded form): women's health,
+ * movement-therapy centres, and aesthetic or surgical clinics. Not every
+ * "klinik": a Praxisklinik or Arzthaus stays.
+ */
+const NOT_GP_ALWAYS_NAME =
+  /gyn|\bfrauen(?!feld)|spiraldynami|aesthet|asthet|\bplast|chirurg|\bsurg|utoquai/;
 const PAEDIATRIC_NAME = /kinder|paediatr|pediatr/;
 const PAEDIATRIC_TAGS = /paediatr|pediatr/;
 
+/** Where a place falls: one of our five filters, and its rank within it (0 is best). */
+export type Classified = { specialty: Specialty; tier: number };
+
 /**
- * Which of our five filters a mapped place falls under. `wanted` only matters
- * for paediatrics: children's doctors are kept out of "GP" unless the person
- * asked for them.
+ * Which of our five filters a mapped place falls under, and how directly it
+ * fits. `wanted` only matters for paediatrics: children's doctors are kept out
+ * of "GP" unless the person asked for them.
+ *
+ * Tiers. Hand: 0 a dedicated orthopaedics, hand-surgery or trauma place (or
+ * one named so and untagged); 1 one with such a tag among unrelated ones; 2
+ * sports medicine only. GP: 0 tagged only general; 1 untagged; 2 several
+ * specialties.
  */
-export function specialtyOf(tags: Tags, wanted?: Specialty | "paediatrics"): Specialty {
+export function classify(tags: Tags, wanted?: Specialty | "paediatrics"): Classified {
   const kind = tags.healthcare ?? tags.amenity ?? "";
   const spec = (tags["healthcare:speciality"] ?? "").toLowerCase();
   const tokens = spec
@@ -132,22 +157,115 @@ export function specialtyOf(tags: Tags, wanted?: Specialty | "paediatrics"): Spe
     .filter(Boolean);
   const name = foldName(tags.name ?? "");
   const isDoctor = kind === "doctor" || tags.amenity === "doctors";
-  if (kind === "pharmacy" || tags.amenity === "pharmacy") return "pharmacy";
+  const as = (specialty: Specialty, tier = 0): Classified => ({ specialty, tier });
+  if (kind === "pharmacy" || tags.amenity === "pharmacy") return as("pharmacy");
   if (kind === "hospital" || tags.amenity === "hospital" || tags.emergency === "yes")
-    return "emergency";
-  if (EMERGENCY_WORDS.test(spec)) return "emergency";
-  if (tokens.some((t) => HAND_TAGS.test(t) && !NOT_HAND_TAGS.test(t))) return "hand";
-  if (tokens.some((t) => GP_TAGS.test(t))) return "gp";
-  if (tokens.some((t) => PAEDIATRIC_TAGS.test(t))) return wanted === "paediatrics" ? "gp" : "other";
+    return as("emergency");
+  if (EMERGENCY_WORDS.test(spec)) return as("emergency");
+  const usable = tokens.filter((t) => !NOT_HAND_TAGS.test(t));
+  const strong = usable.filter((t) => HAND_STRONG_TAGS.test(t));
+  if (strong.length > 0) {
+    const mixed = tokens.some(
+      (t) => !HAND_STRONG_TAGS.test(t) && !HAND_SPORT_TAGS.test(t) && !HAND_RELATED_TAGS.test(t),
+    );
+    return as("hand", mixed ? 1 : 0);
+  }
+  // Sports medicine qualifies on its own (or beside general medicine), not among unrelated specialties.
+  if (
+    usable.some((t) => HAND_SPORT_TAGS.test(t)) &&
+    tokens.every((t) => HAND_SPORT_TAGS.test(t) || HAND_RELATED_TAGS.test(t) || GP_TAGS.test(t))
+  )
+    return as("hand", 2);
+  if (tokens.some((t) => GP_TAGS.test(t))) {
+    if (NOT_GP_ALWAYS_NAME.test(name)) return as("other");
+    return as("gp", tokens.every((t) => GP_TAGS.test(t)) ? 0 : 2);
+  }
+  if (tokens.some((t) => PAEDIATRIC_TAGS.test(t)))
+    return as(wanted === "paediatrics" ? "gp" : "other");
   if (tokens.length === 0 && isDoctor) {
     if (HAND_NAME.test(name) && !NOT_HAND_NAME.test(name) && !THERAPY_ONLY_NAME.test(name))
-      return "hand";
-    if (PAEDIATRIC_NAME.test(name) && wanted === "paediatrics") return "gp";
-    if (NOT_GP_NAME.test(name) || THERAPY_ONLY_NAME.test(name)) return "other";
+      return as("hand");
+    if (PAEDIATRIC_NAME.test(name) && wanted === "paediatrics") return as("gp", 1);
+    if (NOT_GP_NAME.test(name) || NOT_GP_ALWAYS_NAME.test(name) || THERAPY_ONLY_NAME.test(name))
+      return as("other");
     // An untagged doctor's practice is, in practice, a GP.
-    return "gp";
+    return as("gp", 1);
   }
-  return "other";
+  return as("other");
+}
+
+export function specialtyOf(tags: Tags, wanted?: Specialty | "paediatrics"): Specialty {
+  return classify(tags, wanted).specialty;
+}
+
+/** Best fit first within a kind of care, then the nearest. */
+export function byFit(a: Place, b: Place): number {
+  return (
+    (a.tier ?? 0) - (b.tier ?? 0) || a.distanceKm - b.distanceKm || a.name.localeCompare(b.name)
+  );
+}
+
+const DAY = "(?:Mo|Tu|We|Th|Fr|Sa|Su)";
+const DAYS = `${DAY}(?:-${DAY})?(?:,${DAY}(?:-${DAY})?)*`;
+const TIME = "(?:[01]?\\d|2[0-4]):[0-5]\\d";
+const SPAN = `${TIME}-${TIME}`;
+const RULE = new RegExp(
+  `^(PH,\\s*)?(?:(${DAYS})(?:\\s+(${SPAN}(?:,\\s*${SPAN})*))?|(PH)\\s+(${SPAN}(?:,\\s*${SPAN})*))$`,
+);
+
+export type Hours = { always: boolean; text?: string; holidays: boolean };
+
+/**
+ * OpenStreetMap opening_hours as something safe to show: "24/7" and every day
+ * 00:00-24:00 mean always open, "PH" (public holidays) is a flag rather than
+ * jargon, plain day ranges stay as they are, and anything that does not parse
+ * is dropped. The raw string is never passed through.
+ */
+export function parseOpeningHours(raw: string | undefined): Hours | undefined {
+  const value = raw?.trim();
+  if (!value || value.length > 200) return undefined;
+  if (/^24\/7$/i.test(value)) return { always: true, holidays: true };
+  const rules = value
+    .split(";")
+    .map((r) => r.trim())
+    .filter(Boolean);
+  if (rules.length === 0) return undefined;
+  let holidays = false;
+  const kept: string[] = [];
+  let allDay = true;
+  const daysAllDay = new Set<string>();
+  for (const rule of rules) {
+    const m = RULE.exec(rule);
+    if (!m) return undefined;
+    const days = m[2];
+    const times = m[3] ?? m[5];
+    if (m[1] || m[4]) holidays = true;
+    if (m[4]) continue;
+    if (!times) return undefined;
+    if (/^00:00-24:00$/.test(times) && days) {
+      for (const part of days.split(",")) daysAllDay.add(part);
+    } else allDay = false;
+    kept.push(`${days} ${times.replace(/,\s*/g, ", ")}`);
+  }
+  const week = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+  const covered = new Set<string>();
+  for (const part of daysAllDay) {
+    const [a, b] = part.split("-") as [string, string | undefined];
+    const from = week.indexOf(a);
+    const to = b ? week.indexOf(b) : from;
+    for (let i = from; i <= to; i++) covered.add(week[i]!);
+  }
+  if (allDay && kept.length > 0 && covered.size === 7) return { always: true, holidays: true };
+  if (kept.length === 0) return undefined;
+  return { always: false, text: kept.join("; "), holidays };
+}
+
+/** English plain-words hours, or undefined when they cannot be read. */
+export function formatOpeningHours(raw: string | undefined): string | undefined {
+  const h = parseOpeningHours(raw);
+  if (!h) return undefined;
+  if (h.always) return "Open 24 hours";
+  return h.holidays ? `${h.text} (incl. public holidays)` : h.text;
 }
 
 function address(tags: Tags): string | undefined {
@@ -209,7 +327,7 @@ export function parseOverpass(
     const lat = el.lat ?? el.center?.lat;
     const lon = el.lon ?? el.center?.lon;
     if (!name || typeof lat !== "number" || typeof lon !== "number") continue;
-    const kind = specialtyOf(tags);
+    const { specialty: kind, tier } = classify(tags);
     if (specialty && kind !== specialty) continue;
     const id = `${el.type ?? "n"}${el.id ?? `${lat},${lon}`}`;
     if (seen.has(id)) continue;
@@ -222,17 +340,29 @@ export function parseOverpass(
         .split(";")
         .map((s) => s.trim().replace(/_/g, " "))
         .filter(Boolean)
-        .slice(0, 4),
+        .slice(0, 8),
       distanceKm: Math.round(distanceKm(origin, { lat, lon }) * 10) / 10,
       lat,
       lon,
       address: address(tags),
       phone: safePhone(tags.phone ?? tags["contact:phone"]),
       website: safeWebsite(tags.website ?? tags["contact:website"]),
-      openingHours: tags.opening_hours?.slice(0, 200),
+      ...hoursOf(tags.opening_hours),
+      tier,
     });
   }
-  return places.toSorted((a, b) => a.distanceKm - b.distanceKm || a.name.localeCompare(b.name));
+  return places.toSorted(specialty ? byFit : byDistance);
+}
+
+const byDistance = (a: Place, b: Place) =>
+  a.distanceKm - b.distanceKm || a.name.localeCompare(b.name);
+
+function hoursOf(raw: string | undefined): Pick<Place, "openingHours" | "hoursHolidays"> {
+  const h = parseOpeningHours(raw);
+  if (!h) return {};
+  return h.always
+    ? { openingHours: "24/7" }
+    : { openingHours: h.text, ...(h.holidays ? { hoursHolidays: true } : {}) };
 }
 
 /** A small in-memory LRU with a time limit: the same area is asked for again and again. */

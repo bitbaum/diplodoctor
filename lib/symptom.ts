@@ -14,6 +14,12 @@ import { SIDES, URGENCIES, type Urgency } from "./health-item";
 import { applyFloor, findRedFlags, mergeFlags, type FlagState } from "./red-flags";
 import { localeEnglishNames } from "@/i18n/routing";
 import { EMERGENCY_GUIDANCE, emergencyOnly } from "./emergency";
+import {
+  applyLastingFloor,
+  LASTING_NEXT_STEP,
+  lastingFloorApplies,
+  namesDoctor,
+} from "./lasting-floor";
 import { SITE } from "./site";
 
 /**
@@ -160,12 +166,29 @@ export function readingFromReply(
   reply: string,
   said: string,
   locale: Lang = "en",
+  today?: string,
 ): SymptomReading | null {
   const parsed = ReadingSchema.safeParse(extractJson(reply));
   if (!parsed.success) return null;
   const r = parsed.data;
   const redFlags = mergeFlags(findRedFlags(said), r.redFlags);
-  return emergencyOnly({ ...r, redFlags, urgency: applyFloor(r.urgency, redFlags) }, locale);
+  const lasting = {
+    said,
+    duration: r.duration,
+    onset: r.onset,
+    mechanism: r.mechanism,
+    functionLost: r.functionLost,
+    today,
+  };
+  const urgency = applyLastingFloor(applyFloor(r.urgency, redFlags), lasting);
+  // Lasting problem: the next step is a GP or specialist, unless the model's own already is
+  // one and it is not the weak "routine" kind of answer. Emergency text is replaced by emergencyOnly.
+  const raised = lastingFloorApplies(lasting) && urgency === "soon";
+  const nextStep =
+    raised && (r.urgency === "routine" || !namesDoctor(r.nextStep))
+      ? LASTING_NEXT_STEP[locale]
+      : r.nextStep;
+  return emergencyOnly({ ...r, redFlags, urgency, nextStep }, locale);
 }
 
 /** Everything the person said, for the rules and for what is saved. */
@@ -215,7 +238,12 @@ export async function checkSymptom(
         signal,
         fetchImpl: options.fetchImpl,
       });
-      const reading = readingFromReply(result.text, saidText(request), request.locale);
+      const reading = readingFromReply(
+        result.text,
+        saidText(request),
+        request.locale,
+        request.today,
+      );
       if (reading) return { ok: true, reading, servedBy: result.id, ownModel };
       console.warn(`[symptom] unreadable reply from ${result.id}`);
       links = links.filter((l) => linkId(l) !== result.id);

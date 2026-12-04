@@ -11,6 +11,7 @@ import {
   directionsHref,
   fallbackMapUrl,
   insuranceHintKey,
+  parseOpeningHours,
   isOsmUrl,
   isSpecialty,
   type CareResult,
@@ -100,7 +101,16 @@ export default function CarePage() {
   }, []);
 
   useEffect(() => {
-    if (status === "done") resultsRef.current?.focus({ preventScroll: false });
+    if (status !== "done") return;
+    const heading = resultsRef.current;
+    if (!heading) return;
+    // Bring the count and the first result up under the form, also on a phone
+    // where the form fills the screen; scroll-mt keeps a sticky bar off it.
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
     // Only when a fresh result arrives.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result]);
@@ -293,7 +303,7 @@ export default function CarePage() {
               id="results"
               ref={resultsRef}
               tabIndex={-1}
-              className="text-xl font-semibold tracking-tight outline-none"
+              className="scroll-mt-24 text-xl font-semibold tracking-tight outline-none"
             >
               {t("results", { count: result.places.length })}
             </h2>
@@ -350,6 +360,11 @@ export default function CarePage() {
 
 function PlaceCard({ place: p, km }: { place: Place; km: string }) {
   const t = useTranslations("Care");
+  const hours = parseOpeningHours(p.openingHours) && {
+    always: p.openingHours === "24/7",
+    text: p.openingHours,
+    holidays: Boolean(p.hoursHolidays),
+  };
   return (
     <li className="rounded-surface border border-border p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
@@ -360,9 +375,11 @@ function PlaceCard({ place: p, km }: { place: Place; km: string }) {
         {[t(`specialty.${p.specialty}`), ...p.specialities].join(" · ")}
       </p>
       {p.address && <p className="mt-2">{p.address}</p>}
-      {p.openingHours && (
+      {hours && (
         <p className="mt-1 text-sm text-fg-secondary">
-          {t("hours")}: {p.openingHours}
+          {hours.always
+            ? t("open24")
+            : `${t("hours")}: ${hours.text}${hours.holidays ? ` (${t("holidays")})` : ""}`}
         </p>
       )}
       <div className="mt-3 flex flex-wrap gap-2">
