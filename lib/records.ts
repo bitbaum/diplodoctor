@@ -1,4 +1,12 @@
-import { appointmentTime, itemDate, itemTitle, type HealthItem, type Urgency } from "./health-item";
+import {
+  appointmentTime,
+  appointmentWith,
+  itemDate,
+  itemTitle,
+  type HealthItem,
+  type Urgency,
+} from "./health-item";
+import { formatMeasurement } from "./measurement";
 import { reportDate, type ReportFile } from "./report";
 import { ROUTES } from "./routes";
 
@@ -13,6 +21,7 @@ export const RECORD_KINDS: readonly RecordKind[] = [
   "appointment",
   "note",
   "symptom",
+  "measurement",
 ];
 
 export type RecordRow = {
@@ -33,7 +42,7 @@ export type RecordRow = {
   urgency?: Urgency;
 };
 
-export function toRows(reports: ReportFile[], items: HealthItem[]): RecordRow[] {
+export function toRows(reports: ReportFile[], items: HealthItem[], locale = "en"): RecordRow[] {
   const fromReports = reports.map<RecordRow>((r) => ({
     id: r.id,
     kind: "report",
@@ -52,12 +61,19 @@ export function toRows(reports: ReportFile[], items: HealthItem[]): RecordRow[] 
       i.kind === "medication"
         ? [i.dose, i.schedule].filter(Boolean).join(" · ")
         : i.kind === "appointment"
-          ? (i.who ?? "")
-          : "",
+          ? (appointmentWith(i) ?? "")
+          : i.kind === "measurement"
+            ? formatMeasurement(i, locale)
+            : "",
     date: itemDate(i) ?? null,
     time: i.kind === "appointment" ? appointmentTime(i) : null,
     flagged: 0,
-    href: i.kind === "symptom" ? ROUTES.symptomById(i.id) : `${ROUTES.addRecord}?edit=${i.id}`,
+    href:
+      i.kind === "symptom"
+        ? ROUTES.symptomById(i.id)
+        : i.kind === "measurement"
+          ? ROUTES.measureOf(i.mtype)
+          : `${ROUTES.addRecord}?edit=${i.id}`,
     itemId: i.id,
     urgency: i.kind === "symptom" ? i.urgency : undefined,
   }));

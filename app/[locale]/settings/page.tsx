@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { OwnModelSettings } from "@/components/OwnModelSettings";
 import { shell } from "@/components/ui";
+import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
+import { ROUTES } from "@/lib/routes";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -19,7 +21,12 @@ export default async function SettingsPage({ params }: Params) {
 
   return (
     <main className={`${shell} py-10 sm:py-14`}>
-      <h1 className="headline text-4xl sm:text-5xl">{t("title")}</h1>
+      <h1 className="headline text-3xl sm:text-4xl">{t("title")}</h1>
+      <p className="mt-3">
+        <Link href={ROUTES.profile} className="text-link inline-flex min-h-11 items-center">
+          {t("profile")}
+        </Link>
+      </p>
 
       <section id="ai" aria-labelledby="ai-title" className="mt-10 scroll-mt-8">
         <h2 id="ai-title" className="text-2xl font-semibold tracking-tight">

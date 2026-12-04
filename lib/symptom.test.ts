@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildSymptomMessages, readingFromReply, SymptomRequestSchema } from "./symptom";
+import {
+  buildSymptomMessages,
+  checkSymptom,
+  EMERGENCY_GUIDANCE,
+  readingFromReply,
+  SymptomRequestSchema,
+} from "./symptom";
 
 const SAID =
   "my index finger has hurt for almost two months since it was squeezed, I can't grip or unscrew bottle caps, it isn't hot or inflamed, it isn't getting better";
@@ -99,5 +105,93 @@ describe("the symptom request", () => {
     expect(text).toContain("Today is 2026-12-04");
     expect(text).toContain("in German");
     expect(user!.content).toContain("Q: Since when?\nA: two months");
+  });
+});
+
+describe("an emergency reading", () => {
+  const emergency = reply({
+    urgency: "emergency",
+    answer: "Could be a fracture. An X-ray may be considered. Rest, ice and elevate it; see a GP.",
+    nextStep: "See a GP this week.",
+    followUps: ["Which hand?"],
+  });
+
+  it("carries only the emergency guidance, in code, whatever the model wrote", () => {
+    const r = readingFromReply(emergency, SAID, "en")!;
+    expect(r.urgency).toBe("emergency");
+    expect(r.answer).toBe(EMERGENCY_GUIDANCE.en.answer);
+    expect(r.nextStep).toBe(EMERGENCY_GUIDANCE.en.nextStep);
+    expect(r.followUps).toEqual([]);
+    expect(`${r.answer} ${r.nextStep}`).not.toMatch(/x-?ray|\bice\b|\brest\b|\bGP\b|self-care/i);
+    expect(r.answer).toContain("144");
+    expect(r.answer).toContain("112");
+  });
+
+  it("is in the person's language", () => {
+    expect(readingFromReply(emergency, SAID, "de")!.answer).toBe(EMERGENCY_GUIDANCE.de.answer);
+  });
+
+  it("is also what a rule-raised emergency gets", () => {
+    const r = readingFromReply(
+      reply(),
+      "my chest pain started an hour ago and I cannot breathe",
+      "en",
+    )!;
+    expect(r.urgency).toBe("emergency");
+    expect(r.answer).toBe(EMERGENCY_GUIDANCE.en.answer);
+  });
+
+  it("leaves a routine reading alone", () => {
+    expect(readingFromReply(reply(), SAID, "en")!.answer).toMatch(/ligament/);
+  });
+});
+
+describe("checkSymptom over the free chain", () => {
+  const env = { GROQ_API_KEY: "a", OPENROUTER_API_KEY: "b" };
+  const request = SymptomRequestSchema.parse({ said: SAID, locale: "en" });
+  const served: string[] = [];
+  /** A vendor whose answer depends on which model was asked. */
+  const vendor = (answer: (n: number, model: string) => string | Promise<string>): typeof fetch =>
+    (async (_url: string | URL | Request, init?: RequestInit) => {
+      const model = JSON.parse(String(init?.body ?? "{}")).model as string;
+      served.push(model);
+      const content = await answer(served.length, model);
+      return Response.json({ choices: [{ message: { role: "assistant", content } }] });
+    }) as typeof fetch;
+
+  it("tries the next link when the first answers with junk", async () => {
+    served.length = 0;
+    const out = await checkSymptom(request, {
+      env,
+      fetchImpl: vendor((n) => (n === 1 ? "I am sorry, here is no JSON" : reply())),
+    });
+    expect(out.ok).toBe(true);
+    expect(served).toHaveLength(2);
+    expect(new Set(served).size).toBe(2);
+    if (out.ok) expect(out.servedBy).toContain(served[1]!);
+  });
+
+  it("is unreadable only after every link, and one retry, said junk", async () => {
+    served.length = 0;
+    const out = await checkSymptom(request, { env, fetchImpl: vendor(() => "not json") });
+    expect(out).toEqual({ ok: false, error: "unreadable" });
+    expect(served.length).toBeGreaterThan(2);
+    expect(served.length).toBeLessThanOrEqual(16);
+  });
+
+  it("keeps its deadline when a link is slow", async () => {
+    const started = Date.now();
+    const out = await checkSymptom(request, {
+      env,
+      deadlineMs: 1_500,
+      fetchImpl: ((_u: unknown, init?: RequestInit) =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () =>
+            reject(new DOMException("aborted", "AbortError")),
+          );
+        })) as typeof fetch,
+    });
+    expect(out).toEqual({ ok: false, error: "busy" });
+    expect(Date.now() - started).toBeLessThan(4_000);
   });
 });

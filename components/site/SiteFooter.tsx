@@ -34,7 +34,9 @@ export async function SiteFooter() {
             l("records", ROUTES.records),
             l("ask", ROUTES.ask),
             l("new", ROUTES.newReport),
-            l("people", ROUTES.people),
+            l("care", ROUTES.care),
+            l("measure", ROUTES.measure),
+            l("profile", ROUTES.profile),
             l("settings", ROUTES.settings),
           ],
         },
@@ -63,6 +65,21 @@ export async function SiteFooter() {
           <span className="flex items-center md:hidden">
             <Languages />
             <ThemeToggle />
+          </span>
+          <span className="flex flex-wrap items-center gap-x-4 font-semibold text-fg-primary">
+            {t("emergency")}
+            <a
+              href="tel:144"
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              144
+            </a>
+            <a
+              href="tel:112"
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              112
+            </a>
           </span>
           <span className="max-w-copy">{t("disclaimer")}</span>
           <span>{t("openSource")}</span>

@@ -14,13 +14,13 @@
     "ecosystem": "Ecosystem",
     "menu": "Menu",
     "skip": "Skip to content",
-    "people": "People",
     "dark": "Dark mode",
     "account": "Account",
     "signIn": "Sign in",
     "today": "Today",
     "records": "Records",
-    "ask": "Ask"
+    "ask": "Ask",
+    "care": "Find care"
   },
   "Footer": {
     "tagline": "The health layer of the fleet: an agent that reads the report, and the people you choose to help.",
@@ -41,58 +41,26 @@
       "license": "MIT licence",
       "orangecat": "Diplodoctor on OrangeCat",
       "solon": "Diplodoctor on Solon",
-      "people": "People who help",
       "today": "Today",
       "records": "Records",
-      "ask": "Ask"
+      "ask": "Ask",
+      "care": "Find care",
+      "measure": "Log a measurement",
+      "profile": "Profile"
     },
-    "disclaimer": "Beta: running, not released. Diplodoctor gives health information, not a diagnosis, and is not a medical device or a substitute for a doctor. In an emergency, call your emergency number.",
+    "disclaimer": "Beta: running, not released. Diplodoctor gives health information, not a diagnosis, and is not a medical device or a substitute for a doctor.",
     "openSource": "Open source under the MIT licence. Built in Zürich.",
-    "fleet": "The fleet"
+    "fleet": "The fleet",
+    "emergency": "Emergency? Call"
   },
   "Home": {
     "hero": {
       "kicker": "Open, private, your choice of help",
       "line1": "Your health,",
       "line2": "in one place.",
-      "lede": "Keep results, medicines and appointments together. Add a lab report and see what it says, in plain words.",
-      "open": "Start your file",
+      "lede": "Tell us what is wrong, read a lab report, log your weight or blood pressure, and find a doctor near you.",
+      "open": "Tell us what's wrong",
       "sample": "See an example"
-    },
-    "example": {
-      "label": "Example",
-      "title": "One value, read",
-      "s1": {
-        "tool": "Read",
-        "text": "Ferritin 14 µg/L, range 15 – 150"
-      },
-      "s2": {
-        "tool": "Checked",
-        "text": "Below range, by arithmetic, not by the model"
-      },
-      "s3": {
-        "tool": "Before",
-        "text": "22 µg/L in May, falling"
-      },
-      "s4": {
-        "tool": "Ask",
-        "text": "Should we look for a cause?"
-      }
-    },
-    "how": {
-      "title": "How it works",
-      "add": {
-        "title": "Add what you have",
-        "body": "A lab report, a medicine, an appointment."
-      },
-      "read": {
-        "title": "Understand it",
-        "body": "Every value, its range and where it came from."
-      },
-      "ask": {
-        "title": "Keep it together",
-        "body": "One place, ready for your next visit."
-      }
     },
     "privacy": {
       "title": "Private by design",
@@ -110,33 +78,28 @@
         "body": "Free shared ones, or your own key."
       }
     },
-    "tiersTitle": "Three kinds of help",
-    "tiersLead": "You choose who explains. Each is labelled for what it is.",
-    "tiers": {
-      "ai": {
-        "name": "Any AI model",
-        "can": "Reads and explains your report.",
-        "limit": "Software. No diagnosis."
-      },
-      "assistant": {
-        "name": "A health assistant",
-        "can": "Anyone, under a name or a pseudonym. Explains, translates, shares experience.",
-        "limit": "An opinion, not medical advice."
-      },
-      "licensed": {
-        "name": "A licensed professional",
-        "can": "A verified licence. May advise and treat where licensed.",
-        "limit": "Planned. Can stay pseudonymous."
-      }
-    },
-    "peopleLink": "How people can help",
     "status": {
       "text": "Beta: running, not released.",
       "link": "What works today"
     },
-    "closing": {
-      "title": "Start with what you have.",
-      "cta": "Start your file"
+    "can": {
+      "title": "What you can do",
+      "symptom": {
+        "title": "Tell us what's wrong",
+        "body": "Say it in your own words and get a next step."
+      },
+      "report": {
+        "title": "Read a report",
+        "body": "A lab report in plain words."
+      },
+      "measure": {
+        "title": "Log a measurement",
+        "body": "Weight, blood pressure, glucose and more."
+      },
+      "care": {
+        "title": "Find care",
+        "body": "Doctors, clinics and pharmacies near you."
+      }
     }
   },
   "Reports": {
@@ -189,8 +152,6 @@
       "original": "Original"
     },
     "errors": {
-      "not_configured": "Free models are off on this site right now. Use your own model, or file the report by hand.",
-      "busy": "No model answered. Today's free budget may be used up, or a provider is down. Your own model is not affected.",
       "busy_own": "Your model did not answer. The key may be out of credit or revoked. Check it in settings, or remove it to use the free models.",
       "no_vision": "No available model can read a photo right now. Paste the text instead, or connect your own model that can read images.",
       "rate_limited": "That is a lot of reports in a short time. Free models allow a few per hour; your own model allows many more.",
@@ -199,10 +160,10 @@
       "empty": "Paste the report's text or add a photo of it.",
       "bad_image": "That file is not usable as a photo. Send a JPEG, PNG or WebP image.",
       "too_many_pages": "That is more than {max} pages. Add the pages that carry the values.",
-      "offline": "Diplodoctor could not be reached. Check your connection and try again.",
-      "unknown": "The reading did not go through. Try again in a minute."
+      "server": "Something went wrong on our side. Try again."
     },
-    "example": "See an example first"
+    "example": "See an example first",
+    "retry": "Retry"
   },
   "Report": {
     "sampleBanner": "A worked example. Every personal detail is invented.",
@@ -270,9 +231,9 @@
     "docTitle": "The document",
     "language": "Language",
     "whoEyebrow": "A person",
-    "whoTitle": "Want a person to look at it?",
-    "whoBody": "A person can tell you more: an assistant for experience, a licensed professional for medical advice. Not built yet. Export the anonymised file and take it to someone you trust.",
-    "findClinician": "How people can help",
+    "whoTitle": "Want a doctor to look at it?",
+    "whoBody": "Take the anonymised export to a doctor you choose.",
+    "findClinician": "Find a doctor near you",
     "exportAnon": "Export anonymised, to share with a person",
     "export": "Export the full report",
     "saveCopy": "Save a copy to my reports",
@@ -300,7 +261,8 @@
     "use": "Use this model",
     "saved": "Saved in this browser. New readings use it.",
     "tooMany": "Too many checks in a short time. Wait a few minutes and try again.",
-    "unreachable": "Could not reach Diplodoctor to check the key. Check your connection."
+    "unreachable": "Could not reach Diplodoctor to check the key. Check your connection.",
+    "profile": "Your profile"
   },
   "Records": {
     "title": "Records",
@@ -310,7 +272,8 @@
       "medication": "Medicines",
       "appointment": "Appointments",
       "note": "Notes",
-      "symptom": "Symptoms"
+      "symptom": "Symptoms",
+      "measurement": "Measurements"
     },
     "kind": "Type",
     "flagged": "Needs a look",
@@ -639,65 +602,6 @@
       "cta": "Read a report"
     }
   },
-  "People": {
-    "metaTitle": "People who help",
-    "metaDescription": "Health assistants and licensed professionals: how people will help alongside Diplodoctor, and what each is allowed to say.",
-    "eyebrow": "People",
-    "title": "A person, when you want one",
-    "lead": "Diplodoctor's AI explains a report. You may want a person too. The two kinds differ in who may say what, not in who is better. You decide whom to ask.",
-    "noneTitle": "Nobody is listed yet",
-    "noneBody": "Nobody has joined yet, so nobody is shown. There are no invented profiles or ratings here, and there will not be. For now, export the anonymised file and take it to someone you trust.",
-    "listedUnder": "Listed under {identity}",
-    "assistant": {
-      "name": "Health assistant",
-      "identity": "a name or a pseudonym",
-      "does1": "Explains in plain words, in your language",
-      "does2": "Shares experience and their view, for a price they set",
-      "doesNot": "Their view is an opinion, not medical advice. They may or may not hold a health qualification and say so.",
-      "checks": "Shown with how helpful people found them."
-    },
-    "licensed": {
-      "name": "Licensed professional",
-      "identity": "a verified licence, and a name or a pseudonym",
-      "does1": "Advises on what a result means for you",
-      "does2": "Diagnoses and treats where licensed",
-      "doesNot": "Only where they are licensed.",
-      "checks": "Licence checked against the public register, and provable without revealing who they are (planned)."
-    },
-    "wantTitle": "Want to offer this?",
-    "wantBody": "Anyone can offer help as a service on OrangeCat and be paid there, in any currency. The labels, licence check and helpfulness record are not built yet.",
-    "offer": "Offer a service on OrangeCat",
-    "seeRoadmap": "See the roadmap",
-    "clinic": {
-      "eyebrow": "For clinics and practices",
-      "title": "Your patients' reports, read before the appointment",
-      "lead": "A clinic could use Diplodoctor the way a patient does, and later on its own terms:",
-      "c1": "Patients arrive with results read and questions written.",
-      "c2": "A patient hands over their file by choice.",
-      "c3": "A model inside your own walls: patient data never leaves.",
-      "status": "Planned. On the roadmap."
-    },
-    "rulesTitle": "Rules that do not bend",
-    "rules": {
-      "label": {
-        "title": "Everyone is labelled",
-        "body": "An assistant is shown as an assistant, a licensed professional as one. The label says what they may do, not who is better."
-      },
-      "pseudonym": {
-        "title": "Names are optional on every side",
-        "body": "Everyone may use a pseudonym. A licence can be proven without revealing who holds it (planned)."
-      },
-      "share": {
-        "title": "You decide what leaves",
-        "body": "A person gets the anonymised file unless you share more."
-      },
-      "place": {
-        "title": "Advice counts where it is licensed",
-        "body": "Medical advice only counts from someone licensed where you are treated."
-      }
-    },
-    "start": "Read a report"
-  },
   "Auth": {
     "signIn": "Sign in",
     "signInTitle": "Sign in",
@@ -839,7 +743,12 @@
     },
     "synced": "Kept on this device and in your account.",
     "notes": "Symptoms and notes",
-    "noNotes": "Nothing yet."
+    "noNotes": "Nothing yet.",
+    "log": "Log a measurement",
+    "nudge": "Time to log your {name}",
+    "nudgeLabel": "Reminders",
+    "logNow": "Log now",
+    "profile": "Profile, {percent}% complete"
   },
   "Add": {
     "title": {
@@ -920,10 +829,8 @@
       "queue": "Queue a message…"
     },
     "errors": {
-      "not_configured": "No model is available right now. Add your own key in Settings.",
-      "busy": "The free models are busy. Try again in a moment, or use your own key in Settings.",
-      "rate": "Too many questions for now. Try again later.",
-      "generic": "That did not work."
+      "server": "Something went wrong on our side. Try again.",
+      "rate": "Too many questions for now. Try again later."
     },
     "disclaimer": "Information, not a diagnosis.",
     "offer": "Save this as a symptom check-in"
@@ -953,7 +860,6 @@
     "checking": "Checking…",
     "save": "Save to my file",
     "notice": "Health information, not a diagnosis.",
-    "nextStep": "Next step",
     "followUps": "A few details would help",
     "update": "Update",
     "useOwn": "Use your own key",
@@ -972,11 +878,9 @@
       }
     },
     "errors": {
-      "not_configured": "No model is available right now.",
-      "busy": "The free models are busy. Try again in a moment.",
+      "server": "Something went wrong on our side. Try again.",
       "rate": "Too many checks for now. Try again later.",
-      "unreadable": "That could not be read. Try again, in other words.",
-      "generic": "That did not work."
+      "unreadable": "That could not be read. Retry, or say it in other words."
     },
     "savedTitle": "Symptom",
     "facts": {
@@ -993,6 +897,171 @@
     "back": "Back to Today",
     "delete": "Delete",
     "confirmDelete": "Delete this from your file?",
-    "notFound": "That is not on this device."
+    "notFound": "That is not on this device.",
+    "result": "Result",
+    "edit": "Change",
+    "yourWords": "Your words",
+    "call144": "Call 144",
+    "call112": "Or call 112",
+    "nextCare": {
+      "gp": "Find a GP near you",
+      "hand": "Find a GP or hand specialist near you",
+      "emergency": "Find an emergency department"
+    },
+    "saved": "Saved to your file.",
+    "openRecord": "Open record",
+    "findCare": "Find care",
+    "retry": "Retry"
+  },
+  "Measure": {
+    "title": "Log a measurement",
+    "what": "What to log",
+    "types": {
+      "weight": "Weight",
+      "bp": "Blood pressure",
+      "glucose": "Glucose",
+      "temperature": "Temperature",
+      "pain": "Pain",
+      "sleep": "Sleep",
+      "steps": "Steps",
+      "other": "Other"
+    },
+    "systolic": "Top number (systolic)",
+    "diastolic": "Bottom number (diastolic)",
+    "pulseLabel": "Pulse (optional)",
+    "pulse": "pulse",
+    "name": "Name",
+    "unit": "Unit",
+    "save": "Save",
+    "now": "Now. Change",
+    "when": "When",
+    "saved": "Saved:",
+    "another": "Log another",
+    "flag": {
+      "low": "Low",
+      "high": "High"
+    },
+    "flagNote": "Outside the general adult range. Information, not a diagnosis.",
+    "findCare": "Find care",
+    "errors": {
+      "required": "Enter a number.",
+      "implausible": "That looks off. Check the number.",
+      "bp_order": "The top number must be higher than the bottom one."
+    },
+    "trend": "Trend",
+    "period": "Period",
+    "days": "{days} days",
+    "latest": "Latest",
+    "none": "Nothing logged yet.",
+    "noneInPeriod": "Nothing in the last {days} days.",
+    "chartLabel": "{name}: {count, plural, one {# value} other {# values}} in the last {days} days",
+    "reminder": "Reminder",
+    "schedule": {
+      "none": "No reminder",
+      "daily": "Daily",
+      "weekly": "Weekly"
+    },
+    "reminderNote": "Shown on Today when due. Stays on this device.",
+    "confirmDelete": "Delete this entry?",
+    "delete": "Delete"
+  },
+  "Profile": {
+    "title": "Profile",
+    "lead": "Kept on this device. Helps Find care and Ask.",
+    "meter": "{done} of {total} filled in",
+    "meterLabel": "Profile completeness",
+    "next": "Next: add {field}",
+    "fields": {
+      "birthYear": "Birth year",
+      "sex": "Sex",
+      "heightCm": "Height (cm)",
+      "insuranceModel": "Insurance model",
+      "postcode": "Postcode",
+      "canton": "Canton",
+      "languages": "Languages",
+      "emergencyContact": "Emergency contact"
+    },
+    "sex": {
+      "female": "Female",
+      "male": "Male",
+      "other": "Other",
+      "prefer_not": "Prefer not to say"
+    },
+    "optional": "Optional.",
+    "heightNote": "With your weight, gives a BMI hint in Ask.",
+    "insurance": {
+      "standard": "Standard",
+      "family_doctor": "Family doctor",
+      "hmo": "HMO",
+      "telmed": "Telmed"
+    },
+    "insuranceNote": "Find care uses it to say where to go first.",
+    "postcodeNote": "Fills in Find care. Never sent to the AI.",
+    "emergencyNote": "Stays on this device. Never sent to the AI.",
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "it": "Italiano",
+      "en": "English",
+      "es": "Español"
+    },
+    "findCare": "Find care",
+    "clear": "Clear profile",
+    "confirmClear": "Delete your profile from this device?"
+  },
+  "Care": {
+    "title": "Find care",
+    "lead": "Doctors, clinics and pharmacies near you.",
+    "emergency": "Emergency? Call",
+    "call144": "144 (ambulance)",
+    "call112": "112",
+    "where": "Postcode or city",
+    "placeholder": "For example 8001 or Bern",
+    "search": "Search",
+    "searching": "Searching…",
+    "useLocation": "Use my location",
+    "consent": "Your browser asks first. We round it to about 1 km and keep nothing.",
+    "hintGp": "Your insurance model may require going to your GP or HMO practice first. Check before you go.",
+    "hintTelmed": "Your insurance model may require calling your Telmed line first.",
+    "filter": "Type of care",
+    "all": "All",
+    "specialty": {
+      "gp": "GP",
+      "hand": "Hand and bones",
+      "emergency": "Emergency",
+      "pharmacy": "Pharmacy",
+      "other": "Other"
+    },
+    "results": "{count, plural, one {# place nearby} other {# places nearby}}",
+    "none": "Nothing found here. Try a wider area.",
+    "wider": "Search {km} km",
+    "coverage": "Check coverage with your insurer.",
+    "osm": "© OpenStreetMap contributors",
+    "km": "{km} km",
+    "hours": "Hours",
+    "call": "Call",
+    "website": "Website",
+    "directions": "Directions",
+    "errors": {
+      "not_found": "We could not find that place.",
+      "unavailable": "The map service is not answering. Try again in a moment.",
+      "rate": "Too many searches. Try again later.",
+      "denied": "Location was not shared. Type a postcode or city instead.",
+      "no_location": "This device cannot share a location. Type a postcode or city instead."
+    },
+    "soon": {
+      "title": "Coming",
+      "badge": "Coming"
+    },
+    "abroad": {
+      "title": "Care abroad",
+      "body": "Treatment in another country is not here yet. Tell us what you need.",
+      "cta": "Tell us in Ask"
+    },
+    "goods": {
+      "title": "Goods and services",
+      "body": "Aids, therapy and services from people on OrangeCat.",
+      "cta": "Browse OrangeCat"
+    }
   }
 }

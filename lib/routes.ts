@@ -17,6 +17,11 @@ export const ROUTES = {
   sampleReport: "/reports/sample",
   reportById: (id: string) => `/reports/${id}`,
   people: "/people",
+  care: "/care",
+  careFor: (specialty: string) => `/care?specialty=${specialty}`,
+  measure: "/measure",
+  measureOf: (type: string) => `/measure?type=${type}`,
+  profile: "/profile",
   settings: "/settings",
   ownModel: "/settings#ai",
   platform: "/platform",
@@ -32,6 +37,7 @@ export const API = {
   health: "/api/health",
   transcribe: "/api/transcribe",
   symptom: "/api/symptom",
+  care: "/api/care",
 } as const;
 
 /** The three planes this product sits on, and its own repository. */

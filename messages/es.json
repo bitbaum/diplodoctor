@@ -14,13 +14,13 @@
     "ecosystem": "Ecosistema",
     "menu": "Menú",
     "skip": "Saltar al contenido",
-    "people": "Personas",
     "dark": "Modo oscuro",
     "account": "Cuenta",
     "signIn": "Iniciar sesión",
     "today": "Hoy",
     "records": "Historial",
-    "ask": "Preguntas"
+    "ask": "Preguntas",
+    "care": "Buscar atención"
   },
   "Footer": {
     "tagline": "La capa de salud de la flota: un agente que lee el informe y las personas que usted elija para ayudarle.",
@@ -41,58 +41,26 @@
       "license": "Licencia MIT",
       "orangecat": "Diplodoctor en OrangeCat",
       "solon": "Diplodoctor en Solon",
-      "people": "Personas que ayudan",
       "today": "Hoy",
       "records": "Historial",
-      "ask": "Preguntas"
+      "ask": "Preguntas",
+      "care": "Buscar atención",
+      "measure": "Anotar una medición",
+      "profile": "Perfil"
     },
-    "disclaimer": "Beta: en funcionamiento, no publicado. Diplodoctor ofrece información de salud, no un diagnóstico, y no es un producto sanitario ni sustituye a un médico. En una emergencia, llame a su número de emergencias.",
+    "disclaimer": "Beta: en funcionamiento, no publicado. Diplodoctor ofrece información de salud, no un diagnóstico, y no es un producto sanitario ni sustituye a un médico.",
     "openSource": "Código abierto bajo la licencia MIT. Hecho en Zúrich.",
-    "fleet": "La flota"
+    "fleet": "La flota",
+    "emergency": "¿Urgencia? Llame al"
   },
   "Home": {
     "hero": {
       "kicker": "Abierto, privado, con la ayuda que usted elija",
       "line1": "Su salud,",
       "line2": "en un solo lugar.",
-      "lede": "Mantenga juntos resultados, medicamentos y citas. Añada un informe de laboratorio y lea lo que dice, en palabras sencillas.",
-      "open": "Empiece su historial",
+      "lede": "Cuéntenos qué le pasa, lea un informe de laboratorio, anote su peso o tensión y encuentre un médico cerca de usted.",
+      "open": "Cuéntenos qué le pasa",
       "sample": "Ver un ejemplo"
-    },
-    "example": {
-      "label": "Ejemplo",
-      "title": "Un valor, leído",
-      "s1": {
-        "tool": "Leído",
-        "text": "Ferritina 14 µg/L, intervalo 15 – 150"
-      },
-      "s2": {
-        "tool": "Comprobado",
-        "text": "Por debajo del intervalo, por aritmética, no por el modelo"
-      },
-      "s3": {
-        "tool": "Antes",
-        "text": "22 µg/L en mayo, en descenso"
-      },
-      "s4": {
-        "tool": "Preguntar",
-        "text": "¿Hay que buscar una causa?"
-      }
-    },
-    "how": {
-      "title": "Cómo funciona",
-      "add": {
-        "title": "Añada lo que tenga",
-        "body": "Un informe de laboratorio, un medicamento, una cita."
-      },
-      "read": {
-        "title": "Entenderlo",
-        "body": "Cada valor, su rango y de dónde sale."
-      },
-      "ask": {
-        "title": "Todo junto",
-        "body": "Un solo lugar, listo para su próxima visita."
-      }
     },
     "privacy": {
       "title": "Privado por diseño",
@@ -110,33 +78,28 @@
         "body": "Gratuitos compartidos, o su propia clave."
       }
     },
-    "tiersTitle": "Tres tipos de ayuda",
-    "tiersLead": "Usted elige quién explica. Cada uno se etiqueta por lo que es.",
-    "tiers": {
-      "ai": {
-        "name": "Cualquier modelo de IA",
-        "can": "Lee y explica su informe.",
-        "limit": "Es software. No diagnostica."
-      },
-      "assistant": {
-        "name": "Un asistente de salud",
-        "can": "Cualquiera, con un nombre o un seudónimo. Explica, traduce, comparte experiencia.",
-        "limit": "Una opinión, no un consejo médico."
-      },
-      "licensed": {
-        "name": "Un profesional sanitario habilitado",
-        "can": "Habilitación verificada. Puede aconsejar y tratar donde está habilitado.",
-        "limit": "Previsto. Puede seguir usando seudónimo."
-      }
-    },
-    "peopleLink": "Cómo pueden ayudar las personas",
     "status": {
       "text": "Beta: en funcionamiento, no publicado.",
       "link": "Qué funciona hoy"
     },
-    "closing": {
-      "title": "Empiece por lo que tenga.",
-      "cta": "Empiece su historial"
+    "can": {
+      "title": "Qué puede hacer",
+      "symptom": {
+        "title": "Cuéntenos qué le pasa",
+        "body": "Con sus palabras, y un siguiente paso."
+      },
+      "report": {
+        "title": "Leer un informe",
+        "body": "Un informe de laboratorio en palabras sencillas."
+      },
+      "measure": {
+        "title": "Anotar una medición",
+        "body": "Peso, tensión, glucosa y más."
+      },
+      "care": {
+        "title": "Buscar atención",
+        "body": "Médicos, clínicas y farmacias cerca de usted."
+      }
     }
   },
   "Reports": {
@@ -189,8 +152,6 @@
       "original": "Original"
     },
     "errors": {
-      "not_configured": "Los modelos gratuitos están desactivados en este sitio ahora mismo. Use su propio modelo o archive el informe a mano.",
-      "busy": "Ningún modelo respondió. Puede que se haya agotado el presupuesto gratuito de hoy, o que un proveedor esté caído. Su propio modelo no se ve afectado.",
       "busy_own": "Su modelo no respondió. Es posible que la clave se haya quedado sin crédito o haya sido revocada. Compruébela en los ajustes o elimínela para usar los modelos gratuitos.",
       "no_vision": "Ningún modelo disponible puede leer una foto ahora mismo. Pegue en su lugar el texto o conecte su propio modelo capaz de leer imágenes.",
       "rate_limited": "Son muchos informes en poco tiempo. Los modelos gratuitos permiten unos pocos por hora; su propio modelo permite muchos más.",
@@ -199,10 +160,10 @@
       "empty": "Pegue el texto del informe o añada una foto.",
       "bad_image": "Ese archivo no se puede usar como foto. Envíe una imagen JPEG, PNG o WebP.",
       "too_many_pages": "Son más de {max} páginas. Añada las páginas que contienen los valores.",
-      "offline": "No se pudo contactar con Diplodoctor. Compruebe su conexión e inténtelo de nuevo.",
-      "unknown": "La lectura no se completó. Inténtelo de nuevo en un minuto."
+      "server": "Algo ha fallado por nuestra parte. Inténtelo de nuevo."
     },
-    "example": "Ver primero un ejemplo"
+    "example": "Ver primero un ejemplo",
+    "retry": "Reintentar"
   },
   "Report": {
     "sampleBanner": "Un ejemplo. Todos los datos personales son inventados.",
@@ -270,9 +231,9 @@
     "docTitle": "El documento",
     "language": "Idioma",
     "whoEyebrow": "Una persona",
-    "whoTitle": "¿Quiere que lo vea una persona?",
-    "whoBody": "Una persona puede decirle más: un asistente, por su experiencia; un profesional sanitario habilitado, para un consejo médico. Aún no está construido. Exporte el archivo anonimizado y llévelo a alguien de su confianza.",
-    "findClinician": "Cómo pueden ayudar las personas",
+    "whoTitle": "¿Quiere que lo vea un médico?",
+    "whoBody": "Lleve la exportación anonimizada a un médico de su elección.",
+    "findClinician": "Buscar un médico cerca de usted",
     "exportAnon": "Exportar anonimizado, para compartir con una persona",
     "export": "Exportar el informe completo",
     "saveCopy": "Guardar una copia en mis informes",
@@ -300,7 +261,8 @@
     "use": "Usar este modelo",
     "saved": "Guardado en este navegador. Las nuevas lecturas lo usan.",
     "tooMany": "Demasiadas comprobaciones en poco tiempo. Espere unos minutos e inténtelo de nuevo.",
-    "unreachable": "No se pudo contactar con Diplodoctor para comprobar la clave. Compruebe su conexión."
+    "unreachable": "No se pudo contactar con Diplodoctor para comprobar la clave. Compruebe su conexión.",
+    "profile": "Su perfil"
   },
   "Records": {
     "title": "Historial",
@@ -310,7 +272,8 @@
       "medication": "Medicamentos",
       "appointment": "Citas",
       "note": "Notas",
-      "symptom": "Síntomas"
+      "symptom": "Síntomas",
+      "measurement": "Mediciones"
     },
     "kind": "Tipo",
     "flagged": "Requiere atención",
@@ -639,65 +602,6 @@
       "cta": "Leer un informe"
     }
   },
-  "People": {
-    "metaTitle": "Personas que ayudan",
-    "metaDescription": "Asistentes de salud y profesionales sanitarios habilitados: cómo ayudarán las personas junto a Diplodoctor y qué puede decir cada uno.",
-    "eyebrow": "Personas",
-    "title": "Una persona, cuando usted la quiera",
-    "lead": "La IA de Diplodoctor explica un informe. Puede que usted quiera además a una persona. Los dos tipos se distinguen por quién puede decir qué, no por quién es mejor. Usted decide a quién preguntar.",
-    "noneTitle": "Todavía no hay nadie en la lista",
-    "noneBody": "Todavía no se ha incorporado nadie, así que no se muestra a nadie. Aquí no hay perfiles ni valoraciones inventados, y no los habrá. Por ahora, exporte el archivo anonimizado y llévelo a alguien de su confianza.",
-    "listedUnder": "Figura con {identity}",
-    "assistant": {
-      "name": "Asistente de salud",
-      "identity": "un nombre o un seudónimo",
-      "does1": "Explica con palabras sencillas, en su idioma",
-      "does2": "Comparte experiencia y opinión, por un precio que fijan ellos",
-      "doesNot": "Su opinión es una opinión, no un consejo médico. Pueden tener o no una titulación sanitaria, y lo indican.",
-      "checks": "Se muestra cuán útiles les encontraron otras personas."
-    },
-    "licensed": {
-      "name": "Profesional sanitario habilitado",
-      "identity": "una habilitación verificada, y un nombre o un seudónimo",
-      "does1": "Aconseja sobre lo que significa un resultado para usted",
-      "does2": "Diagnostica y trata donde está habilitado",
-      "doesNot": "Solo donde están habilitados.",
-      "checks": "Habilitación comprobada en el registro público y demostrable sin revelar quién es (previsto)."
-    },
-    "wantTitle": "¿Quiere ofrecer esto?",
-    "wantBody": "Cualquiera puede ofrecer ayuda como servicio en OrangeCat y cobrar allí, en cualquier moneda. Las etiquetas, la verificación de la habilitación y el registro de utilidad aún no están construidos.",
-    "offer": "Ofrecer un servicio en OrangeCat",
-    "seeRoadmap": "Ver la hoja de ruta",
-    "clinic": {
-      "eyebrow": "Para clínicas y consultas",
-      "title": "Los informes de sus pacientes, leídos antes de la cita",
-      "lead": "Una clínica podría usar Diplodoctor como lo hace un paciente y, más adelante, en sus propios términos:",
-      "c1": "Los pacientes llegan con los resultados leídos y las preguntas escritas.",
-      "c2": "Un paciente entrega su expediente por decisión propia.",
-      "c3": "Un modelo dentro de sus propias paredes: los datos de los pacientes nunca salen.",
-      "status": "Previsto. En la hoja de ruta."
-    },
-    "rulesTitle": "Reglas que no se doblan",
-    "rules": {
-      "label": {
-        "title": "Todos están identificados",
-        "body": "Un asistente se muestra como asistente, un profesional sanitario habilitado como tal. La etiqueta indica qué puede hacer, no quién es mejor."
-      },
-      "pseudonym": {
-        "title": "El nombre es opcional en todas las partes",
-        "body": "Todos pueden usar seudónimo. Una habilitación puede demostrarse sin revelar quién la posee (previsto)."
-      },
-      "share": {
-        "title": "Usted decide qué sale",
-        "body": "Una persona recibe el archivo anonimizado salvo que usted comparta más."
-      },
-      "place": {
-        "title": "El consejo vale donde hay habilitación",
-        "body": "El consejo médico solo vale si viene de alguien habilitado donde usted recibe tratamiento."
-      }
-    },
-    "start": "Leer un informe"
-  },
   "Auth": {
     "signIn": "Iniciar sesión",
     "signInTitle": "Iniciar sesión",
@@ -839,7 +743,12 @@
     },
     "synced": "Guardado en este dispositivo y en su cuenta.",
     "notes": "Síntomas y notas",
-    "noNotes": "Aún nada."
+    "noNotes": "Aún nada.",
+    "log": "Anotar una medición",
+    "nudge": "Es hora de anotar: {name}",
+    "nudgeLabel": "Recordatorios",
+    "logNow": "Anotar ahora",
+    "profile": "Perfil, {percent} % completo"
   },
   "Add": {
     "title": {
@@ -920,10 +829,8 @@
       "queue": "Poner un mensaje en cola…"
     },
     "errors": {
-      "not_configured": "Ahora mismo no hay ningún modelo disponible. Añada su propia clave en los ajustes.",
-      "busy": "Los modelos gratuitos están ocupados. Inténtelo en un momento o use su propia clave en los ajustes.",
-      "rate": "Demasiadas preguntas por ahora. Inténtelo más tarde.",
-      "generic": "No ha funcionado."
+      "server": "Algo ha fallado por nuestra parte. Inténtelo de nuevo.",
+      "rate": "Demasiadas preguntas por ahora. Inténtelo más tarde."
     },
     "disclaimer": "Información, no un diagnóstico.",
     "offer": "Guardar como revisión de síntoma"
@@ -953,7 +860,6 @@
     "checking": "Comprobando…",
     "save": "Guardar en mi historial",
     "notice": "Información de salud, no un diagnóstico.",
-    "nextStep": "Siguiente paso",
     "followUps": "Unos detalles más ayudarían",
     "update": "Actualizar",
     "useOwn": "Usar su propia clave",
@@ -972,11 +878,9 @@
       }
     },
     "errors": {
-      "not_configured": "Ahora mismo no hay ningún modelo disponible.",
-      "busy": "Los modelos gratuitos están ocupados. Inténtelo de nuevo en un momento.",
+      "server": "Algo ha fallado por nuestra parte. Inténtelo de nuevo.",
       "rate": "Demasiadas comprobaciones por ahora. Inténtelo más tarde.",
-      "unreadable": "No se pudo leer. Inténtelo con otras palabras.",
-      "generic": "No ha funcionado."
+      "unreadable": "No se pudo leer. Reintente, o dígalo con otras palabras."
     },
     "savedTitle": "Síntoma",
     "facts": {
@@ -993,6 +897,171 @@
     "back": "Volver a Hoy",
     "delete": "Eliminar",
     "confirmDelete": "¿Eliminar de su historial?",
-    "notFound": "No está en este dispositivo."
+    "notFound": "No está en este dispositivo.",
+    "result": "Resultado",
+    "edit": "Cambiar",
+    "yourWords": "Sus palabras",
+    "call144": "Llamar al 144",
+    "call112": "O llamar al 112",
+    "nextCare": {
+      "gp": "Buscar un médico de familia cerca de usted",
+      "hand": "Buscar un médico de familia o especialista de la mano cerca de usted",
+      "emergency": "Buscar un servicio de urgencias"
+    },
+    "saved": "Guardado en su historial.",
+    "openRecord": "Abrir la entrada",
+    "findCare": "Buscar atención",
+    "retry": "Reintentar"
+  },
+  "Measure": {
+    "title": "Anotar una medición",
+    "what": "Qué anotar",
+    "types": {
+      "weight": "Peso",
+      "bp": "Tensión",
+      "glucose": "Glucosa",
+      "temperature": "Temperatura",
+      "pain": "Dolor",
+      "sleep": "Sueño",
+      "steps": "Pasos",
+      "other": "Otro"
+    },
+    "systolic": "Número alto (sistólica)",
+    "diastolic": "Número bajo (diastólica)",
+    "pulseLabel": "Pulso (opcional)",
+    "pulse": "pulso",
+    "name": "Nombre",
+    "unit": "Unidad",
+    "save": "Guardar",
+    "now": "Ahora. Cambiar",
+    "when": "Cuándo",
+    "saved": "Guardado:",
+    "another": "Anotar otra",
+    "flag": {
+      "low": "Bajo",
+      "high": "Alto"
+    },
+    "flagNote": "Fuera del intervalo habitual en adultos. Información, no un diagnóstico.",
+    "findCare": "Buscar atención",
+    "errors": {
+      "required": "Escriba un número.",
+      "implausible": "Parece incorrecto. Revise el número.",
+      "bp_order": "El número alto debe ser mayor que el bajo."
+    },
+    "trend": "Evolución",
+    "period": "Periodo",
+    "days": "{days} días",
+    "latest": "Última",
+    "none": "Aún no hay nada anotado.",
+    "noneInPeriod": "Nada en los últimos {days} días.",
+    "chartLabel": "{name}: {count, plural, one {# valor} other {# valores}} en los últimos {days} días",
+    "reminder": "Recordatorio",
+    "schedule": {
+      "none": "Sin recordatorio",
+      "daily": "Cada día",
+      "weekly": "Cada semana"
+    },
+    "reminderNote": "Aparece en Hoy cuando toca. Se queda en este dispositivo.",
+    "confirmDelete": "¿Eliminar esta entrada?",
+    "delete": "Eliminar"
+  },
+  "Profile": {
+    "title": "Perfil",
+    "lead": "Se queda en este dispositivo. Ayuda a «Buscar atención» y «Preguntar».",
+    "meter": "{done} de {total} rellenados",
+    "meterLabel": "Perfil completado",
+    "next": "Siguiente: añadir {field}",
+    "fields": {
+      "birthYear": "Año de nacimiento",
+      "sex": "Sexo",
+      "heightCm": "Altura (cm)",
+      "insuranceModel": "Modelo de seguro",
+      "postcode": "Código postal",
+      "canton": "Cantón",
+      "languages": "Idiomas",
+      "emergencyContact": "Contacto de emergencia"
+    },
+    "sex": {
+      "female": "Mujer",
+      "male": "Hombre",
+      "other": "Otro",
+      "prefer_not": "Prefiero no decirlo"
+    },
+    "optional": "Opcional.",
+    "heightNote": "Con su peso, da una pista de IMC en «Preguntar».",
+    "insurance": {
+      "standard": "Estándar",
+      "family_doctor": "Médico de familia",
+      "hmo": "HMO",
+      "telmed": "Telmed"
+    },
+    "insuranceNote": "«Buscar atención» lo usa para decir adónde ir primero.",
+    "postcodeNote": "Rellena «Buscar atención». Nunca se envía a la IA.",
+    "emergencyNote": "Se queda en este dispositivo. Nunca se envía a la IA.",
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "it": "Italiano",
+      "en": "English",
+      "es": "Español"
+    },
+    "findCare": "Buscar atención",
+    "clear": "Borrar el perfil",
+    "confirmClear": "¿Eliminar su perfil de este dispositivo?"
+  },
+  "Care": {
+    "title": "Buscar atención",
+    "lead": "Médicos, clínicas y farmacias cerca de usted.",
+    "emergency": "¿Urgencia? Llame al",
+    "call144": "144 (ambulancia)",
+    "call112": "112",
+    "where": "Código postal o ciudad",
+    "placeholder": "Por ejemplo 8001 o Berna",
+    "search": "Buscar",
+    "searching": "Buscando…",
+    "useLocation": "Usar mi ubicación",
+    "consent": "Su navegador pregunta primero. La redondeamos a 1 km aproximadamente y no guardamos nada.",
+    "hintGp": "Su modelo de seguro puede exigir ir primero a su médico de familia o a su consulta HMO. Compruébelo antes de ir.",
+    "hintTelmed": "Su modelo de seguro puede exigir llamar primero a su línea Telmed.",
+    "filter": "Tipo de atención",
+    "all": "Todos",
+    "specialty": {
+      "gp": "Médico de familia",
+      "hand": "Mano y huesos",
+      "emergency": "Urgencias",
+      "pharmacy": "Farmacia",
+      "other": "Otro"
+    },
+    "results": "{count, plural, one {# lugar cercano} other {# lugares cercanos}}",
+    "none": "No se encontró nada aquí. Pruebe una zona más amplia.",
+    "wider": "Buscar a {km} km",
+    "coverage": "Compruebe la cobertura con su aseguradora.",
+    "osm": "© colaboradores de OpenStreetMap",
+    "km": "{km} km",
+    "hours": "Horario",
+    "call": "Llamar",
+    "website": "Sitio web",
+    "directions": "Cómo llegar",
+    "errors": {
+      "not_found": "No encontramos ese lugar.",
+      "unavailable": "El servicio de mapas no responde. Inténtelo de nuevo en un momento.",
+      "rate": "Demasiadas búsquedas. Inténtelo más tarde.",
+      "denied": "No se compartió la ubicación. Escriba un código postal o una ciudad.",
+      "no_location": "Este dispositivo no puede compartir la ubicación. Escriba un código postal o una ciudad."
+    },
+    "soon": {
+      "title": "Próximamente",
+      "badge": "Próximamente"
+    },
+    "abroad": {
+      "title": "Atención en el extranjero",
+      "body": "La atención en otro país aún no está aquí. Cuéntenos qué necesita.",
+      "cta": "Cuéntelo en «Preguntar»"
+    },
+    "goods": {
+      "title": "Bienes y servicios",
+      "body": "Ayudas, terapias y servicios de personas en OrangeCat.",
+      "cta": "Ver OrangeCat"
+    }
   }
 }

@@ -9,7 +9,7 @@ import { ROUTES } from "@/lib/routes";
 import { Logo } from "./Logo";
 
 /** The places in the header. Everything else is one scroll away, in the footer. */
-const NAV = ["today", "records", "ask", "people"] as const;
+const NAV = ["today", "records", "ask", "care"] as const;
 
 /**
  * The header is sitekit's application masthead: the menu, its phone fold,

@@ -18,6 +18,18 @@ export const card = "rounded-surface border border-border p-5 sm:p-6";
 
 export const shell = "section-shell";
 
+/** The one screen title: a size that fits a 390px phone, and one per screen. */
+export const pageTitle = "headline text-3xl sm:text-4xl";
+
+/** A short line under the title: at most two of them, never a paragraph. */
+export const lead = "mt-3 max-w-prose text-lg leading-relaxed text-fg-secondary";
+
+/** A calm block: soft surface, no frame. */
+export const soft = "card-soft";
+
+/** A choice pill, 44px tall (aria-pressed marks the chosen one). */
+export const chip = "chip";
+
 /** Shapes the account screens use, named as the fleet starter names them. */
 export const button = btnPrimary;
 export const buttonQuiet = btnQuiet;

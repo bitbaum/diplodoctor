@@ -17,6 +17,19 @@ import { z } from "zod";
 export const ITEM_KINDS = ["medication", "appointment", "note"] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 
+/** What a measurement can be of. `other` carries its own label and unit. */
+export const MEASURE_TYPES = [
+  "weight",
+  "bp",
+  "glucose",
+  "temperature",
+  "pain",
+  "sleep",
+  "steps",
+  "other",
+] as const;
+export type MeasureType = (typeof MEASURE_TYPES)[number];
+
 export const URGENCIES = ["routine", "soon", "emergency"] as const;
 export type Urgency = (typeof URGENCIES)[number];
 export const SIDES = ["left", "right", "both"] as const;
@@ -65,6 +78,22 @@ export const ItemSchema = z.discriminatedUnion("kind", [
   }),
   z.object({
     ...base,
+    kind: z.literal("measurement"),
+    mtype: z.enum(MEASURE_TYPES),
+    /** The number; for blood pressure the systolic one. */
+    value: z.number().finite(),
+    /** Diastolic, for blood pressure only. */
+    value2: z.number().finite().optional(),
+    /** Pulse in beats per minute, for blood pressure only. */
+    pulse: z.number().finite().optional(),
+    /** Name and unit, for `other` only. */
+    label: optionalText(60),
+    unit: optionalText(20),
+    /** When it was taken, local time, YYYY-MM-DDTHH:MM. */
+    takenAt: when,
+  }),
+  z.object({
+    ...base,
     kind: z.literal("symptom"),
     date: day,
     /** The person's own words, as they said or typed them. */
@@ -90,6 +119,7 @@ export type Medication = Extract<HealthItem, { kind: "medication" }>;
 export type Appointment = Extract<HealthItem, { kind: "appointment" }>;
 export type Note = Extract<HealthItem, { kind: "note" }>;
 export type Symptom = Extract<HealthItem, { kind: "symptom" }>;
+export type Measurement = Extract<HealthItem, { kind: "measurement" }>;
 
 export function parseItem(input: unknown): HealthItem | null {
   const parsed = ItemSchema.safeParse(input);
@@ -103,6 +133,7 @@ export function newItemId(): string {
 /** The day an item belongs to, as YYYY-MM-DD. A medicine without a start has none. */
 export function itemDate(item: HealthItem): string | undefined {
   if (item.kind === "appointment") return item.when.slice(0, 10);
+  if (item.kind === "measurement") return item.takenAt.slice(0, 10);
   if (item.kind === "note" || item.kind === "symptom") return item.date;
   return item.started;
 }
@@ -111,6 +142,7 @@ export function itemDate(item: HealthItem): string | undefined {
 export function itemTitle(item: HealthItem): string {
   if (item.kind === "medication") return item.name;
   if (item.kind === "appointment") return item.title;
+  if (item.kind === "measurement") return item.mtype === "other" ? (item.label ?? "") : item.mtype;
   if (item.kind === "symptom") {
     const part = item.bodyPart
       ? item.bodyPart.charAt(0).toUpperCase() + item.bodyPart.slice(1)
@@ -120,6 +152,22 @@ export function itemTitle(item: HealthItem): string {
       .join(", ");
   }
   return item.text.split("\n")[0]!.slice(0, 120);
+}
+
+const fold = (v: string) =>
+  v
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+/** Who an appointment is with, unless that only repeats the title ("GP" with "GP"). */
+export function appointmentWith(a: Pick<Appointment, "title" | "who">): string | undefined {
+  if (!a.who) return undefined;
+  const title = fold(a.title);
+  const who = fold(a.who);
+  return who === "" || who === title || title.includes(who) ? undefined : a.who;
 }
 
 /** Appointments from today on, soonest first. `today` is YYYY-MM-DD. */

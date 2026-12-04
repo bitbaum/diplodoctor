@@ -50,10 +50,10 @@ html {
   }
 
   .btn-primary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-control bg-accent px-6 text-base font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-secondary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-border bg-surface-base px-4 text-sm font-semibold text-fg-primary transition-colors hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-border bg-surface-base px-4 text-base font-semibold text-fg-primary transition-colors hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-50;
   }
   /* The call to action of a full-width section, framed. Case, weight and
      corners come from theme.css. */
@@ -82,6 +82,19 @@ html {
      writing boxes, so a date or a name sits beside a note as one form. */
   .field {
     @apply block w-full min-h-12 rounded-control border border-border-subtle bg-surface-base px-4 py-3 text-base text-fg-primary placeholder:text-fg-tertiary focus:border-accent focus:outline-none;
+  }
+
+  /* A soft surface: a calm grouping with no frame, the default way to set a
+     block apart. One radius (the surface radius), one padding. */
+  .card-soft {
+    @apply rounded-surface bg-surface-raised p-5;
+  }
+  /* A filter or choice pill, 44px tall. */
+  .chip {
+    @apply inline-flex min-h-11 items-center rounded-control border border-border px-4 text-base text-fg-primary transition-colors hover:border-fg-muted;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-accent bg-accent/10 font-semibold;
   }
 
   /* A plain inline link. */
@@ -182,4 +195,15 @@ html {
 }
 .ck-screen.ask-screen {
   height: calc(var(--ck-viewport-height, 100dvh) - var(--site-header));
+}
+
+/* Loki's feedback widget floats bottom-right by default and covers the
+   composer's send button and the last button of a page on a phone. It is told
+   to sit bottom-left (data-fc-place, set on <html> in the layout); this keeps
+   it small and clear of the safe area. */
+@media (max-width: 40rem) {
+  #loki-feedback-host {
+    transform: scale(0.85);
+    transform-origin: bottom left;
+  }
 }

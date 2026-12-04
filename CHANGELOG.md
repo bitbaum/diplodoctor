@@ -4,6 +4,32 @@ What changed for the people who use Diplodoctor, newest first. Every entry
 comes from a change merged into this repository; where there is a number in
 brackets, it is the pull request to read for the detail.
 
+## 2026-12-04 — Find care, measurements, a profile, and a calmer look
+
+### Added
+
+- **Find care** (`/care`, replaces People). Type a postcode or city, or tap
+  "Use my location"; see doctors, clinics, hospitals and pharmacies from
+  OpenStreetMap, nearest first, with call, website and directions. Your
+  position is rounded to about 1 km and not stored or logged.
+- **Log a measurement**: weight, blood pressure, glucose, temperature, pain,
+  sleep, steps or your own. One tap from Today, a trend chart, a "high/low"
+  mark by arithmetic (information, not a diagnosis) and an optional reminder
+  on this device. Recent values go to Ask.
+- **A profile** (`/profile`) kept on this device, with a completeness meter.
+- **Symptom check**: a button to find a GP or specialist near you; an
+  emergency shows only emergency guidance (144 / 112); the result takes the
+  screen; a visible "Saved".
+
+### Changed
+
+- Calmer screens, one main button each, 144 and 112 in the footer, and the
+  feedback button out of the lower-right corner.
+- Report: a clear "values within range" button, numbers in your language's
+  format, one name per measurement. An appointment no longer shows "GP" twice.
+- A symptom check that gets an unreadable reply now tries the next free model
+  before giving up. Errors on our side say so and offer Retry.
+
 ## 2026-11-15 — One header, one footer, one kind of field
 
 ### Changed

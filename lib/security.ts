@@ -14,7 +14,7 @@
  *  - HTTPS only, for two years, subdomains included;
  *  - no referrer leaves the site: a report URL never shows up in someone else's
  *    logs;
- *  - camera, location and payment APIs are off for every frame; the microphone is on for this origin only (dictation), and nothing may frame the page.
+ *  - camera and payment APIs are off for every frame; location is on for this origin only (Find care, asked for on a tap); the microphone is on for this origin only (dictation), and nothing may frame the page.
  *
  * The Loki feedback widget is the one third party, and it is allowed only when
  * this deployment turns the widget on.
@@ -56,7 +56,7 @@ export const SECURITY_HEADERS: { key: string; value: string }[] = [
   {
     key: "Permissions-Policy",
     value:
-      "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), serial=(), interest-cohort=()",
+      "camera=(), microphone=(self), geolocation=(self), payment=(), usb=(), serial=(), interest-cohort=()",
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
