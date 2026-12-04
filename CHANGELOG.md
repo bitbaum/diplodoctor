@@ -14,6 +14,11 @@ brackets, it is the pull request to read for the detail.
 
 ### Changed
 
+- **Find care drops more look-alikes.** Physiotherapy, ear-nose-throat and
+  aesthetic practices no longer show as GPs (any spelling, "Ästhetische" too),
+  and untagged therapy centres no longer show under hand and bones unless they
+  are tagged orthopaedics or hand surgery.
+
 - **Find care matches better.** A GP is a doctor tagged general, family or
   internal medicine, or an untagged one whose name does not say eye, foot,
   psychiatry, Chinese medicine, dental, skin or children's medicine; "hand and

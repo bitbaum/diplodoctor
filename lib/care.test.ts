@@ -200,6 +200,41 @@ describe("GP matching", () => {
       expect(specialtyOf(doctor(name)), name).toBe("other");
   });
 
+  it("keeps physio, ENT and aesthetic practices out of GP, in any spelling", () => {
+    for (const name of [
+      "Physiozentrum Beispiel",
+      "Physiotherapie Muster",
+      "Ergotherapie Muster",
+      "HNO Muster",
+      "ENT Sample Clinic",
+      "Otorhinolaryngologie Beispiel",
+      "Praxis Dr. Muster – Ästhetische Medizin",
+      "ASTHETISCHE Medizin Muster",
+      "ÄSTHETIK Beispiel",
+      "Schoenheitsklinik Muster",
+      "Schönheitschirurgie Beispiel",
+      "Beauty Clinic Sample",
+      "Cosmetic Doctors Sample",
+    ])
+      expect(specialtyOf(doctor(name)), name).toBe("other");
+    expect(specialtyOf(doctor("Praxis Dr. Muster – Ästhetische Medizin"))).not.toBe("gp");
+    expect(specialtyOf(doctor("StockerDocs"))).toBe("gp");
+    expect(specialtyOf(doctor("Dr. Dent Example"))).toBe("gp");
+  });
+
+  it("drops untagged therapy centres from hand but keeps tagged ortho clinics", () => {
+    expect(specialtyOf(doctor("Therapiezentrum HandinHand"))).toBe("other");
+    expect(specialtyOf(doctor("Physio Sport Beispiel"))).toBe("other");
+    expect(specialtyOf(doctor("Therapiezentrum HandinHand", "orthopaedics"))).toBe("hand");
+    expect(specialtyOf(doctor("Therapiezentrum HandinHand", "hand_surgery"))).toBe("hand");
+    expect(specialtyOf(doctor("Beispiel Klinik", "orthopaedics"))).toBe("hand");
+    expect(
+      specialtyOf(doctor("Universitäres Zentrum Sportmedizin Beispiel", "sports_medicine")),
+    ).toBe("hand");
+    expect(specialtyOf(doctor("Orthopädie Muster"))).toBe("hand");
+    expect(specialtyOf(doctor("Handchirurgie Beispiel"))).toBe("hand");
+  });
+
   it("keeps a tagged GP even when the name is unusual", () => {
     expect(specialtyOf(doctor("Eye Street Practice", "general"))).toBe("gp");
   });
