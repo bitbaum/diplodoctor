@@ -1,4 +1,4 @@
-import { appointmentTime, itemDate, itemTitle, type HealthItem } from "./health-item";
+import { appointmentTime, itemDate, itemTitle, type HealthItem, type Urgency } from "./health-item";
 import { reportDate, type ReportFile } from "./report";
 import { ROUTES } from "./routes";
 
@@ -7,7 +7,13 @@ import { ROUTES } from "./routes";
  * search reports, medicines, appointments and notes together.
  */
 export type RecordKind = "report" | HealthItem["kind"];
-export const RECORD_KINDS: readonly RecordKind[] = ["report", "medication", "appointment", "note"];
+export const RECORD_KINDS: readonly RecordKind[] = [
+  "report",
+  "medication",
+  "appointment",
+  "note",
+  "symptom",
+];
 
 export type RecordRow = {
   id: string;
@@ -23,6 +29,8 @@ export type RecordRow = {
   href: string;
   /** Appointments are opened in the add form, so their edit target differs. */
   itemId?: string;
+  /** How soon, for a symptom. */
+  urgency?: Urgency;
 };
 
 export function toRows(reports: ReportFile[], items: HealthItem[]): RecordRow[] {
@@ -49,8 +57,9 @@ export function toRows(reports: ReportFile[], items: HealthItem[]): RecordRow[] 
     date: itemDate(i) ?? null,
     time: i.kind === "appointment" ? appointmentTime(i) : null,
     flagged: 0,
-    href: `${ROUTES.addRecord}?edit=${i.id}`,
+    href: i.kind === "symptom" ? ROUTES.symptomById(i.id) : `${ROUTES.addRecord}?edit=${i.id}`,
     itemId: i.id,
+    urgency: i.kind === "symptom" ? i.urgency : undefined,
   }));
   return [...fromReports, ...fromItems];
 }

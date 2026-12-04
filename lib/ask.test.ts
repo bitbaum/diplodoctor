@@ -132,8 +132,10 @@ describe("buildAskMessages", () => {
     // Both modes: no medicine by name, not even one sold without a prescription.
     expect(text).toContain("never name a medicine, painkiller, cream or supplement");
     expect(buildAskMessages(ask())[0]!.content as string).toContain("never name a medicine");
-    // The file mode answers from the file, not from a history.
-    expect(buildAskMessages(ask())[0]!.content as string).not.toContain(SYMPTOM_HISTORY);
+    // With a file, a symptom is not "the file does not contain it": it gets the same history.
+    const withFile = buildAskMessages(ask())[0]!.content as string;
+    expect(withFile).toContain(SYMPTOM_HISTORY);
+    expect(withFile).toMatch(/is not a question about the file/);
   });
 
   it("puts the caller's scene after the rules, before the file", () => {

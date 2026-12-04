@@ -36,6 +36,7 @@ const SEARCH_FIELDS = [
 
 export default function RecordsPage() {
   const t = useTranslations("Records");
+  const s = useTranslations("Symptom");
   const locale = useLocale();
   const reports = useReports();
   const items = useItems();
@@ -110,7 +111,10 @@ export default function RecordsPage() {
               }}
             />
           </label>
-          <Link href={ROUTES.addRecord} className={btnPrimary}>
+          <Link
+            href={ROUTES.addRecord}
+            className={hydrated && rows.length === 0 ? btnQuiet : btnPrimary}
+          >
             {t("add")}
           </Link>
         </div>
@@ -181,7 +185,19 @@ export default function RecordsPage() {
         </div>
       </div>
 
-      {hydrated && rows.length === 0 && <p className="mt-10 text-fg-secondary">{t("empty")}</p>}
+      {hydrated && rows.length === 0 && (
+        <div className="mt-10">
+          <p className="text-fg-secondary">{t("empty")}</p>
+          <p className="mt-4 flex flex-wrap items-center gap-x-5">
+            <Link href={ROUTES.symptom} className={btnPrimary}>
+              {s("cta")}
+            </Link>
+            <Link href={ROUTES.newReport} className={`${link} inline-flex min-h-11 items-center`}>
+              {t("readReport")}
+            </Link>
+          </p>
+        </div>
+      )}
       {hydrated && rows.length > 0 && result.matched === 0 && (
         <p className="mt-10 text-fg-secondary">{t("noMatch")}</p>
       )}
@@ -210,6 +226,13 @@ export default function RecordsPage() {
                 ) : (
                   // A medicine need not have a start; nothing is not "no date".
                   r.kind !== "medication" && <span className="block">{t("undated")}</span>
+                )}
+                {r.urgency && (
+                  <span
+                    className={`block font-mono text-xs ${r.urgency === "routine" ? "" : r.urgency === "soon" ? "text-status-warning" : "text-status-negative"}`}
+                  >
+                    {s(`urgency.${r.urgency}.chip`)}
+                  </span>
                 )}
                 {r.kind === "report" && r.flagged > 0 && (
                   <span className="block font-mono text-xs text-status-warning">

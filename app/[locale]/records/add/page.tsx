@@ -4,7 +4,7 @@ import { DateInput } from "@bitbaum/whenkit/react";
 import "@bitbaum/whenkit/styles.css";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { btnPrimary, btnQuiet, field, label, link, shell } from "@/components/ui";
 import { TextBox } from "@/components/TextBox";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -29,8 +29,15 @@ export default function AddRecordPage() {
   const items = useItems();
   const hydrated = useHydrated();
   const editId = params.get("edit");
-  const existing = editId ? items.find((i) => i.id === editId) : undefined;
+  const found = editId ? items.find((i) => i.id === editId) : undefined;
+  const router = useRouter();
+  // A symptom is opened where it was written, not in this form.
+  useEffect(() => {
+    if (found?.kind === "symptom") router.replace(ROUTES.symptomById(found.id));
+  }, [found, router]);
+  const existing = found && found.kind !== "symptom" ? found : undefined;
 
+  if (found?.kind === "symptom") return null;
   if (editId && hydrated && !existing) return <NotFound />;
   // Keyed so switching between records resets the form rather than mixing state.
   return (
@@ -62,7 +69,13 @@ function NotFound() {
   );
 }
 
-function Form({ existing, initialKind }: { existing?: HealthItem; initialKind: ItemKind }) {
+function Form({
+  existing,
+  initialKind,
+}: {
+  existing?: Exclude<HealthItem, { kind: "symptom" }>;
+  initialKind: ItemKind;
+}) {
   const t = useTranslations("Add");
   const router = useRouter();
   const today = useToday() ?? "";
@@ -283,6 +296,7 @@ function Form({ existing, initialKind }: { existing?: HealthItem; initialKind: I
             <button
               type="button"
               onClick={() => {
+                if (!window.confirm(t("confirmDelete"))) return;
                 deleteItem(existing.id);
                 router.push(ROUTES.today);
               }}

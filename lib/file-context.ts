@@ -1,4 +1,4 @@
-import { itemDate, type HealthItem } from "./health-item";
+import { itemDate, itemTitle, type HealthItem } from "./health-item";
 import { reportDate, type ReportFile } from "./report";
 
 /**
@@ -34,6 +34,8 @@ function itemLine(i: HealthItem): string {
     return `- ${[i.name, i.dose, i.schedule, i.started && `since ${i.started}`].filter(Boolean).join(", ")}`;
   if (i.kind === "appointment")
     return `- ${i.when.replace("T", " ")}: ${i.title}${i.who ? ` (${i.who})` : ""}`;
+  if (i.kind === "symptom")
+    return `- ${i.date}: ${[itemTitle(i), i.mechanism && `after: ${i.mechanism}`, i.functionLost.length > 0 && `cannot: ${i.functionLost.join(", ")}`, `how soon: ${i.urgency}`].filter(Boolean).join("; ")}`;
   return `- ${itemDate(i) ?? ""}: ${i.text.replace(/\s+/g, " ")}`;
 }
 
@@ -45,6 +47,8 @@ export function buildFileContext(reports: ReportFile[], items: HealthItem[]): st
   const notes = items.filter((i) => i.kind === "note");
   if (meds.length) sections.push(["MEDICINES", ...meds.map(itemLine)].join("\n"));
   if (appts.length) sections.push(["APPOINTMENTS", ...appts.map(itemLine)].join("\n"));
+  const symptoms = items.filter((i) => i.kind === "symptom");
+  if (symptoms.length) sections.push(["SYMPTOMS", ...symptoms.map(itemLine)].join("\n"));
   if (notes.length) sections.push(["NOTES", ...notes.map(itemLine)].join("\n"));
   for (const r of newest.slice(0, MAX_REPORTS)) sections.push(reportBlock(r));
 

@@ -11,6 +11,8 @@ export const ROUTES = {
   records: "/records",
   addRecord: "/records/add",
   ask: "/ask",
+  symptom: "/symptom",
+  symptomById: (id: string) => `/symptom?id=${id}`,
   newReport: "/reports/new",
   sampleReport: "/reports/sample",
   reportById: (id: string) => `/reports/${id}`,
@@ -29,6 +31,7 @@ export const API = {
   modelCheck: "/api/model/check",
   health: "/api/health",
   transcribe: "/api/transcribe",
+  symptom: "/api/symptom",
 } as const;
 
 /** The three planes this product sits on, and its own repository. */

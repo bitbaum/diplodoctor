@@ -10,8 +10,16 @@ import { z } from "zod";
  * should sit on (lib/store.ts), and like reports they are untrusted when read
  * back: everything goes through the schema.
  */
+/**
+ * The kinds a person adds by hand: these are the add form's buttons. A
+ * symptom is not among them, it comes from the check-in (lib/symptom.ts).
+ */
 export const ITEM_KINDS = ["medication", "appointment", "note"] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
+
+export const URGENCIES = ["routine", "soon", "emergency"] as const;
+export type Urgency = (typeof URGENCIES)[number];
+export const SIDES = ["left", "right", "both"] as const;
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 const optionalText = (max: number) =>
@@ -55,12 +63,33 @@ export const ItemSchema = z.discriminatedUnion("kind", [
     text: text(2000),
     date: day,
   }),
+  z.object({
+    ...base,
+    kind: z.literal("symptom"),
+    date: day,
+    /** The person's own words, as they said or typed them. */
+    said: text(2000),
+    bodyPart: optionalText(80),
+    side: z.enum(SIDES).optional(),
+    onset: day.optional(),
+    duration: optionalText(80),
+    mechanism: optionalText(200),
+    functionLost: z.array(text(120)).max(10).default([]),
+    redFlags: z
+      .array(z.object({ key: text(40), present: z.boolean().nullable() }))
+      .max(20)
+      .default([]),
+    urgency: z.enum(URGENCIES),
+    answer: text(1500),
+    nextStep: text(300),
+  }),
 ]);
 
 export type HealthItem = z.output<typeof ItemSchema>;
 export type Medication = Extract<HealthItem, { kind: "medication" }>;
 export type Appointment = Extract<HealthItem, { kind: "appointment" }>;
 export type Note = Extract<HealthItem, { kind: "note" }>;
+export type Symptom = Extract<HealthItem, { kind: "symptom" }>;
 
 export function parseItem(input: unknown): HealthItem | null {
   const parsed = ItemSchema.safeParse(input);
@@ -74,7 +103,7 @@ export function newItemId(): string {
 /** The day an item belongs to, as YYYY-MM-DD. A medicine without a start has none. */
 export function itemDate(item: HealthItem): string | undefined {
   if (item.kind === "appointment") return item.when.slice(0, 10);
-  if (item.kind === "note") return item.date;
+  if (item.kind === "note" || item.kind === "symptom") return item.date;
   return item.started;
 }
 
@@ -82,6 +111,14 @@ export function itemDate(item: HealthItem): string | undefined {
 export function itemTitle(item: HealthItem): string {
   if (item.kind === "medication") return item.name;
   if (item.kind === "appointment") return item.title;
+  if (item.kind === "symptom") {
+    const part = item.bodyPart
+      ? item.bodyPart.charAt(0).toUpperCase() + item.bodyPart.slice(1)
+      : "";
+    return [part || item.said.split("\n")[0]!.slice(0, 80), item.duration]
+      .filter(Boolean)
+      .join(", ");
+  }
   return item.text.split("\n")[0]!.slice(0, 120);
 }
 

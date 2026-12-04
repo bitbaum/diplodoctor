@@ -224,6 +224,11 @@ export default function NewReportPage() {
       )}
       <h1 className="headline text-4xl sm:text-5xl">{t("title")}</h1>
       <p className="mt-3 max-w-prose leading-relaxed text-fg-secondary">{t("lead")}</p>
+      <p className="mt-1">
+        <Link href={ROUTES.sampleReport} className={`${link} inline-flex min-h-11 items-center`}>
+          {t("example")}
+        </Link>
+      </p>
 
       <div className="mt-5 max-w-prose rounded-control border border-border-subtle px-4 pt-3 text-sm text-fg-secondary">
         <p>{modelLine}</p>

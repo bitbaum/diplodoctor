@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  ITEM_KINDS,
   appointmentTime,
   itemDate,
   itemTitle,
@@ -120,5 +121,58 @@ describe("a row", () => {
   it("gives a medicine without a start no date and no time", () => {
     const m = parseItem({ ...base, kind: "medication", name: "Metformin" })!;
     expect(toRows([], [m])[0]).toMatchObject({ date: null, time: null });
+  });
+  describe("a symptom", () => {
+    const symptom = {
+      ...base,
+      id: "i_s",
+      kind: "symptom",
+      date: "2026-12-04",
+      said: "my index finger has hurt for almost two months since it was squeezed",
+      bodyPart: "index finger",
+      duration: "2 months",
+      mechanism: "squeezed",
+      functionLost: ["grip"],
+      redFlags: [{ key: "fever_swelling", present: false }],
+      urgency: "soon",
+      answer: "It can go with a ligament injury.",
+      nextStep: "See a GP.",
+    };
+
+    it("parses, with the optional parts left out", () => {
+      const s = parseItem(symptom);
+      expect(s).toMatchObject({ kind: "symptom", urgency: "soon", functionLost: ["grip"] });
+      expect(s && "side" in s ? s.side : undefined).toBeUndefined();
+      expect(parseItem({ ...symptom, side: "left", onset: "2026-10-05" })).toMatchObject({
+        side: "left",
+        onset: "2026-10-05",
+      });
+    });
+
+    it("refuses a bad urgency, a bad side, no words, or words over 2000 characters", () => {
+      expect(parseItem({ ...symptom, urgency: "whenever" })).toBeNull();
+      expect(parseItem({ ...symptom, side: "up" })).toBeNull();
+      expect(parseItem({ ...symptom, said: " " })).toBeNull();
+      expect(parseItem({ ...symptom, said: "x".repeat(2001) })).toBeNull();
+      expect(parseItem({ ...symptom, redFlags: [{ key: "x", present: "yes" }] })).toBeNull();
+    });
+
+    it("is dated by its day and titled by the part and how long", () => {
+      const s = parseItem(symptom)!;
+      expect(itemDate(s)).toBe("2026-12-04");
+      expect(itemTitle(s)).toBe("Index finger, 2 months");
+      expect(
+        itemTitle(parseItem({ ...symptom, bodyPart: undefined, duration: undefined })!),
+      ).toMatch(/^my index finger has hurt/);
+    });
+
+    it("is a row in Records that opens where it was written", () => {
+      const [row] = toRows([], [parseItem(symptom)!]);
+      expect(row).toMatchObject({ kind: "symptom", urgency: "soon", href: "/symptom?id=i_s" });
+    });
+
+    it("is not one of the kinds the add form offers", () => {
+      expect(ITEM_KINDS).not.toContain("symptom");
+    });
   });
 });

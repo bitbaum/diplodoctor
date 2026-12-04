@@ -201,7 +201,8 @@
       "too_many_pages": "Das sind mehr als {max} Seiten. Fügen Sie die Seiten hinzu, auf denen die Werte stehen.",
       "offline": "Diplodoctor ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.",
       "unknown": "Die Auswertung ist nicht durchgegangen. Versuchen Sie es in einer Minute noch einmal."
-    }
+    },
+    "example": "Zuerst ein Beispiel ansehen"
   },
   "Report": {
     "sampleBanner": "Ein durchgespieltes Beispiel. Alle persönlichen Angaben sind erfunden.",
@@ -308,7 +309,8 @@
       "report": "Berichte",
       "medication": "Medikamente",
       "appointment": "Termine",
-      "note": "Notizen"
+      "note": "Notizen",
+      "symptom": "Symptome"
     },
     "kind": "Art",
     "flagged": "Genauer hinsehen",
@@ -329,7 +331,8 @@
     "importError": "Diese Datei ist keine Diplodoctor-Datei.",
     "add": "Hinzufügen",
     "outside": "{outside} von {total} ausserhalb des Bereichs",
-    "undated": "Ohne Datum"
+    "undated": "Ohne Datum",
+    "readReport": "Bericht lesen"
   },
   "Redact": {
     "title": "Vor dem Senden anonymisieren",
@@ -834,7 +837,9 @@
       "body": "Fügen Sie hinzu, was Sie haben. Es bleibt auf diesem Gerät.",
       "example": "Beispiel ansehen"
     },
-    "synced": "Auf diesem Gerät und in Ihrem Konto gespeichert."
+    "synced": "Auf diesem Gerät und in Ihrem Konto gespeichert.",
+    "notes": "Symptome und Notizen",
+    "noNotes": "Noch nichts."
   },
   "Add": {
     "title": {
@@ -875,7 +880,8 @@
     "cancel": "Abbrechen",
     "error": "Bitte füllen Sie das Pflichtfeld aus.",
     "whenError": "Wählen Sie einen gültigen Tag und eine gültige Uhrzeit.",
-    "notFound": "Dieser Eintrag ist nicht auf diesem Gerät."
+    "notFound": "Dieser Eintrag ist nicht auf diesem Gerät.",
+    "confirmDelete": "Aus Ihrer Akte löschen?"
   },
   "Ask": {
     "title": "Fragen",
@@ -888,8 +894,8 @@
     },
     "empty": {
       "title": "Noch nichts, wonach man fragen könnte",
-      "body": "Fügen Sie zuerst einen Bericht oder ein Medikament hinzu.",
-      "cta": "Hinzufügen"
+      "body": "Sagen Sie zuerst, was los ist, oder lesen Sie einen Bericht, dann fragen Sie.",
+      "report": "Bericht lesen"
     },
     "thread": {
       "copy": "Kopieren",
@@ -919,7 +925,8 @@
       "rate": "Zu viele Fragen für den Moment. Versuchen Sie es später nochmals.",
       "generic": "Das hat nicht geklappt."
     },
-    "disclaimer": "Information, keine Diagnose."
+    "disclaimer": "Information, keine Diagnose.",
+    "offer": "Als Symptom-Check speichern"
   },
   "DevelopmentRecords": {
     "roadmap": "Roadmap",
@@ -934,5 +941,58 @@
     "progress": "erfasster Fortschritt",
     "target": "Ziel",
     "englishOnly": "Diese Einträge werden auf Englisch geführt."
+  },
+  "Symptom": {
+    "cta": "Sagen Sie, was los ist",
+    "title": "Sagen Sie, was los ist",
+    "lead": "Sagen oder schreiben Sie es in Ihren eigenen Worten: wo, seit wann, wie es begann, was Sie nicht mehr können.",
+    "label": "Was ist los?",
+    "placeholder": "Zum Beispiel: Mein Zeigefinger tut seit zwei Monaten weh, seit er gequetscht wurde, und ich kann nicht greifen.",
+    "speechNote": "Sprache wird auf unserem Server von einem kostenlosen Spracherkennungsdienst in Text umgewandelt; die Aufnahme wird nicht gespeichert. Sie können auch tippen.",
+    "check": "Prüfen",
+    "checking": "Wird geprüft…",
+    "save": "In meiner Akte speichern",
+    "notice": "Gesundheitsinformation, keine Diagnose.",
+    "nextStep": "Nächster Schritt",
+    "followUps": "Ein paar Angaben würden helfen",
+    "update": "Aktualisieren",
+    "useOwn": "Eigenen Schlüssel verwenden",
+    "urgency": {
+      "routine": {
+        "title": "Beim nächsten Termin",
+        "chip": "Routine"
+      },
+      "soon": {
+        "title": "Bald, innert Tagen",
+        "chip": "Bald"
+      },
+      "emergency": {
+        "title": "Jetzt Hilfe holen",
+        "chip": "Dringend"
+      }
+    },
+    "errors": {
+      "not_configured": "Im Moment ist kein Modell verfügbar.",
+      "busy": "Die kostenlosen Modelle sind ausgelastet. Versuchen Sie es gleich noch einmal.",
+      "rate": "Im Moment zu viele Prüfungen. Versuchen Sie es später noch einmal.",
+      "unreadable": "Das konnte nicht gelesen werden. Versuchen Sie es mit anderen Worten.",
+      "generic": "Das hat nicht funktioniert."
+    },
+    "savedTitle": "Symptom",
+    "facts": {
+      "where": "Wo",
+      "duration": "Wie lange",
+      "mechanism": "Wie es begann",
+      "lost": "Nicht mehr möglich"
+    },
+    "side": {
+      "left": "links",
+      "right": "rechts",
+      "both": "beidseitig"
+    },
+    "back": "Zurück zu Heute",
+    "delete": "Löschen",
+    "confirmDelete": "Aus Ihrer Akte löschen?",
+    "notFound": "Das ist nicht auf diesem Gerät."
   }
 }
