@@ -72,6 +72,19 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   "emergencyContact",
 ];
 
+/**
+ * Fields that are nice to have and never asked for: the "next" button skips
+ * them and the completeness meter does not count them.
+ */
+export const OPTIONAL_FIELDS: readonly ProfileField[] = [
+  "sex",
+  "canton",
+  "languages",
+  "emergencyContact",
+];
+export const isOptionalField = (f: ProfileField) => OPTIONAL_FIELDS.includes(f);
+const REQUIRED_FIELDS = PROFILE_FIELDS.filter((f) => !isOptionalField(f));
+
 const filled = (p: Profile, f: ProfileField) => {
   const v = p[f];
   return Array.isArray(v) ? v.length > 0 : v !== undefined;
@@ -89,13 +102,13 @@ export function completeness(p: Profile): {
   percent: number;
   next: ProfileField | null;
 } {
-  const done = PROFILE_FIELDS.filter((f) => filled(p, f)).length;
-  const total = PROFILE_FIELDS.length;
+  const done = REQUIRED_FIELDS.filter((f) => filled(p, f)).length;
+  const total = REQUIRED_FIELDS.length;
   return {
     done,
     total,
     percent: Math.round((done / total) * 100),
-    next: PROFILE_FIELDS.find((f) => !filled(p, f)) ?? null,
+    next: REQUIRED_FIELDS.find((f) => !filled(p, f)) ?? null,
   };
 }
 

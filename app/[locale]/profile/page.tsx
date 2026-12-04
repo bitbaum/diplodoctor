@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   btnPrimary,
   btnQuiet,
@@ -21,6 +21,7 @@ import {
   PROFILE_LANGUAGES,
   SEXES,
   completeness,
+  isOptionalField,
   parseProfile,
   type Profile,
   type ProfileField,
@@ -80,11 +81,20 @@ function Form({ initial }: { initial: Profile }) {
   const [draft, setDraft] = useState(() => toDraft(initial));
   const profile = fromDraft(draft);
   const { done, total, percent, next } = completeness(profile);
+  const [saved, setSaved] = useState(false);
+
+  // "Saved" shows after a change and fades back out, so it is clear nothing is left to press.
+  useEffect(() => {
+    if (!saved) return;
+    const timer = setTimeout(() => setSaved(false), 2500);
+    return () => clearTimeout(timer);
+  }, [saved, draft]);
 
   function set<K extends keyof Draft>(key: K, value: Draft[K]) {
     const nextDraft = { ...draft, [key]: value };
     setDraft(nextDraft);
     saveProfile(fromDraft(nextDraft));
+    setSaved(true);
   }
 
   const row = (key: ProfileField, children: React.ReactNode, note?: string) => (
@@ -93,7 +103,11 @@ function Form({ initial }: { initial: Profile }) {
         {t(`fields.${key}`)}
       </label>
       <div className="mt-1">{children}</div>
-      {note && <p className="mt-1 text-sm text-fg-secondary">{note}</p>}
+      {(note || isOptionalField(key)) && (
+        <p className="mt-1 text-sm text-fg-secondary">
+          {[note, isOptionalField(key) ? t("optional") : undefined].filter(Boolean).join(" ")}
+        </p>
+      )}
     </div>
   );
 
@@ -136,7 +150,16 @@ function Form({ initial }: { initial: Profile }) {
         )}
       </div>
 
-      <div className="mt-8 grid max-w-xl gap-6">
+      <p role="status" aria-live="polite" className="mt-4 h-6 text-sm text-status-positive">
+        {saved && (
+          <>
+            <span aria-hidden="true">✓ </span>
+            {t("saved")}
+          </>
+        )}
+      </p>
+
+      <div className="mt-4 grid max-w-xl gap-6 min-[900px]:max-w-4xl min-[900px]:grid-cols-2">
         {row(
           "birthYear",
           <input
@@ -164,7 +187,6 @@ function Form({ initial }: { initial: Profile }) {
               </option>
             ))}
           </select>,
-          t("optional"),
         )}
         {row(
           "heightCm",
@@ -223,7 +245,7 @@ function Form({ initial }: { initial: Profile }) {
             ))}
           </select>,
         )}
-        <div>
+        <div className="min-[900px]:col-span-2">
           <p id="p-languages" className={label}>
             {t("fields.languages")}
           </p>
@@ -248,6 +270,7 @@ function Form({ initial }: { initial: Profile }) {
               </button>
             ))}
           </div>
+          <p className="mt-1 text-sm text-fg-secondary">{t("optional")}</p>
         </div>
         {row(
           "emergencyContact",

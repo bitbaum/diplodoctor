@@ -37,6 +37,7 @@ const SEARCH_FIELDS = [
 export default function RecordsPage() {
   const t = useTranslations("Records");
   const s = useTranslations("Symptom");
+  const m = useTranslations("Measure");
   const locale = useLocale();
   const reports = useReports();
   const items = useItems();
@@ -46,7 +47,14 @@ export default function RecordsPage() {
   const params = useSearchParams();
   const [error, setError] = useState(false);
 
-  const rows = useMemo(() => toRows(reports, items, locale), [reports, items, locale]);
+  const rows = useMemo(
+    () =>
+      toRows(reports, items, locale, {
+        measurement: (type) => m(`types.${type as "weight"}`),
+        pulse: m("pulse"),
+      }),
+    [reports, items, locale, m],
+  );
   const query = parseQuery(params, SPEC);
   const narrowed = isNarrowed(query);
 

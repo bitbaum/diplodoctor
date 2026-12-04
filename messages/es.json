@@ -99,6 +99,10 @@
       "care": {
         "title": "Buscar atención",
         "body": "Médicos, clínicas y farmacias cerca de usted."
+      },
+      "ask": {
+        "title": "Preguntar sobre tu archivo",
+        "body": "Respuestas a partir de lo que has guardado."
       }
     }
   },
@@ -748,7 +752,10 @@
     "nudge": "Es hora de anotar: {name}",
     "nudgeLabel": "Recordatorios",
     "logNow": "Anotar ahora",
-    "profile": "Perfil, {percent} % completo"
+    "profile": "Perfil, {percent} % completo",
+    "profileCta": "Completa tu perfil",
+    "profileOpen": "Abrir tu perfil",
+    "profileMeter": "Perfil completado"
   },
   "Add": {
     "title": {
@@ -833,7 +840,8 @@
       "rate": "Demasiadas preguntas por ahora. Inténtelo más tarde."
     },
     "disclaimer": "Información, no un diagnóstico.",
-    "offer": "Guardar como revisión de síntoma"
+    "offer": "Guardar como revisión de síntoma",
+    "seen": "Veo: {measurements, plural, one {# medición} other {# mediciones}}, {symptoms, plural, one {# síntoma} other {# síntomas}}, perfil {percent} %. Leído aquí en tu dispositivo; no se envía nada por esto."
   },
   "DevelopmentRecords": {
     "roadmap": "Hoja de ruta",
@@ -847,7 +855,13 @@
     "emptyChangelog": "Todavía no se han registrado cambios.",
     "progress": "progreso registrado",
     "target": "Objetivo",
-    "englishOnly": "Los registros se muestran en el idioma en que fueron escritos."
+    "englishOnly": "Los registros se muestran en el idioma en que fueron escritos.",
+    "stage": {
+      "now": "Ahora",
+      "next": "Después",
+      "later": "Más adelante"
+    },
+    "more": "Más"
   },
   "Symptom": {
     "cta": "Cuéntenos qué le pasa",
@@ -911,7 +925,8 @@
     "saved": "Guardado en su historial.",
     "openRecord": "Abrir la entrada",
     "findCare": "Buscar atención",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "scale": "Con qué urgencia: tres niveles"
   },
   "Measure": {
     "title": "Anotar una medición",
@@ -963,7 +978,11 @@
     },
     "reminderNote": "Aparece en Hoy cuando toca. Se queda en este dispositivo.",
     "confirmDelete": "¿Eliminar esta entrada?",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "logAgain": "Mide de nuevo para ver la tendencia.",
+    "seeToday": "Verlo en «Hoy»",
+    "systolicShort": "Sistólica (alta)",
+    "diastolicShort": "Diastólica (baja)"
   },
   "Profile": {
     "title": "Perfil",
@@ -1007,7 +1026,8 @@
     },
     "findCare": "Buscar atención",
     "clear": "Borrar el perfil",
-    "confirmClear": "¿Eliminar su perfil de este dispositivo?"
+    "confirmClear": "¿Eliminar su perfil de este dispositivo?",
+    "saved": "Guardado"
   },
   "Care": {
     "title": "Buscar atención",
@@ -1064,6 +1084,8 @@
       "title": "Bienes y servicios",
       "body": "Ayudas, terapias y servicios de personas en OrangeCat.",
       "cta": "Ver OrangeCat"
-    }
+    },
+    "hintGeneric": "Consulta con tu aseguradora si la visita está cubierta y si necesitas antes una derivación o una llamada.",
+    "radius": "Distancia"
   }
 }

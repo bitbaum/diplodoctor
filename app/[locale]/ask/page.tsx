@@ -13,6 +13,7 @@ import { useRef, useState } from "react";
 import { btnPrimary, btnQuiet, link, pageTitle, shell, soft } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { buildFileContext } from "@/lib/file-context";
+import { completeness } from "@/lib/profile";
 import { findRedFlags } from "@/lib/red-flags";
 import { applyRedactions, assignTokens, findPersonalData, restore } from "@/lib/redact";
 import { API, ROUTES } from "@/lib/routes";
@@ -56,6 +57,16 @@ export default function AskPage() {
   const abort = useRef<AbortController | null>(null);
 
   const empty = reports.length === 0 && items.length === 0;
+  // What Ask can read, counted here from this device. Nothing is sent to show it.
+  const seen = (
+    <p className="text-center text-sm text-fg-secondary">
+      {t("seen", {
+        measurements: items.filter((i) => i.kind === "measurement").length,
+        symptoms: items.filter((i) => i.kind === "symptom").length,
+        percent: completeness(profile).percent,
+      })}
+    </p>
+  );
   // The last thing said describes a symptom: offer the check-in, which saves it to the file.
   const lastUser = messages.findLast((m) => m.role === "user" && !m.failed)?.content ?? "";
   const offerCheckIn =
@@ -132,10 +143,12 @@ export default function AskPage() {
       <main className={`${shell} py-8 sm:py-12`}>
         <h1 className={pageTitle}>{t("title")}</h1>
         <p className="mt-2 text-sm text-fg-secondary">{t("subtitle")}</p>
-        <div className={`${soft} mt-8`}>
-          <h2 className="text-xl font-semibold tracking-tight">{t("empty.title")}</h2>
-          <p className="mt-2 max-w-prose text-fg-secondary">{t("empty.body")}</p>
-          <p className="mt-4 flex flex-wrap items-center gap-x-5">
+        <div className={`${soft} mt-6 max-w-2xl !p-4`}>
+          <p>
+            <strong>{t("empty.title")}.</strong>{" "}
+            <span className="text-fg-secondary">{t("empty.body")}</span>
+          </p>
+          <p className="mt-3 flex flex-wrap items-center gap-x-5">
             <Link href={ROUTES.symptom} className={btnPrimary}>
               {s("cta")}
             </Link>
@@ -144,6 +157,7 @@ export default function AskPage() {
             </Link>
           </p>
         </div>
+        <div className="mt-3 max-w-2xl text-left [&>p]:text-left">{seen}</div>
       </main>
     );
   }
@@ -178,6 +192,7 @@ export default function AskPage() {
           labels={{ ...t.raw("thread") }}
           empty={
             <>
+              {seen}
               <ChatStarters
                 starters={[t("starters.s1"), t("starters.s2"), t("starters.s3")]}
                 onPick={send}

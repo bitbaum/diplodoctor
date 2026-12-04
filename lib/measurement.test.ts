@@ -69,7 +69,34 @@ describe("a measurement item", () => {
       [m("a", { mtype: "weight", value: 72.5, takenAt: "2026-12-01T07:30" })],
       "de",
     )[0]!;
-    expect(row).toMatchObject({ kind: "measurement", date: "2026-12-01", detail: "72,5 kg" });
+    expect(row).toMatchObject({
+      kind: "measurement",
+      date: "2026-12-01",
+      title: "Weight 72,5 kg",
+      detail: "",
+    });
+  });
+
+  it("gets a human title, never the stored key", () => {
+    const bp = toRows(
+      [],
+      [m("b", { mtype: "bp", value: 128, value2: 82, pulse: 72, takenAt: "2026-12-01T07:30" })],
+    )[0]!;
+    expect(bp.title).toBe("Blood pressure 128/82 mmHg, pulse 72");
+    expect(bp.title).not.toMatch(/\bbp\b/);
+    const own = toRows(
+      [],
+      [
+        m("c", {
+          mtype: "other",
+          label: "Peak flow",
+          unit: "L/min",
+          value: 400,
+          takenAt: "2026-12-01T07:30",
+        }),
+      ],
+    )[0]!;
+    expect(own.title).toBe("Peak flow 400 L/min");
   });
 });
 

@@ -144,6 +144,138 @@ describe("the request", () => {
     expect(CareRequestSchema.safeParse({ q: "8001" }).data?.radius).toBe(5);
     expect(CareRequestSchema.safeParse({ lat: 99, lon: 8 }).success).toBe(false);
   });
+
+  it("takes the four radii and nothing else", () => {
+    for (const radius of [2, 5, 15, 30])
+      expect(CareRequestSchema.safeParse({ q: "8001", radius }).data?.radius).toBe(radius);
+    expect(CareRequestSchema.safeParse({ q: "8001", radius: 40 }).success).toBe(false);
+    expect(CareRequestSchema.safeParse({ q: "8001", radius: 3 }).success).toBe(false);
+  });
+
+  it("sends the chosen radius, in metres, to Overpass", () => {
+    expect(overpassQuery(47.37, 8.54, 2)).toContain("(around:2000,");
+    expect(overpassQuery(47.37, 8.54, 30)).toContain("(around:30000,");
+  });
+});
+
+/** Invented practices only: every name below is made up. */
+const doctor = (name: string | undefined, speciality?: string): Record<string, string> => ({
+  healthcare: "doctor",
+  ...(name ? { name } : {}),
+  ...(speciality ? { "healthcare:speciality": speciality } : {}),
+});
+
+describe("GP matching", () => {
+  it("includes tagged general, family and internal medicine, also in lists", () => {
+    for (const s of ["general", "family_medicine", "internal", "internal_medicine;cardiology"])
+      expect(specialtyOf(doctor("Praxis Beispiel", s))).toBe("gp");
+    expect(specialtyOf({ amenity: "doctors", "healthcare:speciality": "general" })).toBe("gp");
+  });
+
+  it("includes an untagged doctor with an ordinary name", () => {
+    expect(specialtyOf(doctor("Praxis Muster"))).toBe("gp");
+    expect(specialtyOf(doctor("Dr. Example Sample"))).toBe("gp");
+  });
+
+  it("excludes untagged doctors whose name says another field", () => {
+    for (const name of [
+      "Augenzentrum Beispiel",
+      "Example Eye Clinic",
+      "Laser Sample",
+      "Fusspraxis Muster",
+      "Foot Care Example",
+      "Podologie Muster",
+      "Psychiatrie Beispiel",
+      "Psychotherapie Muster",
+      "TCM Sample",
+      "Chinese Medicine Example",
+      "Zahnarzt Muster",
+      "Dental Example",
+      "Dermatologie Beispiel",
+      "Hautpraxis Muster",
+      "Aesthetic Sample",
+      "Kinderarzt Beispiel",
+      "Paediatric Example",
+    ])
+      expect(specialtyOf(doctor(name)), name).toBe("other");
+  });
+
+  it("keeps a tagged GP even when the name is unusual", () => {
+    expect(specialtyOf(doctor("Eye Street Practice", "general"))).toBe("gp");
+  });
+
+  it("does not take other tagged specialities for a GP", () => {
+    expect(specialtyOf(doctor("Praxis Muster", "ophthalmology"))).toBe("other");
+    expect(specialtyOf(doctor("Praxis Muster", "dermatology"))).toBe("other");
+  });
+
+  it("lets paediatrics through only when paediatrics is what was asked for", () => {
+    expect(specialtyOf(doctor("Kinderarzt Beispiel"))).toBe("other");
+    expect(specialtyOf(doctor("Kinderarzt Beispiel"), "paediatrics")).toBe("gp");
+    expect(specialtyOf(doctor("Praxis Muster", "paediatrics"))).toBe("other");
+    expect(specialtyOf(doctor("Praxis Muster", "paediatrics"), "paediatrics")).toBe("gp");
+    expect(specialtyOf(doctor("Augenzentrum Beispiel"), "paediatrics")).toBe("other");
+  });
+});
+
+describe("hand and bones matching", () => {
+  it("includes orthopaedics, hand surgery, trauma and sports medicine tags", () => {
+    for (const s of ["orthopaedics", "hand_surgery", "trauma_surgery", "sports_medicine"])
+      expect(specialtyOf(doctor("Praxis Beispiel", s)), s).toBe("hand");
+    expect(specialtyOf(doctor("Praxis Beispiel", "general;orthopaedics"))).toBe("hand");
+  });
+
+  it("includes untagged doctors by name", () => {
+    for (const name of [
+      "Handzentrum Muster",
+      "Ortho Example",
+      "Sportarzt Beispiel",
+      "Unfallpraxis",
+      "Trauma Sample",
+    ])
+      expect(specialtyOf(doctor(name)), name).toBe("hand");
+  });
+
+  it("excludes dermatology, neurosurgery and radiology", () => {
+    for (const s of ["dermatology", "neurosurgery", "radiology", "radiotherapy"])
+      expect(specialtyOf(doctor("Praxis Beispiel", s)), s).toBe("other");
+    for (const name of [
+      "Radiologie Sport Beispiel",
+      "Neurochirurgie Example",
+      "Dermatologie Handwerk",
+    ])
+      expect(specialtyOf(doctor(name)), name).toBe("other");
+  });
+});
+
+describe("filtering a fixture by specialty", () => {
+  const fixture = {
+    elements: [
+      { type: "node", id: 11, lat: 47.371, lon: 8.54, tags: doctor("Praxis Muster") },
+      { type: "node", id: 12, lat: 47.372, lon: 8.54, tags: doctor("Augenzentrum Beispiel") },
+      { type: "node", id: 13, lat: 47.373, lon: 8.54, tags: doctor("Fusspraxis Sample") },
+      { type: "node", id: 14, lat: 47.374, lon: 8.54, tags: doctor("Orthopaedie Example") },
+      { type: "node", id: 15, lat: 47.375, lon: 8.54, tags: doctor("Praxis Beispiel", "general") },
+      {
+        type: "node",
+        id: 16,
+        lat: 47.376,
+        lon: 8.54,
+        tags: doctor("Hautpraxis Muster", "dermatology"),
+      },
+    ],
+  };
+  it("keeps the GPs and drops the eye and foot practices", () => {
+    expect(parseOverpass(fixture, ORIGIN, "gp").map((p) => p.name)).toEqual([
+      "Praxis Muster",
+      "Praxis Beispiel",
+    ]);
+  });
+  it("keeps hand and bones apart from dermatology", () => {
+    expect(parseOverpass(fixture, ORIGIN, "hand").map((p) => p.name)).toEqual([
+      "Orthopaedie Example",
+    ]);
+  });
 });
 
 describe("insurance hint", () => {
@@ -151,8 +283,8 @@ describe("insurance hint", () => {
     expect(insuranceHintKey("family_doctor")).toBe("hintGp");
     expect(insuranceHintKey("hmo")).toBe("hintGp");
     expect(insuranceHintKey("telmed")).toBe("hintTelmed");
-    expect(insuranceHintKey("standard")).toBeNull();
-    expect(insuranceHintKey(undefined)).toBeNull();
+    expect(insuranceHintKey("standard")).toBe("hintGeneric");
+    expect(insuranceHintKey(undefined)).toBe("hintGeneric");
   });
 });
 

@@ -12,6 +12,44 @@ const BORDER: Record<Urgency, string> = {
   emergency: "border-status-negative",
 };
 
+const ICON: Record<Urgency, string> = { routine: "✓", soon: "◔", emergency: "⚠" };
+const TONE: Record<Urgency, string> = {
+  routine: "text-fg-primary",
+  soon: "text-status-warning",
+  emergency: "text-status-negative",
+};
+const STEPS: readonly Urgency[] = ["routine", "soon", "emergency"];
+
+/**
+ * Where this sits on a three-step scale. Each step is written out and the
+ * current one is marked with a shape and bold text, so colour is never the only
+ * signal.
+ */
+export function UrgencyScale({ urgency }: { urgency: Urgency }) {
+  const t = useTranslations("Symptom");
+  return (
+    <ol className="mt-3 grid grid-cols-3 gap-2 text-sm" aria-label={t("scale")}>
+      {STEPS.map((step, i) => {
+        const on = step === urgency;
+        return (
+          <li
+            key={step}
+            aria-current={on ? "step" : undefined}
+            className={`rounded-control border px-2 py-1.5 text-center ${
+              on
+                ? `border-2 font-semibold ${BORDER[step]} ${TONE[step]}`
+                : "border-border-subtle text-fg-secondary"
+            }`}
+          >
+            <span aria-hidden="true">{on ? `${ICON[step]} ` : `${i + 1}. `}</span>
+            {t(`urgency.${step}.chip`)}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export type Facts = {
   bodyPart?: string;
   side?: string;
@@ -75,8 +113,12 @@ export function SymptomResult({
       >
         <p className={eyebrow}>{report("attentionEyebrow")}</p>
         <h2 id="urgency" className="mt-1.5 text-xl font-semibold tracking-tight">
+          <span aria-hidden="true" className={`mr-2 ${TONE[urgency]}`}>
+            {ICON[urgency]}
+          </span>
           {t(`urgency.${urgency}.title`)}
         </h2>
+        <UrgencyScale urgency={urgency} />
         <p className="mt-2 text-base leading-relaxed">{emergency ? guidance.answer : answer}</p>
         {!emergency && (
           <p className="mt-3 border-t border-border-subtle pt-3 text-sm leading-relaxed text-fg-secondary">

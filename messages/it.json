@@ -99,6 +99,10 @@
       "care": {
         "title": "Trova cure",
         "body": "Medici, cliniche e farmacie vicino a Lei."
+      },
+      "ask": {
+        "title": "Fai una domanda sul tuo fascicolo",
+        "body": "Risposte basate su ciò che hai salvato."
       }
     }
   },
@@ -748,7 +752,10 @@
     "nudge": "È ora di registrare: {name}",
     "nudgeLabel": "Promemoria",
     "logNow": "Registra ora",
-    "profile": "Profilo, {percent}% completo"
+    "profile": "Profilo, {percent}% completo",
+    "profileCta": "Completa il profilo",
+    "profileOpen": "Apri il profilo",
+    "profileMeter": "Completezza del profilo"
   },
   "Add": {
     "title": {
@@ -833,7 +840,8 @@
       "rate": "Troppe domande per ora. Riprovi più tardi."
     },
     "disclaimer": "Informazione, non una diagnosi.",
-    "offer": "Salva come controllo del sintomo"
+    "offer": "Salva come controllo del sintomo",
+    "seen": "Vedo: {measurements, plural, one {# misurazione} other {# misurazioni}}, {symptoms, plural, one {# sintomo} other {# sintomi}}, profilo {percent}%. Letto qui sul tuo dispositivo; per questo non viene inviato nulla."
   },
   "DevelopmentRecords": {
     "roadmap": "Tabella di marcia",
@@ -847,7 +855,13 @@
     "emptyChangelog": "Non è stata ancora registrata nessuna modifica.",
     "progress": "avanzamento registrato",
     "target": "Obiettivo",
-    "englishOnly": "Queste voci sono redatte in inglese."
+    "englishOnly": "Queste voci sono redatte in inglese.",
+    "stage": {
+      "now": "Ora",
+      "next": "Poi",
+      "later": "Più avanti"
+    },
+    "more": "Altro"
   },
   "Symptom": {
     "cta": "Ci dica cosa non va",
@@ -911,7 +925,8 @@
     "saved": "Salvato nella Sua cartella.",
     "openRecord": "Apri la voce",
     "findCare": "Trova cure",
-    "retry": "Riprova"
+    "retry": "Riprova",
+    "scale": "Entro quando: tre livelli"
   },
   "Measure": {
     "title": "Registrare una misurazione",
@@ -963,7 +978,11 @@
     },
     "reminderNote": "Compare in Oggi quando è ora. Resta su questo dispositivo.",
     "confirmDelete": "Eliminare questa voce?",
-    "delete": "Elimina"
+    "delete": "Elimina",
+    "logAgain": "Misura ancora per vedere l'andamento.",
+    "seeToday": "Vedi su «Oggi»",
+    "systolicShort": "Sistolica (alta)",
+    "diastolicShort": "Diastolica (bassa)"
   },
   "Profile": {
     "title": "Profilo",
@@ -1007,7 +1026,8 @@
     },
     "findCare": "Trova cure",
     "clear": "Cancella il profilo",
-    "confirmClear": "Eliminare il Suo profilo da questo dispositivo?"
+    "confirmClear": "Eliminare il Suo profilo da questo dispositivo?",
+    "saved": "Salvato"
   },
   "Care": {
     "title": "Trova cure",
@@ -1064,6 +1084,8 @@
       "title": "Beni e servizi",
       "body": "Ausili, terapie e servizi di persone su OrangeCat.",
       "cta": "Vedi OrangeCat"
-    }
+    },
+    "hintGeneric": "Chiedi alla tua assicurazione se la visita è coperta e se serve prima un'impegnativa o una telefonata.",
+    "radius": "Distanza"
   }
 }

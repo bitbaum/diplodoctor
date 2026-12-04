@@ -99,6 +99,10 @@
       "care": {
         "title": "Trouver des soins",
         "body": "Médecins, cliniques et pharmacies près de vous."
+      },
+      "ask": {
+        "title": "Poser une question sur votre dossier",
+        "body": "Des réponses tirées de ce que vous avez enregistré."
       }
     }
   },
@@ -748,7 +752,10 @@
     "nudge": "C’est le moment de noter : {name}",
     "nudgeLabel": "Rappels",
     "logNow": "Noter maintenant",
-    "profile": "Profil, {percent} % complet"
+    "profile": "Profil, {percent} % complet",
+    "profileCta": "Compléter votre profil",
+    "profileOpen": "Ouvrir votre profil",
+    "profileMeter": "Complétude du profil"
   },
   "Add": {
     "title": {
@@ -833,7 +840,8 @@
       "rate": "Trop de questions pour l’instant. Réessayez plus tard."
     },
     "disclaimer": "De l’information, pas un diagnostic.",
-    "offer": "Enregistrer comme bilan de symptôme"
+    "offer": "Enregistrer comme bilan de symptôme",
+    "seen": "Je vois : {measurements, plural, one {# mesure} other {# mesures}}, {symptoms, plural, one {# symptôme} other {# symptômes}}, profil {percent} %. Lu ici sur votre appareil ; rien n'est envoyé pour cela."
   },
   "DevelopmentRecords": {
     "roadmap": "Feuille de route",
@@ -847,7 +855,13 @@
     "emptyChangelog": "Aucun changement n'a encore été enregistré.",
     "progress": "progression enregistrée",
     "target": "Échéance",
-    "englishOnly": "Ces entrées sont tenues en anglais."
+    "englishOnly": "Ces entrées sont tenues en anglais.",
+    "stage": {
+      "now": "Maintenant",
+      "next": "Ensuite",
+      "later": "Plus tard"
+    },
+    "more": "Plus"
   },
   "Symptom": {
     "cta": "Dites-nous ce qui ne va pas",
@@ -911,7 +925,8 @@
     "saved": "Enregistré dans votre dossier.",
     "openRecord": "Ouvrir l’entrée",
     "findCare": "Trouver des soins",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "scale": "Dans quel délai : trois niveaux"
   },
   "Measure": {
     "title": "Noter une mesure",
@@ -963,7 +978,11 @@
     },
     "reminderNote": "Affiché sous Aujourd’hui quand c’est le moment. Reste sur cet appareil.",
     "confirmDelete": "Supprimer cette entrée ?",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "logAgain": "Mesurez à nouveau pour voir l'évolution.",
+    "seeToday": "Voir sur « Aujourd'hui »",
+    "systolicShort": "Systolique (haut)",
+    "diastolicShort": "Diastolique (bas)"
   },
   "Profile": {
     "title": "Profil",
@@ -1007,7 +1026,8 @@
     },
     "findCare": "Trouver des soins",
     "clear": "Effacer le profil",
-    "confirmClear": "Supprimer votre profil de cet appareil ?"
+    "confirmClear": "Supprimer votre profil de cet appareil ?",
+    "saved": "Enregistré"
   },
   "Care": {
     "title": "Trouver des soins",
@@ -1064,6 +1084,8 @@
       "title": "Biens et services",
       "body": "Aides, thérapies et services de personnes sur OrangeCat.",
       "cta": "Voir OrangeCat"
-    }
+    },
+    "hintGeneric": "Vérifiez auprès de votre assurance si la visite est couverte et si un renvoi ou un appel est nécessaire au préalable.",
+    "radius": "Distance"
   }
 }

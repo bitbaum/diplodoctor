@@ -99,6 +99,10 @@
       "care": {
         "title": "Hilfe finden",
         "body": "Praxen, Kliniken und Apotheken in Ihrer Nähe."
+      },
+      "ask": {
+        "title": "Fragen zu Ihrer Akte",
+        "body": "Antworten aus dem, was Sie gespeichert haben."
       }
     }
   },
@@ -748,7 +752,10 @@
     "nudge": "Zeit zum Erfassen: {name}",
     "nudgeLabel": "Erinnerungen",
     "logNow": "Jetzt erfassen",
-    "profile": "Profil, {percent} % vollständig"
+    "profile": "Profil, {percent} % vollständig",
+    "profileCta": "Profil vervollständigen",
+    "profileOpen": "Profil öffnen",
+    "profileMeter": "Vollständigkeit des Profils"
   },
   "Add": {
     "title": {
@@ -833,7 +840,8 @@
       "rate": "Zu viele Fragen für den Moment. Versuchen Sie es später nochmals."
     },
     "disclaimer": "Information, keine Diagnose.",
-    "offer": "Als Symptom-Check speichern"
+    "offer": "Als Symptom-Check speichern",
+    "seen": "Ich sehe: {measurements, plural, one {# Messwert} other {# Messwerte}}, {symptoms, plural, one {# Symptom} other {# Symptome}}, Profil {percent} %. Hier auf Ihrem Gerät gelesen; dafür wird nichts gesendet."
   },
   "DevelopmentRecords": {
     "roadmap": "Roadmap",
@@ -847,7 +855,13 @@
     "emptyChangelog": "Es sind noch keine Änderungen erfasst.",
     "progress": "erfasster Fortschritt",
     "target": "Ziel",
-    "englishOnly": "Diese Einträge werden auf Englisch geführt."
+    "englishOnly": "Diese Einträge werden auf Englisch geführt.",
+    "stage": {
+      "now": "Jetzt",
+      "next": "Als Nächstes",
+      "later": "Später"
+    },
+    "more": "Mehr"
   },
   "Symptom": {
     "cta": "Sagen Sie, was los ist",
@@ -911,7 +925,8 @@
     "saved": "In Ihrer Akte gespeichert.",
     "openRecord": "Eintrag öffnen",
     "findCare": "Hilfe finden",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "scale": "Wie bald: drei Stufen"
   },
   "Measure": {
     "title": "Messwert erfassen",
@@ -963,7 +978,11 @@
     },
     "reminderNote": "Erscheint unter Heute, wenn fällig. Bleibt auf diesem Gerät.",
     "confirmDelete": "Diesen Eintrag löschen?",
-    "delete": "Löschen"
+    "delete": "Löschen",
+    "logAgain": "Messen Sie noch einmal, um den Verlauf zu sehen.",
+    "seeToday": "Auf „Heute“ ansehen",
+    "systolicShort": "Systolisch (oben)",
+    "diastolicShort": "Diastolisch (unten)"
   },
   "Profile": {
     "title": "Profil",
@@ -1007,7 +1026,8 @@
     },
     "findCare": "Hilfe finden",
     "clear": "Profil löschen",
-    "confirmClear": "Ihr Profil von diesem Gerät löschen?"
+    "confirmClear": "Ihr Profil von diesem Gerät löschen?",
+    "saved": "Gespeichert"
   },
   "Care": {
     "title": "Hilfe finden",
@@ -1064,6 +1084,8 @@
       "title": "Waren und Dienstleistungen",
       "body": "Hilfsmittel, Therapie und Dienste von Menschen auf OrangeCat.",
       "cta": "OrangeCat ansehen"
-    }
+    },
+    "hintGeneric": "Fragen Sie bei Ihrer Versicherung nach, ob ein Besuch gedeckt ist und ob Sie zuerst eine Überweisung oder einen Anruf brauchen.",
+    "radius": "Entfernung"
   }
 }
