@@ -1044,11 +1044,13 @@
     "directions": "Directions",
     "errors": {
       "not_found": "We could not find that place.",
-      "unavailable": "The map service is not answering. Try again in a moment.",
+      "unavailable": "The map service is busy right now.",
       "rate": "Too many searches. Try again later.",
       "denied": "Location was not shared. Type a postcode or city instead.",
       "no_location": "This device cannot share a location. Type a postcode or city instead."
     },
+    "openMap": "Open the map search",
+    "retry": "Retry",
     "soon": {
       "title": "Coming",
       "badge": "Coming"

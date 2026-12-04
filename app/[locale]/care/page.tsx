@@ -9,7 +9,9 @@ import {
   RADII_KM,
   SPECIALTIES,
   directionsHref,
+  fallbackMapUrl,
   insuranceHintKey,
+  isOsmUrl,
   isSpecialty,
   type CareResult,
   type Place,
@@ -46,6 +48,8 @@ export default function CarePage() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>("");
   const [result, setResult] = useState<CareResult | null>(null);
+  const [mapUrl, setMapUrl] = useState("");
+  const last = useRef<{ from: Origin; spec: Specialty | null; km: RadiusKm } | null>(null);
   const resultsRef = useRef<HTMLHeadingElement>(null);
   const prefilled = useRef(false);
 
@@ -60,6 +64,10 @@ export default function CarePage() {
   const search = useCallback(async (from: Origin, spec: Specialty | null, km: RadiusKm) => {
     setStatus("loading");
     setError("");
+    last.current = { from, spec, km };
+    // Where to send the person if no map server answers: built from what they asked.
+    const own = fallbackMapUrl({ ...from, specialty: spec ?? undefined });
+    setMapUrl(own);
     try {
       const res = await fetch(API.care, {
         method: "POST",
@@ -68,8 +76,10 @@ export default function CarePage() {
       });
       const body = (await res.json().catch(() => ({}))) as Partial<CareResult> & {
         error?: string;
+        fallback?: { mapUrl?: string };
       };
       if (!res.ok || !body.places || !body.origin) {
+        if (isOsmUrl(body.fallback?.mapUrl)) setMapUrl(body.fallback.mapUrl);
         setError(
           res.status === 429 ? "rate" : body.error === "not_found" ? "not_found" : "unavailable",
         );
@@ -210,9 +220,27 @@ export default function CarePage() {
 
       <div aria-live="polite" className="mt-6">
         {status === "error" && (
-          <p role="alert" className="rounded-control border border-accent px-4 py-3">
-            {t(`errors.${error || "unavailable"}`)}
-          </p>
+          <div role="alert" className="rounded-control border border-accent px-4 py-3">
+            <p>{t(`errors.${error || "unavailable"}`)}</p>
+            {error === "unavailable" && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a href={mapUrl} rel="noopener noreferrer" target="_blank" className={btnPrimary}>
+                  {t("openMap")}
+                </a>
+                <button
+                  type="button"
+                  className={btnQuiet}
+                  disabled={busy}
+                  onClick={() => {
+                    const l = last.current;
+                    if (l) void search(l.from, l.spec, l.km);
+                  }}
+                >
+                  {t("retry")}
+                </button>
+              </div>
+            )}
+          </div>
         )}
         {status === "done" && result && (
           <section aria-labelledby="results">
@@ -262,7 +290,7 @@ export default function CarePage() {
           <h2 className="mt-2 text-xl font-semibold tracking-tight">{t("goods.title")}</h2>
           <p className="mt-2 text-fg-secondary">{t("goods.body")}</p>
           <p className="mt-4">
-            <a href={EXTERNAL.orangecat} className={btnQuiet}>
+            <a href={EXTERNAL.orangecatServices} className={btnQuiet}>
               {t("goods.cta")}
             </a>
           </p>

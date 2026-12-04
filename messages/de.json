@@ -1044,11 +1044,13 @@
     "directions": "Route",
     "errors": {
       "not_found": "Diesen Ort haben wir nicht gefunden.",
-      "unavailable": "Der Kartendienst antwortet nicht. Versuchen Sie es gleich noch einmal.",
+      "unavailable": "Der Kartendienst ist gerade ausgelastet.",
       "rate": "Zu viele Suchen. Versuchen Sie es später noch einmal.",
       "denied": "Der Standort wurde nicht geteilt. Geben Sie stattdessen eine Postleitzahl oder einen Ort ein.",
       "no_location": "Dieses Gerät kann keinen Standort teilen. Geben Sie eine Postleitzahl oder einen Ort ein."
     },
+    "openMap": "Kartensuche öffnen",
+    "retry": "Erneut versuchen",
     "soon": {
       "title": "Bald",
       "badge": "Bald"

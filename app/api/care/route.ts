@@ -29,7 +29,9 @@ export async function POST(request: Request) {
   const outcome = await searchCare(parsed.data, { signal: request.signal });
   if (!outcome.ok) {
     return Response.json(
-      { error: outcome.error },
+      outcome.error === "unavailable"
+        ? { error: outcome.error, fallback: outcome.fallback }
+        : { error: outcome.error },
       { status: outcome.error === "not_found" ? 404 : 502, headers: NO_STORE },
     );
   }

@@ -1,15 +1,45 @@
 # Diplodoctor
 
-The health layer of the fleet: an agent that reads a medical report with you, a
-person who decides what leaves it, and the people they choose to help: assistants
-anyone can be, and licensed professionals where the law reserves the work for them. Paste or photograph a lab report and see every value, which
-ones are outside their printed range, what they measure and what to ask your
-doctor. Read it without an account, in five languages. An account is there for
-what comes next (people you choose, matters), not for the reading.
+One health platform. Your own health file, kept on your device; a symptom
+check-in by voice or text with urgency and red-flag rules; measurements and
+trends (weight, blood pressure, glucose and more); lab reports read with you;
+and Find care: doctors, clinics, hospitals and pharmacies near you. Read, log
+and look up without an account, in five languages. The same core is meant to
+serve a care home, a practice or a pharmacy later, as views on one platform
+rather than separate apps: [`docs/platform.md`](docs/platform.md).
 
 Served at [diplodoctor.orangecat.ch](https://diplodoctor.orangecat.ch). Beta:
-running, not released. Why it looks the way it does, and what it does that
-ChatGPT's Health app does not: [`docs/competition/chatgpt-health.md`](docs/competition/chatgpt-health.md).
+running, not released. Information, not a diagnosis, and not a medical device.
+What is live, next and later: [`ROADMAP.md`](ROADMAP.md). Why it looks the way
+it does, and what it does that ChatGPT's Health app does not:
+[`docs/competition/chatgpt-health.md`](docs/competition/chatgpt-health.md).
+
+## Features
+
+| Feature              | What it does                                                                                                                                   |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Personal file**    | Today, Records, medicines, appointments, notes and a profile, in this browser; optionally sealed on the server for signed-in people            |
+| **Symptom check-in** | Say or type what is wrong; red-flag rules set the urgency (an emergency shows only 144 / 112), the answer asks before it advises               |
+| **Measurements**     | Weight, blood pressure and pulse, glucose, temperature, pain, sleep, steps; a trend, a high/low mark by arithmetic, an optional local reminder |
+| **Lab reports**      | Paste or photograph a report: every value, its range, the line it came from, questions for your doctor                                         |
+| **Find care**        | Doctors, clinics, hospitals and pharmacies by postcode, city or position, kind of care and radius; call, website, directions                   |
+| **Ask**              | Questions about your own file, answered from it, names hidden first                                                                            |
+
+### Find care: data and privacy
+
+- **Places** come from [OpenStreetMap](https://www.openstreetmap.org/copyright) through the public
+  Overpass API (© OpenStreetMap contributors, ODbL). We try several public Overpass servers in turn,
+  never in parallel, with a descriptive User-Agent, one request per area at a time, a few minutes of
+  rest for a server that failed, and a day of caching. Please keep it that way: these are volunteer
+  services.
+- **A postcode or city** is looked up at the Swiss federal geocoder (`api3.geo.admin.ch`) first and at
+  Nominatim (one request a second, per its usage policy) abroad.
+- **Location is used on demand**: your browser asks first, or you type a postcode. It is rounded to
+  about 1 km before any outbound call, the cache is keyed on the rounded value, and nothing stores or
+  logs a coordinate, a postcode or a query (only which server answered and how many places).
+- If no server answers, `POST /api/care` returns `{ "error": "unavailable", "fallback": { "mapUrl" } }`
+  and the page offers OpenStreetMap's own search and a Retry.
+- A listing is a map of who is nearby, not a recommendation or a rating. Check coverage with your insurer.
 
 ## Three kinds of help
 
@@ -49,7 +79,7 @@ Diplodoctor is one product on three planes, like everything else in the fleet
   is evaluated and how a dispute is settled are decisions to be taken there.
 
 It is built the way [Causius](https://github.com/bitbaum/causius) is built, on
-the same packages, for people and later for clinics and practices.
+the same packages, for people and later for care homes, practices and pharmacies.
 
 ## Stack
 
@@ -89,6 +119,8 @@ phone), because sitekit has neither yet.
 
 - `/today` what is next, the latest results and your medicines; `/records` everything in the file in one
   searchable, filterable list; `/records/add` add a medicine, an appointment or a note
+- `/symptom` the symptom check-in; `/measure` log a measurement; `/profile` your profile, on this device
+- `/care` Find care
 - `/ask` questions about your own file, answered from it, names hidden first
 - `/account` your account; one switch keeps your file in it, sealed, so it follows you to any device
 - `/sign-in`, `/sign-up` accounts: email and password, link, passkey, two-factor, OrangeCat or the shared sign-in
@@ -101,12 +133,14 @@ phone), because sitekit has neither yet.
   explained; follow-ups the document asks for; the document in each language; export
 - `/reports` redirects to `/records`, which also imports an exported file
 - `/reports/sample` a worked example with invented personal details
-- `/people` the three kinds of help, the rules for assistants and licensed professionals, and what a clinic would get
+- `/people` the three kinds of help and the rules for assistants and licensed professionals; nobody is listed yet
 - `/settings` your own model
 - `/roadmap`, `/changelog` the public record
 - `POST /api/analyze` report in, health file out
 - `POST /api/model/check` does this key work, and which models can it use
 - `GET /api/health` is the site up, and can it read text and photos without a reader's key
+- `POST /api/symptom` a symptom check-in, answered with an urgency and a next step; nothing stored
+- `POST /api/care` places near a rounded position or a postcode/city; a POST so a position never sits in a URL
 - `POST /api/ask` a question about your own (redacted) file, answered from it; nothing stored
 - `GET`/`PUT`/`DELETE /api/file` the signed-in person's sealed file, only if they turned it on
 
@@ -118,6 +152,7 @@ reading is written in the reader's language.
 
 Said plainly, because the pages say it too. `ROADMAP.md` has the order.
 
+- **No marketplace, care abroad, care-home round, practice or pharmacy view yet.** They are on the roadmap in that order; care abroad needs legal and quality rules first.
 - **Nobody is listed.** Nothing pulls in OrangeCat services, labels them, shows how helpful
   people were or checks a licence. Proving a licence with a zero-knowledge proof is planned.
   "Have a person look at it" is planned.
@@ -127,7 +162,7 @@ Said plainly, because the pages say it too. `ROADMAP.md` has the order.
   switch in Account keeps your file on our server too, sealed, so it follows you
   across devices. Until keys only you hold exist, we could technically read it,
   and the switch says so. Your own model key stays in the browser, never on the
-  server. Reminders and the EPD are on the roadmap.
+  server. Reminders beyond this device and the EPD are on the roadmap.
 - **Photos are not anonymised automatically.** The reader covers details by hand.
 - **PDFs are not read** yet; paste the text or photograph the pages.
 - **No independent security review** and **no legal opinion on the medical-device
@@ -208,7 +243,7 @@ are designed in rather than added:
   detail replaced and without the placeholder table.
 - **Headers** (`lib/security.ts`, `proxy.ts`): a per-request nonce CSP with `strict-dynamic`,
   `connect-src 'self'` and `frame-ancestors 'none'`; HSTS for two years; `nosniff`;
-  `Referrer-Policy: no-referrer`; a Permissions-Policy that turns off camera, location and
+  `Referrer-Policy: no-referrer`; a Permissions-Policy that allows the microphone and location on this site only (each on a button press) and turns off camera and
   payment; same-origin opener and resource policies; `no-store` on every API response.
 - **Abuse limits** per visitor (`lib/limits.ts`), and strict validation of every request
   body and imported file (zod).
