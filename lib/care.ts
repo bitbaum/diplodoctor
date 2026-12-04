@@ -95,13 +95,27 @@ const GP_TAGS =
 /** Tag tokens for hand and bones; dermatology, neurosurgery and radiology never count. */
 const HAND_TAGS = /hand|orthop|trauma|musculo|sport/;
 const NOT_HAND_TAGS = /derma|neuro|radio/;
-/** Names that point at hand and bones when nothing is tagged. */
-const HAND_NAME = /hand|ortho|sport|unfall|trauma/i;
-const NOT_HAND_NAME = /derma|neuro|radio|haut/i;
-/** Untagged "doctors" with these in the name are not general practitioners. */
+/** Lowercase and spell umlauts out (ä/ö/ü/ß to ae/oe/ue/ss), so patterns need one spelling. */
+export function foldName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+/** Names that point at hand and bones when nothing is tagged (folded form). */
+const HAND_NAME = /hand|ortho|sport|unfall|trauma/;
+const NOT_HAND_NAME = /derma|neuro|radio|haut/;
+/** Physio and therapy-only centres are not hand and bones unless tagged so (folded form). */
+const THERAPY_ONLY_NAME =
+  /physio|ergotherap|therapiezentrum|therapy cent(?:er|re)|\btherapie\b|\btherapy\b/;
+/** Untagged "doctors" with these in the name are not general practitioners (folded form). */
 const NOT_GP_NAME =
-  /augen|\beye|laser|fuss|fuß|foot|podo|psych|\btcm\b|chinese|chinesisch|dental|zahn|derma|haut|radio|neuro|aesthetic|ästhetik|kinder|paediatr|pediatr|pädiatr/i;
-const PAEDIATRIC_NAME = /kinder|paediatr|pediatr|pädiatr/i;
+  /augen|\beye|laser|fuss|foot|podo|psych|\btcm\b|chinese|chinesisch|dental|zahn|derma|haut|radio|neuro|physio|ergotherap|\bhno\b|\bent\b|otorhino|aesthet|asthet|beauty|cosmetic|schoenheit|schonheit|kinder|paediatr|pediatr/;
+const PAEDIATRIC_NAME = /kinder|paediatr|pediatr/;
 const PAEDIATRIC_TAGS = /paediatr|pediatr/;
 
 /**
@@ -116,7 +130,7 @@ export function specialtyOf(tags: Tags, wanted?: Specialty | "paediatrics"): Spe
     .split(";")
     .map((t) => t.trim().replace(/[\s-]+/g, "_"))
     .filter(Boolean);
-  const name = tags.name ?? "";
+  const name = foldName(tags.name ?? "");
   const isDoctor = kind === "doctor" || tags.amenity === "doctors";
   if (kind === "pharmacy" || tags.amenity === "pharmacy") return "pharmacy";
   if (kind === "hospital" || tags.amenity === "hospital" || tags.emergency === "yes")
@@ -126,9 +140,10 @@ export function specialtyOf(tags: Tags, wanted?: Specialty | "paediatrics"): Spe
   if (tokens.some((t) => GP_TAGS.test(t))) return "gp";
   if (tokens.some((t) => PAEDIATRIC_TAGS.test(t))) return wanted === "paediatrics" ? "gp" : "other";
   if (tokens.length === 0 && isDoctor) {
-    if (HAND_NAME.test(name) && !NOT_HAND_NAME.test(name)) return "hand";
+    if (HAND_NAME.test(name) && !NOT_HAND_NAME.test(name) && !THERAPY_ONLY_NAME.test(name))
+      return "hand";
     if (PAEDIATRIC_NAME.test(name) && wanted === "paediatrics") return "gp";
-    if (NOT_GP_NAME.test(name)) return "other";
+    if (NOT_GP_NAME.test(name) || THERAPY_ONLY_NAME.test(name)) return "other";
     // An untagged doctor's practice is, in practice, a GP.
     return "gp";
   }
