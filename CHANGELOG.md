@@ -8,6 +8,9 @@ brackets, it is the pull request to read for the detail.
 
 ### Changed
 
+- **Find care asks servers that answer, and no longer cuts results short.** The
+  Swiss and French OpenStreetMap servers come first, and doctors are no longer
+  lost behind pharmacies in a busy area.
 - **Find care no longer stops when one map server is busy.** It now asks
   several public OpenStreetMap servers in turn, remembers one that failed for a
   few minutes, keeps an answer for a day and shows an older one rather than

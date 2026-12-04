@@ -22,7 +22,7 @@ import {
  */
 const UA = "diplodoctor (+https://diplodoctor.orangecat.ch)";
 const HOUR = 60 * 60_000;
-const ENDPOINT_TIMEOUT_MS = 8_000;
+const ENDPOINT_TIMEOUT_MS = 10_000;
 const DEADLINE_MS = 30_000;
 const TRY_GAP_MS = 400;
 const COOLDOWN_MS = 5 * 60_000;
@@ -30,9 +30,11 @@ const GEOCODE_TIMEOUT_MS = 8_000;
 
 /** Public Overpass servers, in the order we try them. Checked 4 Dec 2026. */
 export const OVERPASS_ENDPOINTS = [
+  "https://overpass.osm.ch/api/interpreter",
+  "https://overpass.openstreetmap.fr/api/interpreter",
   "https://overpass-api.de/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
 ] as const;
 
 type Found = CareResult["places"];
