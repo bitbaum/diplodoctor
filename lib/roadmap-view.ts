@@ -34,7 +34,7 @@ export const STAGE_BY_ID: Record<string, Stage> = {
   measure: "now",
   read: "now",
   care: "now",
-  mdr: "now",
+  mdr: "next",
   look: "now",
   core: "next",
   round: "next",

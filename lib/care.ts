@@ -130,15 +130,15 @@ const THERAPY_ONLY_NAME =
   /physio|ergotherap|therapiezentrum|therapy cent(?:er|re)|\btherapie\b|\btherapy\b/;
 /** Untagged "doctors" with these in the name are not general practitioners (folded form). */
 const NOT_GP_NAME =
-  /sport|augen|\beye|laser|fuss|foot|podo|psych|\btcm\b|chinese|chinesisch|dental|zahn|derma|haut|radio|neuro|physio|ergotherap|\bhno\b|\bent\b|otorhino|aesthet|asthet|beauty|cosmetic|schoenheit|schonheit|kinder|paediatr|pediatr/;
+  /sport|augen|\beye|laser|fuss|foot|podo|psych|\btcm\b|chinese|chinesisch|dental|zahn|derma|haut|radio|neuro|physio|ergotherap|\bhno\b|\bent\b|otorhino|aesthet|asthet|beauty|cosmetic|schoenheit|schonheit|kind im zentrum|kinder|paediatr|pediatr/;
 /**
  * Never a general practitioner, tagged or not (folded form): women's health,
  * movement-therapy centres, and aesthetic or surgical clinics. Not every
  * "klinik": a Praxisklinik or Arzthaus stays.
  */
 const NOT_GP_ALWAYS_NAME =
-  /gyn|\bfrauen(?!feld)|spiraldynami|aesthet|asthet|\bplast|chirurg|\bsurg|utoquai|praenatal|pranatal|prenatal/;
-const PAEDIATRIC_NAME = /kinder|paediatr|pediatr/;
+  /gyn|\bfrauen(?!feld)|spiraldynami|aesthet|asthet|\bplast|chirurg|\bsurg|utoquai|praenatal|pranatal|prenatal|test[\s-]?in\b|andtest|\btest(?:zentrum|center|centre|stelle)|\btesting|travel[\s-]?clinic|reisemedizin|cardio|kardio|integrativ|crossline|lifeline|\bsucht|addiction/;
+const PAEDIATRIC_NAME = /kind im zentrum|kinder|paediatr|pediatr/;
 const PAEDIATRIC_TAGS = /paediatr|pediatr/;
 
 /** Where a place falls: one of our five filters and, for hand and bones, its group. */
@@ -188,6 +188,7 @@ export function classify(tags: Tags, wanted?: Specialty | "paediatrics"): Classi
     return as("hand", "also");
   if (tokens.some((t) => GP_TAGS.test(t))) {
     if (NOT_GP_ALWAYS_NAME.test(name)) return as("other");
+    if (PAEDIATRIC_NAME.test(name) && wanted !== "paediatrics") return as("other");
     return as("gp");
   }
   if (tokens.some((t) => PAEDIATRIC_TAGS.test(t)))

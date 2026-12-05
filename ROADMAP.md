@@ -79,15 +79,6 @@ position. A map of who is nearby, not a recommendation or a rating.
 - [ ] Opening hours and phone checked against a second source
 - [ ] Coverage and insurance-model filters beyond the hint
 
-### A legal opinion on the medical-device line {#mdr}
-
-Software that interprets one person's values may be a medical device under the
-Swiss MepV (which follows the EU MDR). "Information, not diagnosis", with
-medical advice left to people licensed where the patient is, is the design that
-keeps it clear of that; it needs a real opinion before the explanation step is promoted.
-
-- [ ] A written opinion on whether the explanation step is a medical device, before it is promoted
-
 ### A look of its own, and one place that says what it is {#look}
 
 - [x] A light, calm theme, dark on request, the whole look in one file {#theme}
@@ -98,6 +89,15 @@ keeps it clear of that; it needs a real opinion before the explanation step is p
 - [ ] A Solon organisation, so its rules can be decided in the open
 
 ## Next
+
+### A legal opinion on the medical-device line {#mdr}
+
+Software that interprets one person's values may be a medical device under the
+Swiss MepV (which follows the EU MDR). "Information, not diagnosis", with
+medical advice left to people licensed where the patient is, is the design that
+keeps it clear of that; it needs a real opinion before the explanation step is promoted.
+
+- [ ] A written opinion on whether the explanation step is a medical device, before it is promoted
 
 ### One core, several views {#core}
 

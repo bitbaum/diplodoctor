@@ -189,6 +189,7 @@ Prose.
       ).toBe(true);
     for (const id of ["round", "import", "finder"])
       expect(goals.find((g) => g.id === id)?.stage, id).toBe("next");
+    expect(goals.find((g) => g.id === "mdr")?.stage).toBe("next");
     for (const g of goals.filter((x) => x.id))
       expect(stageOverride({ title: g.title, source: `ROADMAP.md#${g.id}` }), g.id!).toBe(g.stage);
   });
