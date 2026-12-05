@@ -254,6 +254,48 @@ describe("GP matching", () => {
   });
 });
 
+describe("GP name excludes (QA #126)", () => {
+  it("drops testing centres, travel, cardio, integrative, children's and addiction places", () => {
+    for (const name of [
+      "TEST-IN Beispiel",
+      "Andtest Sample",
+      "Testzentrum Muster",
+      "Covid Testing Example",
+      "Travelclinic Beispiel",
+      "Travel Clinic Example",
+      "Reisemedizin Muster",
+      "Praxis Cardiopark Beispiel",
+      "Kardiologie Muster",
+      "Zentrum für Integrative Medizin Beispiel",
+      "Kind im Zentrum Muster",
+      "Kinderpraxis Beispiel",
+      "Pädiatrie Muster",
+      "Ambulatorien Crossline Beispiel",
+      "Lifeline Sample",
+      "Suchtberatung Muster",
+      "Addiction Care Example",
+    ]) {
+      expect(specialtyOf(doctor(name)), name).toBe("other");
+      expect(specialtyOf(doctor(name, "general")), `${name} (tagged)`).toBe("other");
+    }
+  });
+
+  it("keeps children's places for paediatrics, and ordinary GPs", () => {
+    expect(specialtyOf(doctor("Kind im Zentrum Muster"), "paediatrics")).toBe("gp");
+    expect(specialtyOf(doctor("Kinderpraxis Beispiel", "general"), "paediatrics")).toBe("gp");
+    for (const name of [
+      "StockerDocs Beispiel",
+      "Arzthaus Muster",
+      "Medbase Sample",
+      "Sanacare Example",
+      "Latest Praxis Muster",
+      "Praxis Attest",
+    ])
+      expect(specialtyOf(doctor(name)), name).toBe("gp");
+    expect(specialtyOf(doctor("Medbase Sample", "general"))).toBe("gp");
+  });
+});
+
 describe("hand and bones matching", () => {
   it("includes orthopaedics, hand surgery, trauma and sports medicine tags", () => {
     for (const s of ["orthopaedics", "hand_surgery", "trauma_surgery", "sports_medicine"])
