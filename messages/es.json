@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Diplodoctor — entienda sus informes médicos",
-    "description": "Diplodoctor lee con usted un informe de laboratorio: cada valor, cuáles están fuera de su intervalo y qué preguntar. Cualquier modelo de IA y, cuando quiera a una persona, un asistente de salud o un profesional sanitario habilitado a su elección."
+    "description": "Diplodoctor le ayuda a entender su salud y a llegar a la persona adecuada: su propio expediente de salud, informes de laboratorio en palabras sencillas, mediciones, una revisión de síntomas y la búsqueda de atención. Estamos construyendo un mercado global de la salud en el que siempre intervienen personas: la IA lee y explica, y le pone en contacto con personas."
   },
   "Nav": {
     "main": "Principal",
@@ -23,7 +23,7 @@
     "care": "Buscar atención"
   },
   "Footer": {
-    "tagline": "La capa de salud de la flota: un agente que lee el informe y las personas que usted elija para ayudarle.",
+    "tagline": "La salud con personas siempre presentes: la IA lee y explica, y le pone en contacto con las personas que usted elija.",
     "sections": {
       "product": "Producto",
       "platform": "Plataforma",
@@ -59,6 +59,7 @@
       "line1": "Su salud,",
       "line2": "en un solo lugar.",
       "lede": "Cuéntenos qué le pasa, lea un informe de laboratorio, anote su peso o tensión y encuentre un médico cerca de usted.",
+      "mission": "Hacia dónde vamos: un mercado global de la salud en el que siempre intervienen personas. La IA explica, las personas aconsejan.",
       "open": "Cuéntenos qué le pasa",
       "sample": "Ver un ejemplo"
     },
@@ -390,6 +391,17 @@
     "kicker": "Plataforma",
     "title": "Cómo está construido Diplodoctor, y por qué",
     "lede": "Un relato breve y honesto de las partes, de lo que hace cada una y de dónde se detiene. Cada frase describe el código de este repositorio tal como está hoy; lo previsto está indicado y remite a la hoja de ruta.",
+    "direction": {
+      "title": "Hacia dónde va esto",
+      "mission": "Diplodoctor está construyendo un mercado global de la salud en el que siempre intervienen personas (human in the loop): cualquiera, en cualquier lugar, debe poder entender su salud y llegar al médico o a la ayuda adecuada. La IA lee y explica; siempre le pone en contacto con una persona.",
+      "pillars": {
+        "records": "Sus documentos son suyos, y usted lleva sus resultados de laboratorio al profesional que elija.",
+        "providers": "Los profesionales indican ellos mismos sus credenciales y usted elige en quién confiar. El consejo médico sigue en manos de profesionales habilitados donde usted recibe tratamiento.",
+        "ai": "La IA lee y explica. Le pone en contacto con las personas adecuadas; no las sustituye."
+      },
+      "status": "Funciona hoy: su expediente, los informes de laboratorio, las mediciones, la revisión de síntomas y la búsqueda de atención. El mercado aún no está construido.",
+      "cta": "Ver lo que sigue"
+    },
     "why": {
       "title": "Por qué está construido así",
       "p1": "Un informe de laboratorio es una tabla de números con un intervalo impreso junto a cada uno. Lo difícil para una persona no es la tabla; es saber qué preguntar y confiar en la respuesta.",
@@ -853,7 +865,7 @@
     "unavailable": "Los registros de desarrollo no están disponibles temporalmente. Vuelva a intentarlo en breve.",
     "emptyRoadmap": "Todavía no se han registrado elementos en la hoja de ruta.",
     "emptyChangelog": "Todavía no se han registrado cambios.",
-    "lead": "Diplodoctor funciona hoy: su propio expediente de salud, informes de laboratorio en palabras sencillas, mediciones y tendencias, una revisión de síntomas y la búsqueda de atención. Las residencias, un mercado y la atención en el extranjero (turismo médico) llegan más tarde.",
+    "lead": "Funciona hoy: su propio expediente de salud, informes de laboratorio en palabras sencillas, mediciones y tendencias, una revisión de síntomas y la búsqueda de atención. Después y más adelante, aún sin construir: un mercado de la salud en el que siempre intervienen personas, con perfiles de profesionales, sus resultados de laboratorio llevados al profesional que usted elija e información sobre la atención en el extranjero.",
     "progress": "progreso registrado",
     "target": "Objetivo",
     "englishOnly": "Los registros se muestran en el idioma en que fueron escritos.",

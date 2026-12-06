@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Diplodoctor — comprenez vos rapports médicaux",
-    "description": "Diplodoctor lit un rapport de laboratoire avec vous : chaque valeur, celles qui sortent de leur intervalle et ce qu'il faut demander. N'importe quel modèle d'IA et, quand vous voulez une personne, un assistant de santé ou un professionnel de santé autorisé de votre choix."
+    "description": "Diplodoctor vous aide à comprendre votre santé et à joindre la bonne personne : votre dossier de santé, les rapports de laboratoire en mots simples, les mesures, un bilan de symptômes et la recherche de soins. Nous construisons une place de marché mondiale de la santé où l'humain reste dans la boucle : l'IA lit et explique, et vous met en relation avec des personnes."
   },
   "Nav": {
     "main": "Navigation principale",
@@ -23,7 +23,7 @@
     "care": "Trouver des soins"
   },
   "Footer": {
-    "tagline": "La couche santé de la flotte : un agent qui lit le rapport, et les personnes que vous choisissez pour vous aider.",
+    "tagline": "La santé avec l'humain dans la boucle : l'IA lit et explique, et vous met en relation avec les personnes que vous choisissez.",
     "sections": {
       "product": "Produit",
       "platform": "Plateforme",
@@ -59,6 +59,7 @@
       "line1": "Votre santé,",
       "line2": "au même endroit.",
       "lede": "Dites ce qui ne va pas, lisez un rapport de laboratoire, notez votre poids ou votre tension et trouvez un médecin près de chez vous.",
+      "mission": "Notre direction : une place de marché mondiale de la santé où l'humain reste dans la boucle. L'IA explique, des personnes conseillent.",
       "open": "Dites-nous ce qui ne va pas",
       "sample": "Voir un exemple"
     },
@@ -390,6 +391,17 @@
     "kicker": "Plateforme",
     "title": "Comment Diplodoctor est construit, et pourquoi",
     "lede": "Un récit court et honnête des parties, de ce que fait chacune et où elle s'arrête. Chaque phrase décrit le code de ce dépôt tel qu'il est aujourd'hui ; ce qui est prévu est signalé et renvoie à la feuille de route.",
+    "direction": {
+      "title": "Où cela mène",
+      "mission": "Diplodoctor construit une place de marché mondiale de la santé où l'humain reste dans la boucle : chacun, où qu'il soit, doit pouvoir comprendre sa santé et joindre le bon médecin ou la bonne personne. L'IA lit et explique ; elle vous met toujours en relation avec une personne.",
+      "pillars": {
+        "records": "Vos documents vous appartiennent, et vous confiez vos résultats de laboratoire au prestataire que vous choisissez.",
+        "providers": "Les prestataires indiquent eux-mêmes leurs qualifications et vous choisissez à qui faire confiance. Le conseil médical reste aux professionnels autorisés là où vous êtes soigné.",
+        "ai": "L'IA lit et explique. Elle vous met en relation avec les bonnes personnes ; elle ne les remplace pas."
+      },
+      "status": "En ligne aujourd'hui : votre dossier, les rapports de laboratoire, les mesures, le bilan de symptômes et la recherche de soins. La place de marché n'est pas encore construite.",
+      "cta": "Voir la suite"
+    },
     "why": {
       "title": "Pourquoi il est construit ainsi",
       "p1": "Un rapport de laboratoire est un tableau de nombres avec un intervalle imprimé à côté de chacun. Le plus difficile pour une personne n'est pas le tableau ; c'est de savoir quoi demander, et de faire confiance à la réponse.",
@@ -853,7 +865,7 @@
     "unavailable": "Les entrées de développement sont momentanément indisponibles. Veuillez réessayer sous peu.",
     "emptyRoadmap": "Aucun élément de feuille de route n'a encore été enregistré.",
     "emptyChangelog": "Aucun changement n'a encore été enregistré.",
-    "lead": "Diplodoctor est en ligne aujourd'hui : votre dossier de santé, les rapports de laboratoire en mots simples, les mesures et leur évolution, un bilan de symptômes et la recherche de soins. Les maisons de soins, une place de marché et les soins à l'étranger (tourisme médical) viendront plus tard.",
+    "lead": "En ligne aujourd'hui : votre dossier de santé, les rapports de laboratoire en mots simples, les mesures et leur évolution, un bilan de symptômes et la recherche de soins. Ensuite et plus tard, pas encore construit : une place de marché de la santé où l'humain reste dans la boucle, avec des profils de prestataires, vos résultats de laboratoire confiés au prestataire de votre choix et des informations sur les soins à l'étranger.",
     "progress": "progression enregistrée",
     "target": "Échéance",
     "englishOnly": "Ces entrées sont tenues en anglais.",

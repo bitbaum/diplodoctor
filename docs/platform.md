@@ -7,6 +7,12 @@ supply list are **views** on that core: each is a route and a set of
 permissions in the same Next.js app. `ROADMAP.md` has the status of each;
 this page says how they fit.
 
+Where it is going: a global marketplace of humans in the loop for health.
+People own their records and take them to a provider they choose; providers
+list their own credentials and people choose whom to trust; AI reads and
+explains and connects people to the right humans. Those parts are Next or
+Later in the table below, not live.
+
 Hard rules that hold for every view: **information, not diagnosis**; flags
 come from arithmetic, not from a model's judgement; **no real resident or
 patient data** in this public repository or its demos (synthetic only);
@@ -21,10 +27,12 @@ consent.
 | Symptom check-in | A symptom note with urgency and red flags                  | Live                  |
 | Measurements     | Measurements and trends                                    | Live                  |
 | Find care        | Profile (postcode, insurance model); no stored position    | Live                  |
-| Marketplace      | Care team, through OrangeCat services                      | Next                  |
+| Marketplace      | Humans in the loop, through OrangeCat services             | Next                  |
+| Provider profile | Credentials the provider lists; people choose              | Next                  |
+| To a provider    | An anonymised file handed over by choice; advice back      | Next                  |
 | Care-home round  | A unit's residents, due measurements, to-dos; CSV export   | Next (synthetic only) |
 | Practice         | The same file plus questions and an appointment            | Next                  |
-| Care abroad      | Marketplace listings with legal and quality rules          | Later                 |
+| Care abroad      | Information on where care is available; rules come first   | Later                 |
 | Pharmacy         | Medication lists and change tasks for a supplying pharmacy | Later (partner)       |
 | Hospital         | The same core behind the hospital's own systems            | Later                 |
 | Devices, EPD     | Measurements with a device source; the national record     | Later                 |
