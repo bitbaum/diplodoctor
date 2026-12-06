@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Diplodoctor — capire i propri referti medici",
-    "description": "Diplodoctor legge con Lei un referto di laboratorio: ogni valore, quali sono fuori intervallo e cosa chiedere. Qualsiasi modello di IA e, quando desidera una persona, un assistente sanitario o un professionista sanitario abilitato a Sua scelta."
+    "description": "Diplodoctor La aiuta a capire la Sua salute e a raggiungere la persona giusta: il Suo fascicolo sanitario, i referti di laboratorio in parole semplici, le misurazioni, un check dei sintomi e la ricerca di cure. Stiamo costruendo un marketplace globale della salute in cui le persone restano sempre coinvolte: l'IA legge e spiega, e La mette in contatto con le persone."
   },
   "Nav": {
     "main": "Principale",
@@ -23,7 +23,7 @@
     "care": "Trova cure"
   },
   "Footer": {
-    "tagline": "Il livello sanitario della flotta: un agente che legge il referto e le persone che sceglie per aiutarLa.",
+    "tagline": "La salute con le persone sempre coinvolte: l'IA legge e spiega, e La mette in contatto con le persone che sceglie.",
     "sections": {
       "product": "Prodotto",
       "platform": "Piattaforma",
@@ -59,6 +59,7 @@
       "line1": "La Sua salute,",
       "line2": "in un solo posto.",
       "lede": "Ci dica cosa non va, legga un referto di laboratorio, registri peso o pressione e trovi un medico vicino a Lei.",
+      "mission": "Dove stiamo andando: un marketplace globale della salute in cui le persone restano sempre coinvolte. L'IA spiega, le persone consigliano.",
       "open": "Ci dica cosa non va",
       "sample": "Vedere un esempio"
     },
@@ -390,6 +391,17 @@
     "kicker": "Piattaforma",
     "title": "Come è costruito Diplodoctor, e perché",
     "lede": "Un resoconto breve e onesto delle parti, di cosa fa ciascuna e di dove si ferma. Ogni frase descrive il codice di questo repository così com’è oggi; ciò che è previsto è indicato come tale e rimanda alla roadmap.",
+    "direction": {
+      "title": "Dove porta tutto questo",
+      "mission": "Diplodoctor sta costruendo un marketplace globale della salute in cui le persone restano sempre coinvolte (human in the loop): chiunque, ovunque, deve poter capire la propria salute e raggiungere il medico o l'aiuto giusto. L'IA legge e spiega; La mette sempre in contatto con una persona.",
+      "pillars": {
+        "records": "I Suoi documenti sono Suoi, e porta i risultati di laboratorio al professionista che sceglie.",
+        "providers": "I professionisti indicano da sé le proprie qualifiche e Lei sceglie di chi fidarsi. Il consiglio medico resta ai professionisti abilitati dove Lei è in cura.",
+        "ai": "L'IA legge e spiega. La mette in contatto con le persone giuste; non le sostituisce."
+      },
+      "status": "Attivo oggi: il Suo fascicolo, i referti di laboratorio, le misurazioni, il check dei sintomi e la ricerca di cure. Il marketplace non è ancora costruito.",
+      "cta": "Vedere cosa viene dopo"
+    },
     "why": {
       "title": "Perché è costruito così",
       "p1": "Un referto di laboratorio è una tabella di numeri con un intervallo stampato accanto a ciascuno. Per una persona la difficoltà non è la tabella: è sapere cosa chiedere e potersi fidare della risposta.",
@@ -853,7 +865,7 @@
     "unavailable": "I dati di sviluppo non sono temporaneamente disponibili. Riprovi tra poco.",
     "emptyRoadmap": "Non è stata ancora registrata nessuna voce della tabella di marcia.",
     "emptyChangelog": "Non è stata ancora registrata nessuna modifica.",
-    "lead": "Diplodoctor è attivo oggi: il suo fascicolo sanitario, i referti di laboratorio in parole semplici, misurazioni e andamento, un check dei sintomi e la ricerca di cure. Case di cura, un marketplace e le cure all'estero (turismo medico) arriveranno più tardi.",
+    "lead": "Attivo oggi: il Suo fascicolo sanitario, i referti di laboratorio in parole semplici, misurazioni e andamento, un check dei sintomi e la ricerca di cure. Prossimamente e più avanti, non ancora costruito: un marketplace della salute in cui le persone restano sempre coinvolte, con profili dei professionisti, i risultati di laboratorio portati al professionista che sceglie e informazioni sulle cure all'estero.",
     "progress": "avanzamento registrato",
     "target": "Obiettivo",
     "englishOnly": "Queste voci sono redatte in inglese.",

@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Diplodoctor — Ihre medizinischen Berichte verstehen",
-    "description": "Diplodoctor liest einen Laborbericht mit Ihnen: jeden Wert, welche ausserhalb ihres Bereichs liegen und was Sie fragen können. Jedes KI-Modell und, wenn Sie einen Menschen möchten, eine Gesundheitsassistenz oder eine zugelassene Fachperson Ihrer Wahl."
+    "description": "Diplodoctor hilft Ihnen, Ihre Gesundheit zu verstehen und den richtigen Menschen zu erreichen: Ihre eigene Gesundheitsakte, Laborberichte in einfachen Worten, Messwerte, ein Symptom-Check und die Suche nach Versorgung. Wir bauen einen weltweiten Gesundheitsmarktplatz, bei dem immer Menschen mitwirken: KI liest und erklärt und verbindet Sie mit Menschen."
   },
   "Nav": {
     "main": "Hauptnavigation",
@@ -23,7 +23,7 @@
     "care": "Hilfe finden"
   },
   "Footer": {
-    "tagline": "Die Gesundheitsebene der Flotte: ein Agent, der den Bericht liest, und die Menschen, die Sie als Hilfe wählen.",
+    "tagline": "Gesundheit mit Menschen an Ihrer Seite: KI liest und erklärt und verbindet Sie mit den Menschen, die Sie wählen.",
     "sections": {
       "product": "Produkt",
       "platform": "Plattform",
@@ -59,6 +59,7 @@
       "line1": "Ihre Gesundheit,",
       "line2": "an einem Ort.",
       "lede": "Sagen Sie, was los ist, lesen Sie einen Laborbericht, erfassen Sie Gewicht oder Blutdruck und finden Sie Ärztinnen und Ärzte in Ihrer Nähe.",
+      "mission": "Wohin wir gehen: ein weltweiter Gesundheitsmarktplatz, bei dem immer Menschen mitwirken. KI erklärt, Menschen beraten.",
       "open": "Sagen Sie, was los ist",
       "sample": "Beispiel ansehen"
     },
@@ -390,6 +391,17 @@
     "kicker": "Plattform",
     "title": "Wie Diplodoctor gebaut ist, und warum",
     "lede": "Eine kurze, ehrliche Darstellung der Teile, was jeder tut und wo er aufhört. Jeder Satz beschreibt Code in diesem Repository, wie er heute ist; was geplant ist, ist gekennzeichnet und verweist auf die Roadmap.",
+    "direction": {
+      "title": "Wohin das führt",
+      "mission": "Diplodoctor baut einen weltweiten Gesundheitsmarktplatz, bei dem immer Menschen mitwirken (Humans in the Loop): Jede und jeder soll überall die eigene Gesundheit verstehen und die richtige Ärztin, den richtigen Arzt oder die passende Hilfe erreichen können. KI liest und erklärt; sie verbindet Sie immer mit einem Menschen.",
+      "pillars": {
+        "records": "Ihre Unterlagen gehören Ihnen, und Sie nehmen Ihre Laborwerte zu der Fachperson mit, die Sie wählen.",
+        "providers": "Anbieter führen ihre Qualifikationen selbst auf, und Sie wählen, wem Sie vertrauen. Medizinischer Rat bleibt bei Fachpersonen, die dort zugelassen sind, wo Sie behandelt werden.",
+        "ai": "KI liest und erklärt. Sie verbindet Sie mit den richtigen Menschen; sie ersetzt sie nicht."
+      },
+      "status": "Heute in Betrieb: Ihre Akte, Laborberichte, Messwerte, der Symptom-Check und die Suche nach Versorgung. Der Marktplatz ist noch nicht gebaut.",
+      "cta": "Was als Nächstes kommt"
+    },
     "why": {
       "title": "Warum es so gebaut ist",
       "p1": "Ein Laborbericht ist eine Tabelle von Zahlen mit einem Bereich daneben. Das Schwierige für einen Menschen ist nicht die Tabelle, sondern zu wissen, was man fragen soll, und der Antwort zu vertrauen.",
@@ -853,7 +865,7 @@
     "unavailable": "Die Entwicklungseinträge sind vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze noch einmal.",
     "emptyRoadmap": "Es sind noch keine Roadmap-Einträge erfasst.",
     "emptyChangelog": "Es sind noch keine Änderungen erfasst.",
-    "lead": "Diplodoctor läuft heute: Ihre eigene Gesundheitsakte, Laborberichte in einfachen Worten, Messwerte und Verläufe, ein Symptom-Check und die Suche nach Versorgung. Pflegeheime, ein Marktplatz und Behandlung im Ausland (Medizintourismus) kommen später.",
+    "lead": "Heute in Betrieb: Ihre eigene Gesundheitsakte, Laborberichte in einfachen Worten, Messwerte und Verläufe, ein Symptom-Check und die Suche nach Versorgung. Als Nächstes und später, noch nicht gebaut: ein Gesundheitsmarktplatz, bei dem immer Menschen mitwirken, mit Profilen der Anbieter, Laborwerten, die Sie zu einer Fachperson Ihrer Wahl mitnehmen, und Informationen zur Behandlung im Ausland.",
     "progress": "erfasster Fortschritt",
     "target": "Ziel",
     "englishOnly": "Diese Einträge werden auf Englisch geführt.",

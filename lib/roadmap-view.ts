@@ -42,6 +42,9 @@ export const STAGE_BY_ID: Record<string, Stage> = {
   finder: "next",
   clinics: "next",
   marketplace: "next",
+  providers: "next",
+  "to-provider": "next",
+  abroad: "later",
   matters: "next",
 };
 

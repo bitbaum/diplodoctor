@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Diplodoctor — understand your medical reports",
-    "description": "Diplodoctor reads a lab report with you: every value, which ones are outside their range, and what to ask. Any AI model, and, when you want a person, a health assistant or a licensed professional of your choice."
+    "description": "Diplodoctor helps you understand your health and reach the right person: your own health file, lab reports in plain words, measurements, a symptom check-in and Find care. We are building a global marketplace of humans in the loop for health: AI reads and explains, and connects you to people."
   },
   "Nav": {
     "main": "Main",
@@ -23,7 +23,7 @@
     "care": "Find care"
   },
   "Footer": {
-    "tagline": "The health layer of the fleet: an agent that reads the report, and the people you choose to help.",
+    "tagline": "Humans in the loop for health: AI reads and explains, and connects you to the people you choose.",
     "sections": {
       "product": "Product",
       "platform": "Platform",
@@ -59,6 +59,7 @@
       "line1": "Your health,",
       "line2": "in one place.",
       "lede": "Tell us what is wrong, read a lab report, log your weight or blood pressure, and find a doctor near you.",
+      "mission": "Where we are going: a global marketplace of humans in the loop for health. AI explains, people advise.",
       "open": "Tell us what's wrong",
       "sample": "See an example"
     },
@@ -390,6 +391,17 @@
     "kicker": "Platform",
     "title": "How Diplodoctor is built, and why",
     "lede": "A short, honest account of the parts, what each one does and where it stops. Every sentence describes code in this repository as it is today; what is planned is labelled and points to the roadmap.",
+    "direction": {
+      "title": "Where this is going",
+      "mission": "Diplodoctor is building a global marketplace of humans in the loop for health, so that anyone, anywhere can understand their health and reach the right doctor or helper. AI reads and explains; it always connects you to a person.",
+      "pillars": {
+        "records": "You own your records, and take your lab results to the provider you choose.",
+        "providers": "Providers list their own credentials and you choose whom to trust. Medical advice stays with professionals licensed where you are treated.",
+        "ai": "AI reads and explains. It connects you to the right people; it does not replace them."
+      },
+      "status": "Live today: your file, lab reports, measurements, the symptom check-in and Find care. The marketplace is not built yet.",
+      "cta": "See what is next"
+    },
     "why": {
       "title": "Why it is built this way",
       "p1": "A lab report is a table of numbers with a range printed beside each. The hard part for a person is not the table; it is knowing what to ask, and trusting the answer.",
@@ -853,7 +865,7 @@
     "unavailable": "Development records are temporarily unavailable. Please try again shortly.",
     "emptyRoadmap": "No roadmap items have been recorded yet.",
     "emptyChangelog": "No changes have been recorded yet.",
-    "lead": "Diplodoctor is live today: your own health file, lab reports in plain words, measurements and trends, a symptom check-in and Find care. Care homes, a marketplace and care abroad (medical tourism) are later.",
+    "lead": "Live today: your own health file, lab reports in plain words, measurements and trends, a symptom check-in and Find care. Next and later, not built yet: a marketplace of humans in the loop for health, with provider profiles, lab results taken to a provider you choose, and information on care abroad.",
     "progress": "recorded progress",
     "target": "Target",
     "englishOnly": "",

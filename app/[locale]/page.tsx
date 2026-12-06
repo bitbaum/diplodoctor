@@ -35,6 +35,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {t("hero.line2")}
             </h1>
             <p className="mt-5 max-w-lede text-lg text-fg-primary sm:text-xl">{t("hero.lede")}</p>
+            <p className="mt-3 max-w-lede text-base text-fg-secondary">{t("hero.mission")}</p>
             <p className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link href={ROUTES.symptom} className={btnPrimary}>
                 {t("hero.open")}
