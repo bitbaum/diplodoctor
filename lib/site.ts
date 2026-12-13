@@ -14,5 +14,5 @@ export const SITE = {
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.NEXT_PUBLIC_APP_URL ||
     "https://diplodoctor.orangecat.ch",
-  repo: "https://github.com/bitbaum/diplodoctor",
+  repo: "https://git.orangecat.ch/bitbaum/diplodoctor",
 } as const;

@@ -62,9 +62,9 @@ export async function DevelopmentRecords({
 
   return (
     <main className={`${shell} py-10 sm:py-14`}>
-      {note && <p className="mb-6 text-sm text-fg-secondary">{note}</p>}
+      {note && <p className="bp-development-column mb-6 text-sm text-fg-secondary">{note}</p>}
       {shaped.lead && (
-        <div className="mb-6 max-w-3xl text-fg-secondary">
+        <div className="bp-development-column mb-6 text-fg-secondary">
           <p>{shaped.lead}</p>
           {shaped.rest && (
             <details className="mt-1">

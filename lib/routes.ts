@@ -25,6 +25,7 @@ export const ROUTES = {
   measure: "/measure",
   measureOf: (type: string) => `/measure?type=${type}`,
   profile: "/profile",
+  card: "/card",
   settings: "/settings",
   ownModel: "/settings#ai",
   platform: "/platform",
@@ -45,13 +46,13 @@ export const API = {
 
 /** The three planes this product sits on, and its own repository. */
 export const EXTERNAL = {
-  repo: "https://github.com/bitbaum/diplodoctor",
+  repo: "https://git.orangecat.ch/bitbaum/diplodoctor",
   orangecat: "https://orangecat.ch",
   orangecatServices: "https://orangecat.ch/discover?type=services",
   orangecatOfferService: "https://orangecat.ch/dashboard/services/create",
   loki: "https://loki.orangecat.ch",
   solon: "https://solon.orangecat.ch",
-  license: "https://github.com/bitbaum/diplodoctor/blob/main/LICENSE",
+  license: "https://git.orangecat.ch/bitbaum/diplodoctor/src/branch/main/LICENSE",
 } as const;
 
 /**

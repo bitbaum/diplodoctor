@@ -15,6 +15,16 @@ brackets, it is the pull request to read for the detail.
   The format is generic: one data file per substance, with an optional
   "Deeper research" link that no page uses yet.
 
+## 2026-12-13 — A private medical card
+
+### Added
+
+- **Medical card** (from Today): allergies, regular medicines, key conditions
+  and who to call, on one high-contrast card with a QR code of the plain text.
+  Show it full screen or print it. It is kept only on your device, is not part
+  of the copy in your account, and medicines, contact and birth year from your
+  file are offered for you to add.
+
 ## 2026-12-04 — QA walk: lasting problems, better Find care matches
 
 ### Fixed

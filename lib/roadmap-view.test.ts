@@ -1,6 +1,7 @@
 import type { DevelopmentProfile } from "@bitbaum/bip-kit";
 import { describe, expect, it } from "vitest";
 import {
+  STAGE_BY_ID,
   parseRoadmapMd,
   shapeRoadmap,
   splitSentences,
@@ -192,5 +193,23 @@ Prose.
     expect(goals.find((g) => g.id === "mdr")?.stage).toBe("next");
     for (const g of goals.filter((x) => x.id))
       expect(stageOverride({ title: g.title, source: `ROADMAP.md#${g.id}` }), g.id!).toBe(g.stage);
+  });
+
+  it("STAGE_BY_ID names every goal id in ROADMAP.md, at the stage the file gives it", () => {
+    const goals = parseRoadmapMd(readFileSync("ROADMAP.md", "utf8")).filter((g) => g.id);
+    expect(goals.length).toBeGreaterThan(10);
+    for (const g of goals) expect(STAGE_BY_ID[g.id!], g.id!).toBe(g.stage);
+    for (const id of ["marketplace", "providers", "to-provider"])
+      expect(STAGE_BY_ID[id], id).toBe("next");
+    expect(STAGE_BY_ID.abroad).toBe("later");
+  });
+
+  it("ticks nothing in the marketplace, provider, hand-over and care-abroad stages that is not built", () => {
+    const goals = parseRoadmapMd(readFileSync("ROADMAP.md", "utf8"));
+    for (const id of ["providers", "to-provider", "abroad"])
+      expect(
+        goals.find((g) => g.id === id)?.milestones.every((m) => !m.done),
+        id,
+      ).toBe(true);
   });
 });

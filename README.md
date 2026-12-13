@@ -8,6 +8,13 @@ and look up without an account, in five languages. The same core is meant to
 serve a care home, a practice or a pharmacy later, as views on one platform
 rather than separate apps: [`docs/platform.md`](docs/platform.md).
 
+**Mission.** Diplodoctor is building a global marketplace of humans in the loop
+for health, so that anyone, anywhere can understand their health and reach the
+right doctor or helper. AI reads and explains; it always connects you to a
+person. The marketplace, provider profiles, lab results taken to a provider you
+choose and care abroad are planned, not built: [`ROADMAP.md`](ROADMAP.md) says
+which is which.
+
 Served at [diplodoctor.orangecat.ch](https://diplodoctor.orangecat.ch). Beta:
 running, not released. Information, not a diagnosis, and not a medical device.
 What is live, next and later: [`ROADMAP.md`](ROADMAP.md). Why it looks the way

@@ -6,6 +6,7 @@ import { parseItem, upsertById, type HealthItem } from "./health-item";
 import { parseReport, type ReportFile } from "./report";
 import { parseProfile, type Profile } from "./profile";
 import { SCHEDULES, type Schedule } from "./measurement";
+import { parseCard, type Card } from "./medical-card";
 
 /**
  * Things kept in THIS BROWSER and nowhere else: the reports, and the reader's
@@ -171,6 +172,16 @@ export const useProfile = profile.use;
 export function saveProfile(next: Profile) {
   profile.write(Object.keys(next).length ? next : NO_PROFILE);
 }
+
+/**
+ * The medical card (lib/medical-card.ts), under its own key and, like the
+ * profile, not part of the synced file: it stays on this device.
+ */
+const card = createBrowserStore<Card | null>("diplodoctor.card.v1", null, parseCard);
+export const useCard = card.use;
+export const readCard = card.read;
+export const saveCard = (next: Card | null) => card.write(next);
+export const deleteCard = () => card.write(null);
 
 /** How often each measurement should be logged, by measurement key. Local, no push. */
 const NO_REMINDERS: Record<string, Schedule> = {};
