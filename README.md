@@ -208,6 +208,7 @@ variable with what it does:
 | `RESEND_API_KEY`, `RESEND_FROM`                                                        | Optional. With both, addresses are verified and sign-in links work.                             |
 | `SIGNIN_ISSUER`, `SIGNIN_CLIENT_ID`, `SIGNIN_CLIENT_SECRET`                            | Optional. The shared bitbaum sign-in button.                                                    |
 | `ORANGECAT_OAUTH_CLIENT_ID`, `ORANGECAT_OAUTH_CLIENT_SECRET`, `ORANGECAT_OAUTH_ISSUER` | Optional. The "Sign in with OrangeCat" button.                                                  |
+| `SUBSTANCE_PAGES` | Off unless `on`. The substance information pages, see [docs/substances.md](docs/substances.md). |
 
 After setting a key on the host, check it end to end:
 

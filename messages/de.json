@@ -1092,5 +1092,31 @@
     },
     "hintGeneric": "Fragen Sie bei Ihrer Versicherung nach, ob ein Besuch gedeckt ist und ob Sie zuerst eine Überweisung oder einen Anruf brauchen.",
     "radius": "Entfernung"
+  },
+  "Substances": {
+    "index": {
+      "title": "Substanzen: Information in einfachen Worten",
+      "lede": "Ruhige, belegte Information zu Substanzen. Gesundheitsinformation, keine Diagnose und kein medizinischer Rat.",
+      "card": "Seite lesen"
+    },
+    "page": {
+      "disclaimer": "Gesundheitsinformation, keine Diagnose und kein medizinischer Rat. Dies ist kein Medizinprodukt und ersetzt weder Arzt noch Apotheke.",
+      "box144Title": "Notfall",
+      "box144Lead": "144 anrufen",
+      "box144Sub": "Kostenlos, jederzeit. Auch bei Unsicherheit anrufen.",
+      "poison": "Frage zu Vergiftung: 145",
+      "listening": "Jemand zum Reden: 143",
+      "sources": "Quellen",
+      "showSources": "Quellen zeigen",
+      "hideSources": "Quellen ausblenden",
+      "lastChecked": "Zuletzt geprüft",
+      "draftNote": "Entwurf: noch nicht klinisch geprüft.",
+      "next": "Ärztin, Arzt oder Apotheke finden",
+      "fallbackNotice": "Diese Seite gibt es auf Englisch und Deutsch.",
+      "quoteHidden": "Zitat nicht angezeigt.",
+      "statementLink": "Link zu dieser Aussage",
+      "showQuote": "Zitat zeigen",
+      "deeper": "Vertiefte Forschung"
+    }
   }
 }

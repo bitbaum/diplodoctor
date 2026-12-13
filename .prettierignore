@@ -3,3 +3,5 @@ node_modules
 pnpm-lock.yaml
 drizzle
 next-env.d.ts
+# Substance content is copied as delivered and reviewed; never reformatted.
+content/substances/*.json

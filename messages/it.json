@@ -1092,5 +1092,31 @@
     },
     "hintGeneric": "Chiedi alla tua assicurazione se la visita è coperta e se serve prima un'impegnativa o una telefonata.",
     "radius": "Distanza"
+  },
+  "Substances": {
+    "index": {
+      "title": "Sostanze: informazioni in parole semplici",
+      "lede": "Informazioni sanitarie pacate e con fonti sulle sostanze. Non sono una diagnosi né un parere medico.",
+      "card": "Leggi la pagina"
+    },
+    "page": {
+      "disclaimer": "Informazione sanitaria, non una diagnosi né un parere medico. Non è un dispositivo medico e non sostituisce medico o farmacista.",
+      "box144Title": "Emergenza",
+      "box144Lead": "Chiamare il 144",
+      "box144Sub": "Gratuito, a ogni ora. Chiami anche in caso di dubbio.",
+      "poison": "Intossicazione: 145",
+      "listening": "Qualcuno con cui parlare: 143",
+      "sources": "Fonti",
+      "showSources": "Mostra le fonti",
+      "hideSources": "Nascondi le fonti",
+      "lastChecked": "Ultima verifica",
+      "draftNote": "Bozza: non ancora rivista da un clinico.",
+      "next": "Trovare un medico o una farmacia",
+      "fallbackNotice": "Questa pagina è disponibile in inglese e tedesco.",
+      "quoteHidden": "Citazione non mostrata.",
+      "statementLink": "Link a questa affermazione",
+      "showQuote": "Mostra la citazione",
+      "deeper": "Ricerca approfondita"
+    }
   }
 }
