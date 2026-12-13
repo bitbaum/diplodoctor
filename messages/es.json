@@ -755,7 +755,8 @@
     "profile": "Perfil, {percent} % completo",
     "profileCta": "Completa tu perfil",
     "profileOpen": "Abrir tu perfil",
-    "profileMeter": "Perfil completado"
+    "profileMeter": "Perfil completado",
+    "card": "Tarjeta médica"
   },
   "Add": {
     "title": {
@@ -1092,5 +1093,35 @@
     },
     "hintGeneric": "Consulta con tu aseguradora si la visita está cubierta y si necesitas antes una derivación o una llamada.",
     "radius": "Distancia"
+  },
+  "Card": {
+    "metaTitle": "Tarjeta médica",
+    "privacy": "Esta tarjeta se queda en este dispositivo. Diplodoctor no la recibe. Solo se comparte cuando usted la muestra o la imprime, y solo con la persona a quien se la muestra.",
+    "step": "{n} de {total}",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "show": "Mostrar tarjeta",
+    "needOne": "Rellene al menos un dato para mostrar una tarjeta.",
+    "onePerLine": "Uno por línea.",
+    "medicine": "Medicamento",
+    "dose": "Dosis (opcional)",
+    "addMedicine": "Añadir otro",
+    "removeMedicine": "Quitar {name}",
+    "contactName": "Nombre",
+    "contactPhone": "Teléfono",
+    "yourName": "Su nombre (opcional)",
+    "birth": "Fecha de nacimiento (opcional)",
+    "fromFile": "De su expediente",
+    "add": "Añadir {item}",
+    "qr": "Código QR con el texto de la tarjeta",
+    "qrHint": "Escanee para leer el texto. Sin internet.",
+    "tooLong": "Texto largo: puede costar escanear el código. Acórtelo.",
+    "noQr": "Demasiado largo para un código. Acorte el texto.",
+    "print": "Imprimir / guardar como PDF",
+    "full": "Pantalla completa",
+    "close": "Cerrar",
+    "edit": "Editar",
+    "delete": "Eliminar tarjeta",
+    "confirmDelete": "¿Eliminar su tarjeta médica de este dispositivo?"
   }
 }

@@ -755,7 +755,8 @@
     "profile": "Profil, {percent} % vollständig",
     "profileCta": "Profil vervollständigen",
     "profileOpen": "Profil öffnen",
-    "profileMeter": "Vollständigkeit des Profils"
+    "profileMeter": "Vollständigkeit des Profils",
+    "card": "Notfallkarte"
   },
   "Add": {
     "title": {
@@ -1092,5 +1093,35 @@
     },
     "hintGeneric": "Fragen Sie bei Ihrer Versicherung nach, ob ein Besuch gedeckt ist und ob Sie zuerst eine Überweisung oder einen Anruf brauchen.",
     "radius": "Entfernung"
+  },
+  "Card": {
+    "metaTitle": "Notfallkarte",
+    "privacy": "Diese Karte bleibt auf diesem Gerät. Diplodoctor erhält sie nicht. Geteilt wird sie nur, wenn Sie sie zeigen oder drucken, und nur mit der Person, der Sie sie zeigen.",
+    "step": "{n} von {total}",
+    "next": "Weiter",
+    "back": "Zurück",
+    "show": "Karte zeigen",
+    "needOne": "Füllen Sie etwas aus, um eine Karte zu zeigen.",
+    "onePerLine": "Eines pro Zeile.",
+    "medicine": "Medikament",
+    "dose": "Dosis (optional)",
+    "addMedicine": "Weiteres hinzufügen",
+    "removeMedicine": "{name} entfernen",
+    "contactName": "Name",
+    "contactPhone": "Telefon",
+    "yourName": "Ihr Name (optional)",
+    "birth": "Geburtsdatum (optional)",
+    "fromFile": "Aus Ihrer Akte",
+    "add": "{item} hinzufügen",
+    "qr": "QR-Code mit dem Text der Karte",
+    "qrHint": "Scannen zeigt den Text. Ohne Internet.",
+    "tooLong": "Langer Text: Der Code ist vielleicht schwer zu scannen. Kürzen Sie ihn.",
+    "noQr": "Zu lang für einen Code. Kürzen Sie den Text.",
+    "print": "Drucken / als PDF speichern",
+    "full": "Vollbild",
+    "close": "Schliessen",
+    "edit": "Bearbeiten",
+    "delete": "Karte löschen",
+    "confirmDelete": "Ihre Notfallkarte von diesem Gerät löschen?"
   }
 }

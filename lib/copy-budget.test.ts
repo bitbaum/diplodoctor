@@ -36,6 +36,8 @@ const BUDGETS: Record<string, number> = {
   Care: 230,
   Measure: 140,
   Profile: 110,
+  // The medical card: the privacy statement, five short questions and the card.
+  Card: 130,
   Platform: 700,
   Security: 480,
 };

@@ -755,7 +755,8 @@
     "profile": "Profilo, {percent}% completo",
     "profileCta": "Completa il profilo",
     "profileOpen": "Apri il profilo",
-    "profileMeter": "Completezza del profilo"
+    "profileMeter": "Completezza del profilo",
+    "card": "Scheda medica"
   },
   "Add": {
     "title": {
@@ -1092,5 +1093,35 @@
     },
     "hintGeneric": "Chiedi alla tua assicurazione se la visita è coperta e se serve prima un'impegnativa o una telefonata.",
     "radius": "Distanza"
+  },
+  "Card": {
+    "metaTitle": "Scheda medica",
+    "privacy": "Questa scheda resta su questo dispositivo. Diplodoctor non la riceve. Viene condivisa solo quando la mostra o la stampa, e solo con la persona a cui la mostra.",
+    "step": "{n} di {total}",
+    "next": "Avanti",
+    "back": "Indietro",
+    "show": "Mostra la scheda",
+    "needOne": "Compili almeno un campo per mostrare una scheda.",
+    "onePerLine": "Uno per riga.",
+    "medicine": "Farmaco",
+    "dose": "Dose (facoltativa)",
+    "addMedicine": "Aggiungi un altro",
+    "removeMedicine": "Rimuovi {name}",
+    "contactName": "Nome",
+    "contactPhone": "Telefono",
+    "yourName": "Il suo nome (facoltativo)",
+    "birth": "Data di nascita (facoltativa)",
+    "fromFile": "Dal suo fascicolo",
+    "add": "Aggiungi {item}",
+    "qr": "Codice QR con il testo della scheda",
+    "qrHint": "Scansioni per leggere il testo. Senza internet.",
+    "tooLong": "Testo lungo: il codice può essere difficile da scansionare. Lo accorci.",
+    "noQr": "Troppo lungo per un codice. Accorci il testo.",
+    "print": "Stampa / salva come PDF",
+    "full": "Schermo intero",
+    "close": "Chiudi",
+    "edit": "Modifica",
+    "delete": "Elimina la scheda",
+    "confirmDelete": "Eliminare la sua scheda medica da questo dispositivo?"
   }
 }

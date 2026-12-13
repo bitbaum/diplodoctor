@@ -755,7 +755,8 @@
     "profile": "Profil, {percent} % complet",
     "profileCta": "Compléter votre profil",
     "profileOpen": "Ouvrir votre profil",
-    "profileMeter": "Complétude du profil"
+    "profileMeter": "Complétude du profil",
+    "card": "Carte médicale"
   },
   "Add": {
     "title": {
@@ -1092,5 +1093,35 @@
     },
     "hintGeneric": "Vérifiez auprès de votre assurance si la visite est couverte et si un renvoi ou un appel est nécessaire au préalable.",
     "radius": "Distance"
+  },
+  "Card": {
+    "metaTitle": "Carte médicale",
+    "privacy": "Cette carte reste sur cet appareil. Diplodoctor ne la reçoit pas. Elle n'est partagée que lorsque vous la montrez ou l'imprimez, et seulement avec la personne à qui vous la montrez.",
+    "step": "{n} sur {total}",
+    "next": "Suivant",
+    "back": "Retour",
+    "show": "Afficher la carte",
+    "needOne": "Remplissez au moins un élément pour afficher une carte.",
+    "onePerLine": "Un par ligne.",
+    "medicine": "Médicament",
+    "dose": "Dose (facultatif)",
+    "addMedicine": "Ajouter un autre",
+    "removeMedicine": "Retirer {name}",
+    "contactName": "Nom",
+    "contactPhone": "Téléphone",
+    "yourName": "Votre nom (facultatif)",
+    "birth": "Date de naissance (facultatif)",
+    "fromFile": "Depuis votre dossier",
+    "add": "Ajouter {item}",
+    "qr": "Code QR contenant le texte de la carte",
+    "qrHint": "Scannez pour lire le texte. Sans internet.",
+    "tooLong": "Texte long : le code risque d'être difficile à scanner. Raccourcissez-le.",
+    "noQr": "Trop long pour un code. Raccourcissez le texte.",
+    "print": "Imprimer / enregistrer en PDF",
+    "full": "Plein écran",
+    "close": "Fermer",
+    "edit": "Modifier",
+    "delete": "Supprimer la carte",
+    "confirmDelete": "Supprimer votre carte médicale de cet appareil ?"
   }
 }
