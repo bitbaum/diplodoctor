@@ -1108,6 +1108,7 @@
   },
   "Card": {
     "metaTitle": "Notfallkarte",
+    "title": "Notfallkarte",
     "privacy": "Diese Karte bleibt auf diesem Gerät. Diplodoctor erhält sie nicht. Geteilt wird sie nur, wenn Sie sie zeigen oder drucken, und nur mit der Person, der Sie sie zeigen.",
     "step": "{n} von {total}",
     "next": "Weiter",

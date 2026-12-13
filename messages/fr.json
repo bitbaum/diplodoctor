@@ -1108,6 +1108,7 @@
   },
   "Card": {
     "metaTitle": "Carte médicale",
+    "title": "Carte médicale",
     "privacy": "Cette carte reste sur cet appareil. Diplodoctor ne la reçoit pas. Elle n'est partagée que lorsque vous la montrez ou l'imprimez, et seulement avec la personne à qui vous la montrez.",
     "step": "{n} sur {total}",
     "next": "Suivant",

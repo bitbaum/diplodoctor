@@ -1108,6 +1108,7 @@
   },
   "Card": {
     "metaTitle": "Scheda medica",
+    "title": "Scheda medica",
     "privacy": "Questa scheda resta su questo dispositivo. Diplodoctor non la riceve. Viene condivisa solo quando la mostra o la stampa, e solo con la persona a cui la mostra.",
     "step": "{n} di {total}",
     "next": "Avanti",

@@ -1108,6 +1108,7 @@
   },
   "Card": {
     "metaTitle": "Medical card",
+    "title": "Medical card",
     "privacy": "This card stays on this device. Diplodoctor does not receive it. It is shared only when you show or print it, and only with the person you show it to.",
     "step": "{n} of {total}",
     "next": "Next",
