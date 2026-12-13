@@ -105,6 +105,8 @@ describe("with SUBSTANCE_PAGES on", () => {
     expect(page).toContain('href="tel:144"');
     expect(page).toContain('href="/care"');
     for (const c of real.emergency.claims) expect(ids(page)).toContain(c.id);
+    expect(page).toContain(en.Substances.page.disclaimer);
+    expect(page).toContain(en.Substances.page.draftNote);
   });
 
   it.each(locales.flatMap((locale) => slugs.map((slug) => [locale, slug] as const)))(
@@ -133,8 +135,6 @@ describe("with SUBSTANCE_PAGES on", () => {
     const hidden = slugs.flatMap((slug) =>
       claimsOf(slug).flatMap((c) => c.sources.filter((s) => s.hideQuote).map((s) => [slug, s])),
     ) as [string, Claim["sources"][number]][];
-    expect(claimsOf("psilocybin").some((c) => c.id === "psi.rs1")).toBe(true);
-    expect(hidden.length).toBeGreaterThan(0);
     for (const [slug, citation] of hidden) {
       const page = await html("en", slug);
       expect(page).not.toContain(renderToStaticMarkup(createElement("i", null, citation.quote)).slice(3, -4));
@@ -163,7 +163,14 @@ describe("with SUBSTANCE_PAGES on", () => {
               {
                 id: "test.ov1",
                 text: { en: "An invented statement.", de: "Eine erfundene Aussage." },
-                sources: [{ id: real.sources.keys().next().value, quote: "invented" }],
+                sources: [
+                  {
+                    id: real.sources.keys().next().value,
+                    quote: "a quote kept for audit only",
+                    hideQuote: true,
+                    hideReason: "invented",
+                  },
+                ],
                 note: "internal remark",
               },
             ],
@@ -180,6 +187,8 @@ describe("with SUBSTANCE_PAGES on", () => {
       expect(page).toContain('href="https://example.org/research"');
       expect(page).toContain(en.Substances.page.deeper);
       expect(page).not.toContain("internal remark");
+      expect(page).not.toContain("a quote kept for audit only");
+      expect(page).toContain(en.Substances.page.quoteHidden);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

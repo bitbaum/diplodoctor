@@ -10,6 +10,10 @@ import itMessages from "../messages/it.json";
 
 const DIR = "content/substances";
 const { substances, emergency } = loadSubstances();
+// The reviewed wording the messages were taken from, per language.
+const chrome: Record<"en" | "de", unknown> = JSON.parse(
+  readFileSync(join(DIR, "chrome.json"), "utf8"),
+);
 
 const DOSE =
   /\b\d+([.,]\d+)?\s?-?\s?(mg|µg|μg|mcg|ug|ml|kg|g|milligrams?|micrograms?|grams?|milligramm|mikrogramm|gramm)\b/i;
@@ -41,6 +45,7 @@ const shown: [string, string][] = [
     emergency.title,
     substances.map((s) => [s.name, s.sections.map((x) => x.title), s.deeperResearch?.label]),
     [en, de, fr, itMessages, es].map((m) => m.Substances),
+    [chrome.en, chrome.de],
   ]).map((text): [string, string] => [text, text]),
 ];
 
@@ -51,6 +56,11 @@ describe("substance content", () => {
     );
     expect(substances.map((s) => `${s.slug}.json`).toSorted()).toEqual(files.toSorted());
     expect(substances.length).toBeGreaterThan(0);
+  });
+
+  it("never uses one claim id in two places, so a citation means one statement", () => {
+    const ids = claims.map((c) => c.id);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
   });
 
   it("has no dose-like figure in anything shown", () => {
@@ -66,7 +76,7 @@ describe("substance content", () => {
       ...claims.map((c) => c.text.de),
       ...substances.flatMap((s) => [s.name.de, ...s.sections.map((x) => x.title.de)]),
       emergency.title.de,
-      ...strings(de.Substances),
+      ...strings([de.Substances, chrome.de]),
     ];
     expect(german.filter((text) => text.includes("ß"))).toEqual([]);
   });

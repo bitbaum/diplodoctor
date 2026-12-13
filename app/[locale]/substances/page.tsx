@@ -43,6 +43,10 @@ export default async function SubstancesPage({ params }: Params) {
         labels={emergencyLabels(t)}
         claimLabels={claimLabels(t)}
       />
+      <p className="mt-6 max-w-prose text-fg-secondary">{t("page.disclaimer")}</p>
+      {substances.some((s) => s.reviewStatus === "draft") && (
+        <p className="mt-2 text-sm text-fg-secondary">{t("page.draftNote")}</p>
+      )}
       <ul className="mt-10 grid gap-4 md:grid-cols-3">
         {substances.map((s) => (
           <li key={s.slug} className={card}>
