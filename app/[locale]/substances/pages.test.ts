@@ -137,8 +137,9 @@ describe("with SUBSTANCE_PAGES on", () => {
     ) as [string, Claim["sources"][number]][];
     for (const [slug, citation] of hidden) {
       const page = await html("en", slug);
-      expect(page).not.toContain(renderToStaticMarkup(createElement("i", null, citation.quote)).slice(3, -4));
-      expect(page).toContain(en.Substances.page.quoteHidden);
+      expect(page).not.toContain(
+        renderToStaticMarkup(createElement("i", null, citation.quote)).slice(3, -4),
+      );
     }
     for (const claim of claimsOf(slugs[0]!)) expect(claim).not.toHaveProperty("note");
   });

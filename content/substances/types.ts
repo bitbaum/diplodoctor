@@ -39,16 +39,7 @@ const claimSchema = z.object({
 });
 
 const sectionSchema = z.object({
-  id: z.enum([
-    "overview",
-    "effects",
-    "duration",
-    "risks",
-    "notFor",
-    "dose",
-    "call144",
-    "research",
-  ]),
+  id: z.enum(["overview", "effects", "duration", "risks", "notFor", "dose", "call144", "research"]),
   title: localized,
   claims: z.array(claimSchema).optional(),
   /** A pointer: the shared emergency box stands in for this section. */
