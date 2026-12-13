@@ -173,6 +173,98 @@ html {
   min-height: 2.75rem;
 }
 
+/* The medical card (app/[locale]/card): black on white in every theme, so it
+   reads on a screen held up and on paper. Literal colours on purpose. */
+.medical-card {
+  background: #fff;
+  color: #000;
+  border: 3px solid #000;
+  border-radius: var(--radius-surface);
+  padding: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.medical-card-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.medical-card dt {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.medical-card dd {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.medical-card-call {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.medical-card svg {
+  width: 100%;
+  max-width: 18rem;
+  margin: 1rem auto 0;
+  background: #fff;
+}
+.medical-card figcaption {
+  text-align: center;
+  font-size: 0.875rem;
+}
+.medical-card-full {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0.75rem;
+  border: 0;
+  background: #fff;
+}
+.medical-card-full .medical-card {
+  margin-top: 0.75rem;
+  border: 0;
+  padding: 0.5rem;
+}
+
+/* Nothing that could capture the page sits over a private card. */
+body:has([data-private-card]) #loki-feedback-host {
+  display: none;
+}
+
+/* Print only the card: everything that is neither it nor around it goes. */
+@media print {
+  html,
+  body {
+    height: auto;
+    background: #fff;
+  }
+  body:has(.print-card) *:not(:has(.print-card), .print-card, .print-card *) {
+    display: none !important;
+  }
+  body:has(.print-card) *:has(.print-card) {
+    display: block !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .print-card .medical-card {
+    break-inside: avoid;
+  }
+  .print-card .medical-card svg {
+    width: 6.5cm;
+  }
+  .print-card .medical-card-call {
+    display: none;
+  }
+}
+
 /* One focus treatment for every interactive element. */
 :where(a, button, input, textarea, select, summary):focus-visible {
   outline: 2px solid var(--public-accent);

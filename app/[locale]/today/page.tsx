@@ -364,6 +364,9 @@ export default function TodayPage() {
         <Link href={addHref("appointment")} className={`${link} inline-flex min-h-11 items-center`}>
           {t("add.appointment")}
         </Link>
+        <Link href={ROUTES.card} className={`${link} inline-flex min-h-11 items-center`}>
+          {t("card")}
+        </Link>
       </p>
     </main>
   );

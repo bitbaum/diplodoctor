@@ -22,6 +22,7 @@ export const ROUTES = {
   measure: "/measure",
   measureOf: (type: string) => `/measure?type=${type}`,
   profile: "/profile",
+  card: "/card",
   settings: "/settings",
   ownModel: "/settings#ai",
   platform: "/platform",

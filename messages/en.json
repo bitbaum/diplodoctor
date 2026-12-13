@@ -767,7 +767,8 @@
     "profile": "Profile, {percent}% complete",
     "profileCta": "Complete your profile",
     "profileOpen": "Open your profile",
-    "profileMeter": "Profile completeness"
+    "profileMeter": "Profile completeness",
+    "card": "Medical card"
   },
   "Add": {
     "title": {
@@ -1104,5 +1105,36 @@
     },
     "hintGeneric": "Check with your insurer whether a visit is covered, and whether you need a referral or a call first.",
     "radius": "Distance"
+  },
+  "Card": {
+    "metaTitle": "Medical card",
+    "title": "Medical card",
+    "privacy": "This card stays on this device. Diplodoctor does not receive it. It is shared only when you show or print it, and only with the person you show it to.",
+    "step": "{n} of {total}",
+    "next": "Next",
+    "back": "Back",
+    "show": "Show card",
+    "needOne": "Fill in one thing to show a card.",
+    "onePerLine": "One per line.",
+    "medicine": "Medicine",
+    "dose": "Dose (optional)",
+    "addMedicine": "Add another",
+    "removeMedicine": "Remove {name}",
+    "contactName": "Name",
+    "contactPhone": "Phone",
+    "yourName": "Your name (optional)",
+    "birth": "Date of birth (optional)",
+    "fromFile": "From your file",
+    "add": "Add {item}",
+    "qr": "QR code with the card as text",
+    "qrHint": "Scan to read the text. No internet needed.",
+    "tooLong": "Long text: the code may be hard to scan. Shorten it.",
+    "noQr": "Too long for a code. Shorten the text.",
+    "print": "Print / save as PDF",
+    "full": "Full screen",
+    "close": "Close",
+    "edit": "Edit",
+    "delete": "Delete card",
+    "confirmDelete": "Delete your medical card from this device?"
   }
 }
