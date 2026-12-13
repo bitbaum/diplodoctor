@@ -1,0 +1,495 @@
+{
+  "slug": "2c-b",
+  "name": {
+    "en": "2C-B",
+    "de": "2C-B"
+  },
+  "reviewStatus": "draft",
+  "lastChecked": "2026-12-13",
+  "sections": [
+    {
+      "id": "overview",
+      "title": {
+        "en": "What it is",
+        "de": "Was es ist"
+      },
+      "claims": [
+        {
+          "id": "cb.ov1",
+          "text": {
+            "en": "2C-B is a synthetic psychedelic of the phenethylamine family, structurally similar to mescaline. It was sold in the 1990s under names such as \"Nexus\" and \"Erox\".",
+            "de": "2C-B ist ein synthetisches Psychedelikum aus der Familie der Phenethylamine und mit Mescalin strukturverwandt. In den 1990er-Jahren wurde es unter Namen wie «Nexus» und «Erox» verkauft."
+          },
+          "sources": [
+            {
+              "id": "papaseit2018",
+              "quote": "is a psychedelic phenylethylamine derivative, structurally similar to mescaline"
+            },
+            {
+              "id": "sp2cb",
+              "quote": "was already sold in the 1990s as \"Nexus\" or \"Erox\""
+            }
+          ]
+        },
+        {
+          "id": "cb.ov2",
+          "text": {
+            "en": "2C-B is little researched. It sits in Schedule II of the 1971 UN Convention on Psychotropic Substances, after WHO committee reviews in 1985, 1999 and 2001.",
+            "de": "2C-B ist wenig erforscht. Es steht in Liste II des UN-Übereinkommens über psychotrope Stoffe von 1971, nach Überprüfungen durch ein WHO-Gremium 1985, 1999 und 2001."
+          },
+          "sources": [
+            {
+              "id": "sp2cb",
+              "quote": "have been little researched"
+            },
+            {
+              "id": "whoEcdd2cb",
+              "quote": "Schedule II of the 1971 Convention on Psychotropic Substances"
+            },
+            {
+              "id": "whoEcdd2cb",
+              "quote": "22nd ECDD (1985) - Critical review, 31st ECDD (1999) - Pre-review, 32nd ECDD (2001) - Critical review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "title": {
+        "en": "Effects",
+        "de": "Wirkungen"
+      },
+      "claims": [
+        {
+          "id": "cb.ef1",
+          "text": {
+            "en": "2C-B has a stimulating effect: perceptions and feelings become more intense, and body temperature and pulse rise. At higher amounts the effect usually becomes hallucinogenic, with moving colour patterns around objects and a blurring of the line between inside and outside. People describe the experience as less profound than LSD, but it carries its own risks, including confusion, anxiety and rising blood pressure (see \"Risks\").",
+            "de": "2C-B wirkt anregend: Wahrnehmungen und Gefühle werden intensiver, Körpertemperatur und Puls steigen. Bei höheren Mengen wird die Wirkung meist halluzinogen, mit bewegten Farbmustern um Gegenstände und einer aufgelösten Grenze zwischen innen und aussen. Das Erleben wird als weniger tiefgreifend als bei LSD beschrieben, doch birgt es eigene Risiken, darunter Verwirrung, Angst und steigender Blutdruck (siehe «Risiken»)."
+          },
+          "sources": [
+            {
+              "id": "sp2cb",
+              "quote": "A drive-increasing effect sets in. Perceptions and feelings become more intense, the body temperature and pulse rate are increased."
+            },
+            {
+              "id": "sp2cb",
+              "quote": "usually gets a hallucinogenic character"
+            },
+            {
+              "id": "sp2cb",
+              "quote": "The boundaries between inside and outside can dissolve."
+            },
+            {
+              "id": "sp2cb",
+              "quote": "However, the intoxication is perceived as less profound than with LSD."
+            },
+            {
+              "id": "sp2cb",
+              "quote": "Disorientation, confusion and feelings of anxiety, even fear of death, are risks on a psychological level."
+            }
+          ]
+        },
+        {
+          "id": "cb.ef2",
+          "text": {
+            "en": "A WHO committee text (2001) says low amounts heighten skin sensitivity and responsiveness to smells and tastes, and high amounts produce strong visual hallucinations with intense colour play.",
+            "de": "Ein Text eines WHO-Gremiums (2001) beschreibt, geringe Mengen steigerten die Hautempfindlichkeit und das Ansprechen auf Gerüche und Geschmack, hohe Mengen lösten starke visuelle Halluzinationen mit intensivem Farbenspiel aus."
+          },
+          "sources": [
+            {
+              "id": "whoEcdd2cb",
+              "quote": "At low doses it enhances skin sensitivity and responsiveness to smells and tastes."
+            },
+            {
+              "id": "whoEcdd2cb",
+              "quote": "At high doses it is a strong hallucinogen, producing particularly marked visual hallucinations with an intense colour play"
+            }
+          ]
+        },
+        {
+          "id": "cb.ef3",
+          "text": {
+            "en": "The main human data we found come from a small 2018 observational study of 16 experienced users: blood pressure and heart rate rose, mood-lifting effects increased, perception of distances, colours, shapes and lights changed, and five people had mild hallucinations.",
+            "de": "Die wichtigsten uns bekannten Daten am Menschen stammen aus einer kleinen Beobachtungsstudie von 2018 mit 16 erfahrenen Konsumierenden: Blutdruck und Puls stiegen, stimmungshebende Effekte nahmen zu, die Wahrnehmung von Distanzen, Farben, Formen und Licht veränderte sich, und fünf Personen hatten leichte Halluzinationen."
+          },
+          "sources": [
+            {
+              "id": "papaseit2018",
+              "quote": "Sixteen healthy, experienced drug users self-administered an oral dose of 2C-B"
+            },
+            {
+              "id": "papaseit2018",
+              "quote": "Acute administration of 2C-B increased blood pressure and heart rate."
+            },
+            {
+              "id": "papaseit2018",
+              "quote": "changes in perceptions (distances, colors, shapes, and lights)"
+            },
+            {
+              "id": "papaseit2018",
+              "quote": "Mild hallucinating effects were described in five subjects."
+            }
+          ],
+          "note": "'Main human data we found' is our own summary of what was opened; the paper does not claim to be the only study. Confirm with Nerd N4."
+        }
+      ]
+    },
+    {
+      "id": "duration",
+      "title": {
+        "en": "Onset and duration",
+        "de": "Beginn und Dauer"
+      },
+      "claims": [
+        {
+          "id": "cb.du1",
+          "text": {
+            "en": "Swallowed, effects usually begin after 30 to 60 minutes and last about 4 to 8 hours. In the 2018 study, cardiovascular effects began around 1 hour, lasted about 4 hours and had returned toward baseline by 6 hours.",
+            "de": "Bei Einnahme durch den Mund beginnt die Wirkung meist nach 30 bis 60 Minuten und dauert etwa 4 bis 8 Stunden. In der Studie von 2018 setzten die Kreislaufeffekte nach etwa 1 Stunde ein, hielten rund 4 Stunden an und waren nach 6 Stunden wieder Richtung Ausgangswert gegangen."
+          },
+          "sources": [
+            {
+              "id": "sp2cb",
+              "quote": "Swallowed after 30 - 60 minutes"
+            },
+            {
+              "id": "sp2cb",
+              "quote": "Duration of action: 2C-B approx. 4 - 8 hours"
+            },
+            {
+              "id": "papaseit2018",
+              "quote": "The onset of cardiovascular effects occurred at 1 h assessment and maintained over a long-lasting period (4 h). At 6 h values returned toward pre-drug self-administration."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "title": {
+        "en": "Risks",
+        "de": "Risiken"
+      },
+      "claims": [
+        {
+          "id": "cb.rk1",
+          "text": {
+            "en": "Physical effects include wider pupils, higher blood pressure, nausea, sweating and dizziness, and some people report stomach and bowel problems. Psychological risks are disorientation, confusion, anxiety and even fear of death.",
+            "de": "Körperlich möglich sind weite Pupillen, höherer Blutdruck, Übelkeit, Schwitzen und Schwindel, manche berichten über Magen-Darm-Beschwerden. Psychische Risiken sind Desorientierung, Verwirrung, Angst und sogar Todesangst."
+          },
+          "sources": [
+            {
+              "id": "sp2cb",
+              "quote": "The pupils dilate, blood pressure rises and nausea, sweating and dizziness may occur."
+            },
+            {
+              "id": "sp2cb",
+              "quote": "Some users report stomach and intestinal problems"
+            },
+            {
+              "id": "sp2cb",
+              "quote": "Disorientation, confusion and feelings of anxiety, even fear of death, are risks on a psychological level."
+            }
+          ]
+        },
+        {
+          "id": "cb.rk2",
+          "text": {
+            "en": "The authors of the 2018 study report that higher amounts are described as causing unpleasant hallucinations and sympathomimetic effects such as a racing heart, high blood pressure and overheating.",
+            "de": "Die Autoren der Studie von 2018 berichten, höhere Mengen würden mit unangenehmen Halluzinationen und sympathomimetischen Effekten wie Herzrasen, Bluthochdruck und Überhitzung beschrieben."
+          },
+          "sources": [
+            {
+              "id": "papaseit2018",
+              "quote": "are reported to cause unpleasant hallucinations and sympathomimetic effects such as tachycardia, hypertension and hyperthermia"
+            }
+          ]
+        },
+        {
+          "id": "cb.rk3",
+          "text": {
+            "en": "Long-term risks are unknown: the Zurich service says there are no research results on them, and a WHO committee text noted in 2001 that no studies in animals or humans had examined dependence potential. The 2018 authors say the acute effects had not been fully studied in humans.",
+            "de": "Langzeitrisiken sind unbekannt: Die Zürcher Stelle schreibt, dazu gebe es keine Forschungsergebnisse, und ein WHO-Gremium hielt 2001 fest, es gebe weder Tier- noch Humanstudien zum Abhängigkeitspotenzial. Die Autoren der Studie von 2018 schreiben, die akuten Wirkungen seien am Menschen noch nicht vollständig untersucht."
+          },
+          "sources": [
+            {
+              "id": "sp2cb",
+              "quote": "There are no research results on long-term risks to date."
+            },
+            {
+              "id": "whoEcdd2cb",
+              "quote": "There have been no studies in animals or humans on the dependence potential of 2C-B."
+            },
+            {
+              "id": "papaseit2018",
+              "quote": "its acute pharmacological effects and pharmacokinetics have not yet been fully studied in humans"
+            }
+          ]
+        },
+        {
+          "id": "cb.rk4",
+          "text": {
+            "en": "Serotonin syndrome has been reported with 2C-B, in a single case report from the Netherlands (2019): an 18-year-old man developed serotonin syndrome, seizures and severe brain swelling after a 2C-B ingestion confirmed by laboratory testing. One case cannot show how often this happens. A Swiss emergency-medicine review (2025) says that hallucinogenic phenethylamines such as 2C-B can cause symptoms similar to LSD intoxication, including extreme agitation, and lists serotonin syndrome among the signs of hallucinogen intoxication. If signs appear, see the 144 box.",
+            "de": "Ein Serotoninsyndrom ist unter 2C-B berichtet worden, in einem einzelnen Fallbericht aus den Niederlanden (2019): Ein 18-jähriger Mann entwickelte nach einer durch Labortests bestätigten 2C-B-Einnahme ein Serotoninsyndrom, Krampfanfälle und ein schweres Hirnödem. Ein einzelner Fall zeigt nicht, wie häufig das vorkommt. Eine Schweizer Übersichtsarbeit zur Notfallmedizin (2025) schreibt, halluzinogene Phenethylamine wie 2C-B könnten ähnliche Symptome wie eine LSD-Vergiftung verursachen, auch extreme Erregung, und nennt das Serotoninsyndrom unter den Zeichen einer Vergiftung durch Halluzinogene. Bei Anzeichen siehe den 144-Kasten."
+          },
+          "sources": [
+            {
+              "id": "spoelder2019",
+              "quote": "we report a case of 2C-B ingestion, confirmed by liquid chromatography-tandem mass spectrometry, in an 18-year-old man. The neurological consequences were severe, including the development of serotonin syndrome and severe brain edema."
+            },
+            {
+              "id": "swissED2025",
+              "quote": "this section focuses only on those producing hallucinogenic or psychedelic effects similar to LSD"
+            },
+            {
+              "id": "swissED2025",
+              "quote": "these drugs present similar symptoms to LSD intoxication, including visual and auditory hallucinations, derealization, disinhibition, paranoid ideation, mental confusion, delusional episodes, and extreme agitation"
+            },
+            {
+              "id": "swissED2025",
+              "quote": "serotonin syndrome (HTN, hyperthermia, seizures)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notFor",
+      "title": {
+        "en": "Who should not take it",
+        "de": "Wer es nicht einnehmen sollte"
+      },
+      "claims": [
+        {
+          "id": "cb.nf1",
+          "text": {
+            "en": "The Zurich service advises people with mental health problems or illnesses, people taking neuroleptics, and people with circulatory or heart problems to avoid 2C-B.",
+            "de": "Die Zürcher Stelle rät Menschen mit psychischen Problemen oder Erkrankungen, Menschen unter Neuroleptika und Menschen mit Kreislauf- oder Herzproblemen, 2C-B zu meiden."
+          },
+          "sources": [
+            {
+              "id": "sp2cb",
+              "quote": "People with mental health problems or illnesses, people taking neuroleptics and people with circulatory and heart problems should avoid consumption"
+            }
+          ]
+        },
+        {
+          "id": "cb.nf2",
+          "text": {
+            "en": "No study data exist for the groups most at risk: the 2018 study excluded anyone with a serious medical or mental disorder or on regular medication. Safety guidelines for psychedelics in general exclude people with psychotic disorders or bipolar I or II disorder, and people with a first- or second-degree relative with these disorders. No seizure data exist for 2C-B with lithium, but the Zurich service advises against lithium with 2C-B because of a higher risk of psychosis and stroke.",
+            "de": "Für die am stärksten gefährdeten Gruppen gibt es keine Studiendaten: Die Studie von 2018 schloss Personen mit schwerer körperlicher oder psychischer Erkrankung oder Dauermedikation aus. Sicherheitsleitlinien für Psychedelika allgemein schliessen Personen mit psychotischen Störungen oder Bipolar-I- oder -II-Störung sowie mit Verwandten ersten oder zweiten Grades mit diesen Störungen aus. Für 2C-B zusammen mit Lithium gibt es keine Daten zu Krampfanfällen, doch die Zürcher Stelle rät von Lithium zusammen mit 2C-B ab, wegen eines höheren Risikos für Psychosen und Hirnschlag."
+          },
+          "sources": [
+            {
+              "id": "papaseit2018",
+              "quote": "Exclusion criteria were history of any serious medical or mental disorder including drug dependence (except for nicotine), use of chronic medication, and serious adverse reactions with 2C-B."
+            },
+            {
+              "id": "johnson2008",
+              "quote": "or bipolar I or II disorder, which are the most important conditions to exclude for ensuring safety."
+            },
+            {
+              "id": "johnson2008",
+              "quote": "We also exclude those with a first or second-degree relative with these disorders."
+            },
+            {
+              "id": "nayak2021",
+              "quote": "classic psychedelics (e. g., LSD or psilocybin)"
+            },
+            {
+              "id": "sp2cb",
+              "quote": "Refrain from mixed use with lithium. There is an increased risk of psychosis and stroke."
+            }
+          ],
+          "note": "Reworded after the health review: the lithium warning of the Zurich service is now on the page. Whether 2C-B/lithium studies exist is still unconfirmed (Nerd N4), but the source's own warning stands."
+        },
+        {
+          "id": "cb.nf3",
+          "text": {
+            "en": "Pregnancy: Infodrog advises against psychedelics in general during pregnancy, because use may affect the development of the foetus and raise the risk of miscarriage or premature birth. There is very little research on this.",
+            "de": "Schwangerschaft: Infodrog rät während der Schwangerschaft generell von Psychedelika ab, weil der Konsum die Entwicklung des Fötus beeinträchtigen und das Risiko einer Fehl- oder Frühgeburt erhöhen kann. Es gibt sehr wenige Forschungsarbeiten zu diesem Thema."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "Der Konsum von Psychedelika während der Schwangerschaft kann die Entwicklung des Fötus beeinträchtigen und das Risiko einer Fehl- oder Frühgeburt erhöhen."
+            },
+            {
+              "id": "infodrog",
+              "quote": "Deshalb wird vom Konsum psychedelischer Substanzen während einer Schwangerschaft abgeraten."
+            }
+          ],
+          "note": "Infodrog speaks of psychedelics in general, not 2C-B specifically."
+        },
+        {
+          "id": "cb.nf4",
+          "text": {
+            "en": "The Zurich service advises against these medicines and combinations: taking tramadol with psychedelics, because it lowers the threshold for strokes (psychedelics can also trigger strokes in susceptible people); and combining 2C-B with lithium, because of an increased risk of psychosis and stroke. It also says mixed use of 2C-B and MDMA can lead to seizures. Its emergency page says serotonin syndrome can be seen especially when serotonergic drugs are combined with MAO inhibitors.",
+            "de": "Die Zürcher Stelle rät von diesen Medikamenten und Kombinationen ab: Tramadol zusammen mit Psychedelika, weil es die Schwelle für Hirnschläge senkt (Psychedelika können bei anfälligen Personen auch Hirnschläge auslösen); und 2C-B zusammen mit Lithium, wegen eines erhöhten Risikos für Psychosen und Hirnschlag. Sie schreibt auch, der Mischkonsum von 2C-B und MDMA könne zu Krampfanfällen führen. Auf ihrer Notfallseite steht, ein Serotoninsyndrom sei besonders bei der Kombination serotonerger Medikamente mit MAO-Hemmern zu beobachten."
+          },
+          "sources": [
+            {
+              "id": "sp2cb",
+              "quote": "Do not consume tramadol if you use psychedelic substances. Tramadol lowers the threshold for strokes, while psychedelic substances can trigger them in susceptible individuals."
+            },
+            {
+              "id": "sp2cb",
+              "quote": "Refrain from mixed use with lithium. There is an increased risk of psychosis and stroke."
+            },
+            {
+              "id": "sp2cb",
+              "quote": "Mixed use of 2C-B and MDMA can lead to seizures."
+            },
+            {
+              "id": "spEmergency",
+              "quote": "can be observed especially with a combined use of serotonergic drugs with MAO inhibitors"
+            }
+          ]
+        },
+        {
+          "id": "cb.nf5",
+          "text": {
+            "en": "Pregnancy and breastfeeding: there is very limited information on the effect of 2C-B on fertility, pregnancy and breastfeeding. The Alcohol and Drug Foundation (Australia) says the best advice at the moment is to avoid 2C-B if you are pregnant, trying to become pregnant or breastfeeding.",
+            "de": "Schwangerschaft und Stillzeit: Es gibt sehr wenige Informationen zur Wirkung von 2C-B auf Fruchtbarkeit, Schwangerschaft und Stillzeit. Die Alcohol and Drug Foundation (Australien) schreibt, derzeit sei der beste Rat, 2C-B zu meiden, wenn Sie schwanger sind, schwanger werden möchten oder stillen."
+          },
+          "sources": [
+            {
+              "id": "adf2cb",
+              "quote": "There is very limited information on the impact of 2C-B on fertility, pregnancy, and breastfeeding."
+            },
+            {
+              "id": "adf2cb",
+              "quote": "At the moment, the best advice is to avoid using 2C-B if you are pregnant, trying to become pregnant, or breastfeeding."
+            }
+          ]
+        },
+        {
+          "id": "cb.nf6",
+          "text": {
+            "en": "High blood pressure and epilepsy: Drug Science (UK charity) says 2C-B increases heart rate and blood pressure, and that this could be more dangerous for people with a history of heart conditions or high blood pressure. It adds that some have suggested 2C-B may carry more risk for people with diabetes or epilepsy; this is not established.",
+            "de": "Bluthochdruck und Epilepsie: Drug Science (britische Wohltätigkeitsorganisation) schreibt, 2C-B erhöhe Herzfrequenz und Blutdruck, und das könne für Menschen mit Herzleiden oder hohem Blutdruck in der Vorgeschichte gefährlicher sein. Sie fügt an, manche vermuteten, 2C-B könne für Menschen mit Diabetes oder Epilepsie mehr Risiken bergen; das ist nicht gesichert."
+          },
+          "sources": [
+            {
+              "id": "drugScience2cb",
+              "quote": "2C-B increases heart rate and blood pressure. These effects could be more dangerous for those with a history of heart conditions or high blood pressure."
+            },
+            {
+              "id": "drugScience2cb",
+              "quote": "Some have suggested that 2C-B may present more risks for those with diabetes or epilepsy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dose",
+      "title": {
+        "en": "How risk grows: amount, setting, adulteration",
+        "de": "Wie das Risiko steigt: Menge, Umgebung, Verunreinigung"
+      },
+      "claims": [
+        {
+          "id": "cb.ds1",
+          "text": {
+            "en": "Amount: 2C substances act even in small amounts, and small differences can change the effect a lot. Other substances in the 2C family are many times more potent, so mixing them up is a real risk.",
+            "de": "Menge: 2C-Substanzen wirken schon in kleinen Mengen, und kleine Unterschiede können die Wirkung stark verändern. Andere Stoffe der 2C-Familie sind um ein Vielfaches stärker, eine Verwechslung ist ein reales Risiko."
+          },
+          "sources": [
+            {
+              "id": "sp2cb",
+              "quote": "2C-x derivatives have an effect even in small amounts"
+            },
+            {
+              "id": "sp2cb",
+              "quote": "can make a big difference in the experienced effect"
+            },
+            {
+              "id": "sp2cb",
+              "quote": "some are many times more potent and hallucinogenic"
+            }
+          ]
+        },
+        {
+          "id": "cb.ds2",
+          "text": {
+            "en": "Setting: the effect depends strongly on mood and surroundings, and the Zurich service says 2C substances are only suited to parties to a limited extent.",
+            "de": "Setting: Die Wirkung hängt stark von Stimmung und Umgebung ab, und die Zürcher Stelle hält 2C-Substanzen nur eingeschränkt für Partys geeignet."
+          },
+          "sources": [
+            {
+              "id": "sp2cb",
+              "quote": "2C-x derivatives have a very setting-dependent effect and are only suitable for parties to a limited extent."
+            }
+          ]
+        },
+        {
+          "id": "cb.ds3",
+          "text": {
+            "en": "Adulteration and mislabelling: in 2025 the City of Zurich's drug information centre analysed 110 samples sold as 2C-B. 21% held synthesis impurities, two had no psychoactive ingredient and one contained only lidocaine. The amount per pill varied by a factor of about 3.5. The report says its results are not representative of the whole market.",
+            "de": "Verunreinigung und Falschdeklaration: 2025 analysierte das Drogeninformationszentrum der Stadt Zürich 110 als 2C-B verkaufte Proben. 21 % enthielten Syntheseverunreinigungen, zwei hatten keinen psychoaktiven Wirkstoff, eine enthielt nur Lidocain. Die Menge pro Pille schwankte etwa um das 3,5-Fache. Der Bericht hält fest, die Ergebnisse seien nicht repräsentativ für den ganzen Markt."
+          },
+          "sources": [
+            {
+              "id": "dizOther2025",
+              "quote": "In 2025, 110 samples identified as 2C-B were analyzed"
+            },
+            {
+              "id": "dizOther2025",
+              "quote": "Synthesis impurities were detected in 23 of 110 samples (21%)"
+            },
+            {
+              "id": "dizOther2025",
+              "quote": "Two samples were found to be mislabeled, containing no psychoactive ingredients, and one sample contained only lidocaine."
+            },
+            {
+              "id": "dizOther2025",
+              "quote": "ranging from"
+            },
+            {
+              "id": "dizOther2025",
+              "quote": "The results published here are not representative of the entire substance market in the city of Zurich."
+            }
+          ],
+          "note": "Factor computed by us from the report's pill range (7.1 to 25.2 mg per pill; 25.2/7.1 = 3.5). Figures not shown on the page."
+        }
+      ]
+    },
+    {
+      "id": "call144",
+      "title": {
+        "en": "When to call 144",
+        "de": "Wann soll man die 144 anrufen?"
+      },
+      "sharedFile": "call-144.json"
+    },
+    {
+      "id": "research",
+      "title": {
+        "en": "What research says about medical use",
+        "de": "Was die Forschung zur medizinischen Anwendung sagt"
+      },
+      "claims": [
+        {
+          "id": "cb.rs1",
+          "text": {
+            "en": "2C-B is not an established treatment. A 2001 WHO committee text found no known therapeutic use apart from controversial experimental use in psychotherapy. The EUDA's 2024 list of the most trialled psychedelics for mental health conditions (esketamine, psilocybin, MDMA, DMT, LSD) does not include it.",
+            "de": "2C-B ist keine etablierte Behandlung. Ein Text eines WHO-Gremiums von 2001 fand keinen bekannten therapeutischen Nutzen ausser einer umstrittenen experimentellen Anwendung in der Psychotherapie. In der EUDA-Liste von 2024 der am häufigsten erprobten Psychedelika bei psychischen Erkrankungen (Esketamin, Psilocybin, MDMA, DMT, LSD) kommt es nicht vor."
+          },
+          "sources": [
+            {
+              "id": "whoEcdd2cb",
+              "quote": "Apart from its controversial experimental use in psychotherapy, 2C-B, like most other hallucinogens, does not have any known therapeutic usefulness."
+            },
+            {
+              "id": "emFaq",
+              "quote": "the most commonly trialled psychedelics for mental health conditions have been (es)ketamine, psilocybin, MDMA, DMT (including 5-MeO-DMT) and LSD"
+            }
+          ],
+          "note": "The WHO text is from 2001. Whether newer human studies exist should come from Nerd N4 (gap map on 2C-B)."
+        }
+      ]
+    }
+  ]
+}

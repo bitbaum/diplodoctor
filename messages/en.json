@@ -1136,5 +1136,31 @@
     "edit": "Edit",
     "delete": "Delete card",
     "confirmDelete": "Delete your medical card from this device?"
+  },
+  "Substances": {
+    "index": {
+      "title": "Substances: plain-language information",
+      "lede": "Calm, sourced health information on substances. Health information, not a diagnosis and not medical advice.",
+      "card": "Read the page"
+    },
+    "page": {
+      "disclaimer": "Health information, not a diagnosis and not medical advice. This is not a medical device and does not replace a doctor or pharmacist.",
+      "box144Title": "Emergency",
+      "box144Lead": "Call 144",
+      "box144Sub": "Free, every hour of every day. Call even if unsure.",
+      "poison": "Poisoning question: 145",
+      "listening": "Someone to talk to: 143",
+      "sources": "Sources",
+      "showSources": "Show sources",
+      "hideSources": "Hide sources",
+      "lastChecked": "Last checked",
+      "draftNote": "Draft: not yet reviewed by a clinician.",
+      "next": "Find a doctor or pharmacist",
+      "fallbackNotice": "This page is available in English and German.",
+      "quoteHidden": "Quote not shown.",
+      "statementLink": "Link to this statement",
+      "showQuote": "Show the quote",
+      "deeper": "Deeper research"
+    }
   }
 }

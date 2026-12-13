@@ -1,0 +1,233 @@
+{
+  "id": "call-144",
+  "title": {
+    "en": "When to call 144",
+    "de": "Wann soll man die 144 anrufen?"
+  },
+  "usedBy": [
+    "lsd",
+    "psilocybin",
+    "2c-b"
+  ],
+  "claims": [
+    {
+      "id": "c144.1",
+      "text": {
+        "en": "Call 144 for any medical emergency. The line is open around the clock, every day of the year, and the call is free. Call even if you are unsure whether it is an emergency: the dispatchers judge the urgency and arrange help.",
+        "de": "Rufen Sie bei jedem medizinischen Notfall die 144 an. Die Nummer ist rund um die Uhr an 365 Tagen erreichbar, der Anruf ist kostenlos. Rufen Sie auch an, wenn Sie unsicher sind, ob es ein Notfall ist: Die Einsatzleitzentrale schätzt die Dringlichkeit ein und organisiert Hilfe."
+      },
+      "sources": [
+        {
+          "id": "zh144",
+          "quote": "rund um die Uhr an 365 Tagen im Jahr"
+        },
+        {
+          "id": "zh144",
+          "quote": "Das Notrufgespräch ist für Anrufende kostenlos."
+        },
+        {
+          "id": "zh144",
+          "quote": "Wählen Sie die Sanitätsnotrufnummer 144 auch, wenn Sie unsicher sind, ob es sich tatsächlich um einen medizinischen Notfall handelt."
+        }
+      ]
+    },
+    {
+      "id": "c144.2",
+      "text": {
+        "en": "Call 144 at once if a person is unconscious or does not respond, breathes irregularly, has a weak pulse, or has stopped breathing (no chest movement, blue lips).",
+        "de": "Rufen Sie sofort die 144 an, wenn eine Person bewusstlos ist oder nicht reagiert, unregelmässig atmet, einen schwachen Puls hat oder nicht mehr atmet (keine Brustbewegung, blaue Lippen)."
+      },
+      "sources": [
+        {
+          "id": "spEmergency",
+          "quote": "Irregular breathing, unconsciousness, weak pulse, person unresponsive Immediately call the ambulance (tel. 144) and request help."
+        },
+        {
+          "id": "spEmergency",
+          "quote": "Symptoms: no lifting and lowering of the chest perceptible, no breathing perceptible at the nose and mouth, blue lips"
+        }
+      ]
+    },
+    {
+      "id": "c144.3",
+      "text": {
+        "en": "Panic, a \"horror trip\" or severe anxiety: do not leave the person alone, and reassure them. If the state does not improve, call 144.",
+        "de": "Panik, ein «Horrortrip» oder starke Angst: Lassen Sie die Person nicht allein und beruhigen Sie sie. Wenn sich der Zustand nicht bessert, rufen Sie die 144 an."
+      },
+      "sources": [
+        {
+          "id": "spEmergency",
+          "quote": "Never leave the affected person alone and reassure them."
+        },
+        {
+          "id": "spEmergency",
+          "quote": "If the condition does not improve, call the ambulance (tel. 144) and request help."
+        }
+      ]
+    },
+    {
+      "id": "c144.4",
+      "text": {
+        "en": "Possible serotonin syndrome (a change in mental state, restlessness, rapid involuntary muscle twitches, sweating, rising body temperature, chills, tremor): seek medical help quickly on 144.",
+        "de": "Mögliches Serotoninsyndrom (veränderter Bewusstseinszustand, Unruhe, rasche unwillkürliche Muskelzuckungen, Schwitzen, steigende Körpertemperatur, Schüttelfrost, Zittern): Holen Sie rasch medizinische Hilfe über die 144."
+      },
+      "sources": [
+        {
+          "id": "spEmergency",
+          "quote": "If there are signs of serotonin syndrome, seek medical help quickly (tel. 144)!"
+        },
+        {
+          "id": "spEmergency",
+          "quote": "changes in mental state, restlessness, rapid involuntary muscle twitches, increased reflexes, sweating, increase in body temperature, chills and tremors"
+        }
+      ]
+    },
+    {
+      "id": "c144.5",
+      "text": {
+        "en": "A seizure is a sudden, serious health situation that needs fast help, so call 144. This follows from the City of Zurich's definition of a medical emergency, which does not name seizures itself. Seizures were reported in a study of psychedelics taken with lithium.",
+        "de": "Ein Krampfanfall ist eine plötzliche, schwere gesundheitliche Situation, die schnelle Hilfe braucht, also rufen Sie die 144 an. Das folgt aus der Definition eines medizinischen Notfalls der Stadt Zürich, die Krampfanfälle selbst nicht nennt. In einer Studie wurden Krampfanfälle bei Psychedelika zusammen mit Lithium berichtet."
+      },
+      "sources": [
+        {
+          "id": "zh144",
+          "quote": "Ein medizinischer Notfall ist eine plötzlich einsetzende und schwerwiegende gesundheitliche Situation, die eine schnelle Hilfe erfordert."
+        },
+        {
+          "id": "nayak2021",
+          "quote": "47% of 62 lithium plus psychedelic reports involved seizures"
+        }
+      ],
+      "note": "'A seizure is an emergency' is our application of the Stadt Zürich definition, not stated by a source; the page now says so. Clinician reviewer to confirm."
+    },
+    {
+      "id": "c144.6",
+      "text": {
+        "en": "Tell the paramedics which substances were taken, if known, including anything else, a mixture, or a drug that may have been mislabelled.",
+        "de": "Sagen Sie den Rettungskräften, welche Substanzen eingenommen wurden, sofern bekannt, auch anderes, eine Mischung oder einen Stoff, der möglicherweise falsch deklariert war."
+      },
+      "sources": [
+        {
+          "id": "spEmergency",
+          "quote": "Inform the paramedics of any substances taken, if known."
+        },
+        {
+          "id": "emFaq",
+          "quote": "the risks of consuming substances that have been mislabelled or mis-sold"
+        }
+      ],
+      "note": "'Including anything else, a mixture, or a mislabelled drug' extends 'any substances taken' (saferparty) with the EUDA's mention of mislabelled or mis-sold substances. The source says paramedics; it does not name 145."
+    },
+    {
+      "id": "c144.7",
+      "text": {
+        "en": "If you suspect poisoning, Tox Info Suisse answers on 145, day and night. For someone to talk to, 143 (Die Dargebotene Hand) is a listening line. Neither replaces 144 in an emergency.",
+        "de": "Bei Verdacht auf eine Vergiftung antwortet Tox Info Suisse unter 145, Tag und Nacht. Zum Reden gibt es die 143 (Die Dargebotene Hand). Beides ersetzt im Notfall die 144 nicht."
+      },
+      "sources": [
+        {
+          "id": "toxinfo145",
+          "quote": "Tox Info Suisse est le service d'information téléphonique en cas d'urgence liée à une intoxication ou une suspicion d'intoxication."
+        },
+        {
+          "id": "toxinfo145",
+          "quote": "disponibles pour vous jour et nuit"
+        },
+        {
+          "id": "infodrog",
+          "quote": "145 Hilfe bei Vergiftungsverdacht (Toxikologisches Institut)"
+        },
+        {
+          "id": "infodrog",
+          "quote": "143 Die Dargebotene Hand"
+        }
+      ],
+      "note": "'143 is a listening line' and 'neither replaces 144' are our framing; the source only lists the numbers."
+    },
+    {
+      "id": "c144.8",
+      "text": {
+        "en": "Chest pain: the Swiss Heart Foundation describes a heart attack as severe pressure and squeezing, constricting or burning pain in the chest, often with breathlessness, and says to call 144 at once. The City of Zurich lists heart attacks among the typical signs of a medical emergency.",
+        "de": "Brustschmerzen: Die Schweizerische Herzstiftung beschreibt einen Herzinfarkt als heftigen Druck und klemmende, beengende oder brennende Schmerzen in der Brust, oft mit Atemnot, und rät, sofort die 144 anzurufen. Die Stadt Zürich nennt Herzinfarkte unter den typischen Anzeichen eines medizinischen Notfalls."
+      },
+      "sources": [
+        {
+          "id": "heartCh",
+          "quote": "heftiger Druck und klemmende, beengende oder brennende Schmerzen in der Brust (Dauer länger als 15 Minuten), oft verbunden mit Atemnot und Todesangst"
+        },
+        {
+          "id": "heartCh",
+          "quote": "Alarmieren Sie sofort den Notruf 144 und bleiben Sie am Telefon"
+        },
+        {
+          "id": "zhNotfall",
+          "quote": "Herzinfarkte"
+        }
+      ],
+      "note": "The Heart Foundation describes heart-attack chest pain; it does not say every chest pain is a heart attack. 'Chest pain' as a 144 reason is our short form of this."
+    },
+    {
+      "id": "c144.9",
+      "text": {
+        "en": "Overheating: the Zurich service lists heat stroke signs as a red, hot head and skin, a racing pulse, nausea and headache. The Federal Office of Public Health lists high body temperature and a raised pulse among heat-related symptoms and says that if the person does not feel better after a short time, call a doctor or 144 at once.",
+        "de": "Überhitzung: Die Zürcher Stelle nennt als Zeichen eines Hitzschlags einen roten, heissen Kopf und rote, heisse Haut, Herzrasen, Übelkeit und Kopfschmerzen. Das Bundesamt für Gesundheit nennt hohe Körpertemperatur und erhöhten Puls unter den hitzebedingten Symptomen und rät, wenn es der Person nach kurzer Zeit nicht besser geht, sofort eine Ärztin, einen Arzt oder die 144 anzurufen."
+      },
+      "sources": [
+        {
+          "id": "spEmergency",
+          "quote": "Symptoms: red, hot head and skin, racing pulse, nausea, headache"
+        },
+        {
+          "id": "bagHeat",
+          "quote": "Hohe Körpertemperatur"
+        },
+        {
+          "id": "bagHeat",
+          "quote": "Erhöhter Puls"
+        },
+        {
+          "id": "bagHeat",
+          "quote": "Wenn Sie oder eine andere Person sich nach kurzer Zeit nicht besser fühlen, rufen Sie unverzüglich einen Arzt oder eine Ärztin oder 144!"
+        }
+      ],
+      "note": "BAG says call 144 if there is no improvement after a short time; the saferparty heat-stroke section does not itself say call 144."
+    },
+    {
+      "id": "c144.10",
+      "text": {
+        "en": "Severe agitation, panic or confusion that does not settle, thoughts of suicide or self-harm, or a risk of harming yourself or someone else: this is a psychiatric emergency. Call 144 at once and stay with the person until help arrives. SafeZone.ch (Infodrog, a service of the Federal Office of Public Health) lists 144 for psychiatric emergencies and suicide attempts. Ireland's national health service lists severe distress, confusion or panic that the person cannot calm down, with a possible danger to themselves or others, as an emergency. A Swiss emergency-medicine review lists agitation and panic attacks among the signs of hallucinogen intoxication, with a risk of self-harm.",
+        "de": "Starke Erregung, Panik oder Verwirrung, die nicht nachlässt, Suizidgedanken oder Gedanken an Selbstverletzung, oder die Gefahr, sich selbst oder andere zu verletzen: Das ist ein psychiatrischer Notfall. Rufen Sie sofort die 144 an und bleiben Sie bei der Person, bis Hilfe eintrifft. SafeZone.ch (Infodrog, eine Dienstleistung des Bundesamtes für Gesundheit) nennt die 144 bei psychiatrischen Notfällen und Suizidversuchen. Der irische staatliche Gesundheitsdienst nennt starke Belastung, Verwirrung oder Panik, bei der sich die Person nicht beruhigen lässt und möglicherweise eine Gefahr für sich oder andere ist, einen Notfall. Eine Schweizer Übersichtsarbeit zur Notfallmedizin führt Erregung und Panikattacken unter den Zeichen einer Vergiftung durch Halluzinogene auf, mit dem Risiko der Selbstverletzung."
+      },
+      "sources": [
+        {
+          "id": "safezone",
+          "quote": "144 Sanität - sofort wählen bei akuter Lebensgefahr und bei psychiatrischen Notfällen/Suizidversuch"
+        },
+        {
+          "id": "safezone",
+          "quote": "SafeZone.ch ist eine Dienstleistung des Bundesamtes für Gesundheit"
+        },
+        {
+          "id": "hseLSD",
+          "quote": "severe distress, confusion or panic - they cannot calm down and may be a danger to themselves or others"
+        },
+        {
+          "id": "hse2c",
+          "quote": "severe distress, confusion or panic - they cannot calm down and may be a danger to themselves or others"
+        },
+        {
+          "id": "hseLSD",
+          "quote": "Stay with the person until help arrives."
+        },
+        {
+          "id": "swissED2025",
+          "quote": "Visual/auditory hallucinations, agitation, delirium, panic attacks"
+        },
+        {
+          "id": "swissED2025",
+          "quote": "Risk of dangerous behaviours (self-harm, fleeing, defenestration)"
+        }
+      ]
+    }
+  ]
+}

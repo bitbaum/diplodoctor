@@ -1136,5 +1136,31 @@
     "edit": "Modifier",
     "delete": "Supprimer la carte",
     "confirmDelete": "Supprimer votre carte médicale de cet appareil ?"
+  },
+  "Substances": {
+    "index": {
+      "title": "Substances : information en mots simples",
+      "lede": "Une information de santé calme et sourcée sur des substances. Ni diagnostic ni avis médical.",
+      "card": "Lire la page"
+    },
+    "page": {
+      "disclaimer": "Information de santé, ni diagnostic ni avis médical. Ceci n’est pas un dispositif médical et ne remplace ni médecin ni pharmacien.",
+      "box144Title": "Urgence",
+      "box144Lead": "Appeler le 144",
+      "box144Sub": "Gratuit, à toute heure. Appelez même en cas de doute.",
+      "poison": "Intoxication : 145",
+      "listening": "Parler à quelqu’un : 143",
+      "sources": "Sources",
+      "showSources": "Afficher les sources",
+      "hideSources": "Masquer les sources",
+      "lastChecked": "Dernière vérification",
+      "draftNote": "Brouillon : pas encore relu par un clinicien.",
+      "next": "Trouver un médecin ou une pharmacie",
+      "fallbackNotice": "Cette page est disponible en anglais et en allemand.",
+      "quoteHidden": "Citation non affichée.",
+      "statementLink": "Lien vers cette affirmation",
+      "showQuote": "Afficher la citation",
+      "deeper": "Recherche approfondie"
+    }
   }
 }

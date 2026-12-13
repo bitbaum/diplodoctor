@@ -1136,5 +1136,31 @@
     "edit": "Editar",
     "delete": "Eliminar tarjeta",
     "confirmDelete": "¿Eliminar su tarjeta médica de este dispositivo?"
+  },
+  "Substances": {
+    "index": {
+      "title": "Sustancias: información en palabras sencillas",
+      "lede": "Información de salud serena y con fuentes sobre sustancias. No es un diagnóstico ni consejo médico.",
+      "card": "Leer la página"
+    },
+    "page": {
+      "disclaimer": "Información de salud, no un diagnóstico ni consejo médico. No es un producto sanitario y no sustituye al médico ni al farmacéutico.",
+      "box144Title": "Urgencia",
+      "box144Lead": "Llamar al 144",
+      "box144Sub": "Gratis, a cualquier hora. Llame aunque tenga dudas.",
+      "poison": "Intoxicación: 145",
+      "listening": "Alguien con quien hablar: 143",
+      "sources": "Fuentes",
+      "showSources": "Mostrar las fuentes",
+      "hideSources": "Ocultar las fuentes",
+      "lastChecked": "Última revisión",
+      "draftNote": "Borrador: aún sin revisión clínica.",
+      "next": "Buscar médico o farmacia",
+      "fallbackNotice": "Esta página está disponible en inglés y alemán.",
+      "quoteHidden": "Cita no mostrada.",
+      "statementLink": "Enlace a esta afirmación",
+      "showQuote": "Mostrar la cita",
+      "deeper": "Investigación detallada"
+    }
   }
 }

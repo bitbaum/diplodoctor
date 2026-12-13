@@ -18,6 +18,9 @@ export const ROUTES = {
   reportById: (id: string) => `/reports/${id}`,
   people: "/people",
   care: "/care",
+  // Behind SUBSTANCE_PAGES, and deliberately in no menu, footer or sitemap.
+  substances: "/substances",
+  substance: (slug: string) => `/substances/${slug}`,
   careFor: (specialty: string) => `/care?specialty=${specialty}`,
   measure: "/measure",
   measureOf: (type: string) => `/measure?type=${type}`,

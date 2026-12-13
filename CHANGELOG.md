@@ -4,6 +4,17 @@ What changed for the people who use Diplodoctor, newest first. Every entry
 comes from a change merged into this repository; where there is a number in
 brackets, it is the pull request to read for the detail.
 
+## 2026-12-13 — Substance information pages, prepared and switched off
+
+### Added
+
+- **Substance information pages are built but not published.** Plain-language
+  health information with the source under every statement, a permanent link
+  per statement and a 144 box on top. They are off, unlinked and hidden from
+  search engines until the owner approves them; nothing changes on the site.
+  The format is generic: one data file per substance, with an optional
+  "Deeper research" link that no page uses yet.
+
 ## 2026-12-13 — A private medical card
 
 ### Added
