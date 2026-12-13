@@ -147,6 +147,18 @@ html {
     --bp-danger-bg: hsl(var(--surface-raised));
     margin-inline: 0;
   }
+  /* Our own lines above bip-kit's page (the lead, the language note) sit in
+     its column: the same measure, in the same face and size so that `ch` is
+     the same length, centred the same way. Narrower than the measure, both
+     are simply the full width of the shell. */
+  .bp-development-column {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--bp-measure);
+    margin-inline: auto;
+    font-family: var(--font-sans);
+    font-size: var(--bp-size);
+  }
   .bp-development-check {
     color: hsl(var(--status-positive));
   }

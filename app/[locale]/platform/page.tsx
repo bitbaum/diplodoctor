@@ -17,6 +17,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return { title: t("metaTitle"), description: t("metaDescription") };
 }
 
+/** Where it is going: records, providers, AI. Direction, not a claim of what is live. */
+const PILLARS = ["records", "providers", "ai"] as const;
 const LAYERS = ["intake", "redaction", "reading", "checks", "file"] as const;
 const TURN = ["s1", "s2", "s3", "s4", "s5", "s6"] as const;
 const PRINCIPLES = ["information", "honest", "open", "shared"] as const;
@@ -54,6 +56,27 @@ export default async function PlatformPage({ params }: Params) {
           {t("title")}
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-fg-secondary">{t("lede")}</p>
+      </section>
+
+      <section className="section-shell grid gap-12 border-t border-border-subtle py-section-tight lg:grid-cols-[1fr_2fr] lg:gap-20">
+        <h2 className="headline-caps text-3xl sm:text-4xl">{t("direction.title")}</h2>
+        <div className="grid max-w-copy gap-5 text-lg leading-relaxed text-fg-secondary">
+          <p className="text-fg-primary">{t("direction.mission")}</p>
+          <ul className="grid gap-3">
+            {PILLARS.map((pillar) => (
+              <li key={pillar} className="flex gap-3">
+                <span className="mt-3 block h-1 w-4 shrink-0 bg-border-strong" aria-hidden="true" />
+                <span>{t(`direction.pillars.${pillar}`)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-base">{t("direction.status")}</p>
+          <p>
+            <Link href={ROUTES.roadmap} className="btn-frame-accent">
+              {t("direction.cta")}
+            </Link>
+          </p>
+        </div>
       </section>
 
       <section className="section-shell grid gap-12 border-t border-border-subtle py-section-tight lg:grid-cols-[1fr_2fr] lg:gap-20">

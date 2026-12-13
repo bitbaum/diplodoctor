@@ -1,16 +1,47 @@
 # Roadmap
 
-Where Diplodoctor is going, in the order it is going there. Diplodoctor is ONE
-health platform: a shared core that holds a person, their measurements,
-medicines, appointments, documents and consent, and views on that core for each
-setting: your own file, a care-home round, a practice, a pharmacy. We ship it in
-small live slices and do not fork it into several apps. Information, not
-diagnosis: the numbers decide the flags, a person decides what leaves the file,
-and medical advice stays with people licensed where the patient is. Nothing
-below is dated on purpose, and nothing is ticked unless it is shipped and live.
-"Now" is what is shipped, "Next" is being built or planned next, "Later" is
-wanted but not started. Why this order: `docs/platform.md`; how it compares:
+Where Diplodoctor is going, in the order it is going there. Nothing below is
+dated on purpose, and nothing is ticked unless it is shipped and live. "Now" is
+what is shipped, "Next" is being built or planned next, "Later" is wanted but
+not started. Why this order: `docs/platform.md`; how it compares:
 `docs/competition/chatgpt-health.md`.
+
+## Mission and vision
+
+**Mission.** Diplodoctor is building a global marketplace of humans in the loop
+for health, so that anyone, anywhere can understand their health and reach the
+right doctor or helper. AI reads and explains; it always connects you to a
+person.
+
+**Vision.**
+
+- People own their records. They can take their lab results to the provider
+  they choose and get tailored advice, including advice on their medicines from
+  a provider who is allowed to give it where they are.
+- Providers of every background list their own credentials (licences, schools,
+  approvals or experience), and people choose whom to trust. This helps
+  doctors, clinics and pharmacies reach more patients, and widens the supply of
+  care.
+- Care abroad as information: where a procedure or a medicine is available and
+  who to ask, never a promise.
+- AI reads and explains. It does not replace people; it connects you to the
+  right ones.
+
+**Sister products** (direction only): Causius does the same for legal matters, Bitbaum puts builders in the loop, and
+financial advice may follow later.
+
+**Status, honestly.** Live now: your own health file, lab reports in plain
+words, measurements, the symptom check-in and Find care. The marketplace,
+provider profiles, lab results taken to a provider and care abroad are Next or
+Later, and are not built yet.
+
+**How it is built.** Diplodoctor is ONE health platform: a shared core that
+holds a person, their measurements, medicines, appointments, documents and
+consent, and views on that core for each setting: your own file, a care-home
+round, a practice, a pharmacy. We ship it in small live slices and do not fork
+it into several apps. Information, not diagnosis: the numbers decide the flags,
+a person decides what leaves the file, and medical advice stays with people
+licensed where the patient is.
 
 ## Now
 
@@ -138,20 +169,39 @@ Find care today shows who is near. The next step is who is near AND fits your co
 - [ ] A practice runs Diplodoctor on a model inside its own walls, so patient data never leaves it
 - [ ] A practice's own branding and languages on its own address
 
-### Goods and services on OrangeCat {#marketplace}
+### A marketplace of humans in the loop {#marketplace}
 
-Medical goods and services (aids, therapy, second looks, translation) offered
-by people and businesses as OrangeCat services, global from the start. Today
-Find care links to [OrangeCat's service listings](https://orangecat.ch/discover?type=services);
+Doctors, clinics, pharmacies, therapists and other helpers offer their work to
+people anywhere and reach more patients; people find the right human for their
+question. Listings and payment run on OrangeCat services, global from the
+start. Today Find care links to [OrangeCat's service listings](https://orangecat.ch/discover?type=services);
 nothing is listed or vetted by Diplodoctor yet.
 
 - [ ] Medical goods and services found through OrangeCat, from Diplodoctor, with the seller's own rules shown
 - [ ] Assistants and licensed professionals offer their work as OrangeCat services and are paid there, in any currency
-- [ ] How helpful people found an assistant, shown on their profile, from the people they helped
-- [ ] A licence proven with a zero-knowledge proof against the public register, so a licensed professional can stay pseudonymous
-- [ ] "Have a person look at it": a redacted file handed to an assistant or a licensed professional you choose
+- [ ] How helpful people found a provider, shown on their profile, from the people they helped
 - [x] The rules: what an AI model may say, what an assistant's view is, what only a licensed professional may give, and who may be pseudonymous {#people-rules}
 - [ ] Admission, labelling and evaluation rules adopted by a recorded vote on Solon
+
+### Provider profiles, with credentials the provider lists {#providers}
+
+Providers of every background say who they are: licences, schools, approvals
+or experience, listed by the provider and labelled as self-declared until
+checked. People choose whom to trust. Medical advice stays with professionals
+licensed where the patient is.
+
+- [ ] A profile where a provider lists licences, schools, approvals and experience, each labelled self-declared or checked
+- [ ] What each provider may offer where the patient is, shown on the profile: information, an assistant's view, or medical advice from a licensed professional
+- [ ] A licence proven with a zero-knowledge proof against the public register, so a licensed professional can stay pseudonymous
+
+### Take your lab results to a provider you choose {#to-provider}
+
+Your results go to a provider only when you decide. This builds on the
+anonymised export that is live today.
+
+- [ ] "Have a person look at it": an anonymised file handed to a provider you choose
+- [ ] Tailored advice back in your file, including advice on your medicines from a provider who is allowed to give it where you are
+- [ ] Each hand-over recorded and revocable
 
 ### Health matters worked by an agent {#matters}
 
@@ -167,7 +217,6 @@ drafts, and proposes anything outward for the owner to approve.
 
 ## Later
 
-- [ ] Care abroad, including medical tourism: it needs legal and quality rules (who may offer what, where, with what recourse) before anything is listed
 - [ ] Pharmacies as partners for medication packs and supply lists, not a dispensing system
 - [ ] Hospitals on the same core, behind their own systems, not a replacement for them
 - [ ] A medication round with a second check, after the care home's own process is confirmed
@@ -177,3 +226,12 @@ drafts, and proposes anything outward for the owner to approve.
 - [ ] Home diagnostics, ordered and read through a licensed professional
 - [ ] More languages where there are readers; the five already shipped are the Swiss three, English and Spanish
 - [ ] Look: more themes beside the first, one file each
+
+### Care abroad and medical tourism, as information {#abroad}
+
+Where a procedure or a medicine is available abroad, and who to ask:
+information, never a promise. It needs legal and quality rules (who may offer
+what, where, with what recourse) before anything is listed.
+
+- [ ] Where a procedure or a medicine is available abroad, with who to ask and what to check first
+- [ ] Legal and quality rules adopted before any provider abroad is listed
