@@ -15,7 +15,7 @@ import { applyFloor, findRedFlags, mergeFlags, type FlagState } from "./red-flag
 import { localeEnglishNames } from "@/i18n/routing";
 import { EMERGENCY_GUIDANCE, emergencyOnly } from "./emergency";
 import { applyLastingFloor, lastingNextStep, lastingFloorApplies } from "./lasting-floor";
-import { SITE } from "./site";
+import { brand, SITE } from "./site";
 
 /**
  * A symptom said or typed in the person's own words, read into a structure and
@@ -73,7 +73,7 @@ export type SymptomOutcome =
   | { ok: true; reading: SymptomReading; servedBy: string; ownModel: boolean }
   | { ok: false; error: SymptomError };
 
-export const SYMPTOM_SYSTEM = `You are Diplodoctor's symptom check-in. A person describes, in their own words, what is wrong with them. You turn it into a structured note and say, as information, what to do next.
+export const SYMPTOM_SYSTEM = `You are ${brand.name}'s symptom check-in. A person describes, in their own words, what is wrong with them. You turn it into a structured note and say, as information, what to do next.
 ${RULES}
 
 Reply with ONE JSON object and nothing else, in the person's language (keys in English):

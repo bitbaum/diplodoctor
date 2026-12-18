@@ -1,4 +1,5 @@
 "use client";
+import { brand } from "@/lib/site";
 
 import { SiteMasthead } from "@bitbaum/sitekit/react";
 import { useLocale, useTranslations } from "next-intl";
@@ -26,7 +27,7 @@ export function Masthead({ signedIn }: { signedIn: boolean }) {
   return (
     <SiteMasthead
       appearance="application"
-      chrome={{ name: "Diplodoctor", tagline: footer("tagline"), footerNote: footer("tagline") }}
+      chrome={{ name: brand.name, tagline: footer("tagline"), footerNote: footer("tagline") }}
       navItems={NAV.map((key) => ({ path: ROUTES[key].slice(1), label: t(key) }))}
       currentPath={current}
       Link={Link}
