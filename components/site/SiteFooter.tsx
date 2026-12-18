@@ -1,3 +1,4 @@
+import { brand } from "@/lib/site";
 import { SiteFooter as SharedFooter } from "@bitbaum/sitekit/react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -23,7 +24,7 @@ export async function SiteFooter() {
   return (
     <SharedFooter
       appearance="application"
-      chrome={{ name: "Diplodoctor", tagline: t("tagline"), footerNote: t("tagline") }}
+      chrome={{ name: brand.name, tagline: t("tagline"), footerNote: t("tagline") }}
       Link={Link}
       label={t("sections.product")}
       groups={[

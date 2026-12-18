@@ -1,3 +1,4 @@
+import { brand } from "@/lib/site";
 /**
  * The plus and the word. A plus is what a first-aid cross is made of and what a
  * lab report prints next to a value that is high; set in the shared display
@@ -16,7 +17,7 @@ export function Logo({ size = "md" }: { size?: "sm" | "md" }) {
       <span
         className={`font-bold uppercase tracking-caps text-fg-primary ${size === "sm" ? "text-sm" : "text-base"}`}
       >
-        Diplodoctor
+        {brand.name}
       </span>
     </span>
   );
