@@ -40,7 +40,7 @@ importers:
         specifier: ^0.2.4
         version: 0.2.4(react@19.3.0)
       '@bitbaum/sitekit':
-        specifier: ^0.13.5
+        specifier: ^0.13.6
         version: 0.13.6(react@19.3.0)
       '@bitbaum/whenkit':
         specifier: ^0.3.4
