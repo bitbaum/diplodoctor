@@ -72,7 +72,7 @@
       },
       "browser": {
         "title": "Sur votre appareil",
-        "body": "Compte facultatif. Sans compte, rien n'est conservé sur notre serveur."
+        "body": "Compte facultatif ; sans compte, notre serveur ne garde rien."
       },
       "model": {
         "title": "N’importe quel modèle d’IA",
@@ -537,7 +537,7 @@
     "browser": {
       "title": "Conservé sur votre appareil",
       "body": "Vos rapports vivent dans le stockage de ce navigateur.",
-      "d1": "Sans compte, aucune copie de vos rapports n'est sur notre serveur. Si vous vous connectez et activez la synchronisation, votre fichier est conservé chiffré sur notre serveur ; aujourd'hui, c'est nous qui détenons la clé.",
+      "d1": "Sans compte, aucune copie sur notre serveur. Avec la synchronisation, votre fichier y est chiffré, avec notre clé.",
       "d2": "Effacer les données de ce site les supprime ; exportez d'abord un fichier si vous voulez en garder un.",
       "d3": "Toute personne ayant accès à ce profil de navigateur peut les lire."
     },
@@ -570,7 +570,7 @@
       },
       "operator": {
         "title": "Nous sommes compromis",
-        "body": "Les rapports des personnes sans compte ne sont pas sur notre serveur. Les fichiers synchronisés, si, chiffrés avec une clé que nous détenons ; une compromission complète pourrait donc les exposer. Un attaquant pourrait modifier le site pour envoyer des données ailleurs, c'est pourquoi le code est public et les en-têtes vérifiés après chaque déploiement."
+        "body": "Sans compte, il n'y a rien de vous à voler ; les fichiers synchronisés sont chiffrés avec notre clé. Un attaquant pourrait modifier le site pour envoyer des données ailleurs, c'est pourquoi le code est public et les en-têtes vérifiés après chaque déploiement."
       },
       "device": {
         "title": "Votre appareil est perdu ou partagé",
