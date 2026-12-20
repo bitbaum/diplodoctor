@@ -72,7 +72,7 @@
       },
       "browser": {
         "title": "Sul Suo dispositivo",
-        "body": "Account facoltativo. Niente di tutto questo sul nostro server."
+        "body": "Account facoltativo. Senza account, nulla resta sul nostro server."
       },
       "model": {
         "title": "Qualsiasi modello di IA",
@@ -537,7 +537,7 @@
     "browser": {
       "title": "Conservato sul Suo dispositivo",
       "body": "I Suoi referti risiedono nella memoria di questo browser.",
-      "d1": "Non c’è alcun account e nessuna copia dei Suoi referti sul nostro server.",
+      "d1": "Senza account nessuna copia dei Suoi referti resta sul nostro server. Se accede e attiva la sincronizzazione, il Suo file è conservato cifrato sul nostro server; oggi la chiave è in mano nostra.",
       "d2": "Cancellare i dati di questo sito li elimina; esporti prima un file se desidera conservarne uno.",
       "d3": "Chiunque abbia accesso a questo profilo del browser può leggerli."
     },
@@ -570,7 +570,7 @@
       },
       "operator": {
         "title": "Siamo noi a subire una violazione",
-        "body": "Non esiste un database di referti da rubare. Un aggressore potrebbe modificare il sito per inviare dati altrove, ed è per questo che il codice è pubblico e le intestazioni vengono controllate dopo ogni rilascio."
+        "body": "I referti di chi non ha un account non sono sul nostro server. I file sincronizzati sì, cifrati con una chiave che teniamo noi, quindi una compromissione completa potrebbe esporli. Un aggressore potrebbe modificare il sito per inviare dati altrove, ed è per questo che il codice è pubblico e le intestazioni vengono controllate dopo ogni rilascio."
       },
       "device": {
         "title": "Il Suo dispositivo viene perso o condiviso",

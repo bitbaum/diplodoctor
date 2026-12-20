@@ -72,7 +72,7 @@
       },
       "browser": {
         "title": "Kept on your device",
-        "body": "Accounts are optional. Nothing stored on our server."
+        "body": "Accounts are optional. Without one, nothing is stored on our server."
       },
       "model": {
         "title": "Any AI model",
@@ -537,7 +537,7 @@
     "browser": {
       "title": "Kept on your device",
       "body": "Your reports live in this browser's storage.",
-      "d1": "There is no account and no copy of your reports on our server.",
+      "d1": "Without an account there is no copy of your reports on our server. If you sign in and turn on sync, your file is stored encrypted on our server; today we hold the key.",
       "d2": "Clearing this site's data deletes them; export a file first if you want to keep one.",
       "d3": "Anyone with access to this browser profile can read them."
     },
@@ -570,7 +570,7 @@
       },
       "operator": {
         "title": "We are compromised",
-        "body": "There is no database of reports to steal. An attacker could change the site to send data elsewhere, which is why the code is public and the headers are checked after every deploy."
+        "body": "Reports of people without an account are not on our server. Synced files are, encrypted with a key we hold, so a full compromise could expose them. An attacker could change the site to send data elsewhere, which is why the code is public and the headers are checked after every deploy."
       },
       "device": {
         "title": "Your device is lost or shared",

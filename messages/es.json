@@ -72,7 +72,7 @@
       },
       "browser": {
         "title": "En su dispositivo",
-        "body": "Cuenta opcional. Nada de esto en nuestro servidor."
+        "body": "Cuenta opcional. Sin cuenta, nada se guarda en nuestro servidor."
       },
       "model": {
         "title": "Cualquier modelo de IA",
@@ -537,7 +537,7 @@
     "browser": {
       "title": "Guardado en su dispositivo",
       "body": "Sus informes viven en el almacenamiento de este navegador.",
-      "d1": "No hay cuenta ni copia de sus informes en nuestro servidor.",
+      "d1": "Sin cuenta no hay copia de sus informes en nuestro servidor. Si inicia sesión y activa la sincronización, su archivo se guarda cifrado en nuestro servidor; hoy la clave la tenemos nosotros.",
       "d2": "Borrar los datos de este sitio los elimina; exporte antes un archivo si quiere conservar alguno.",
       "d3": "Cualquiera con acceso a este perfil del navegador puede leerlos."
     },
@@ -570,7 +570,7 @@
       },
       "operator": {
         "title": "Nos vulneran a nosotros",
-        "body": "No hay una base de datos de informes que robar. Un atacante podría modificar el sitio para enviar datos a otro lugar, por eso el código es público y las cabeceras se comprueban tras cada despliegue."
+        "body": "Los informes de quien no tiene cuenta no están en nuestro servidor. Los archivos sincronizados sí, cifrados con una clave que tenemos nosotros, así que un compromiso total podría exponerlos. Un atacante podría modificar el sitio para enviar datos a otro lugar, por eso el código es público y las cabeceras se comprueban tras cada despliegue."
       },
       "device": {
         "title": "Su dispositivo se pierde o se comparte",
