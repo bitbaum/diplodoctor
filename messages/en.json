@@ -72,7 +72,7 @@
       },
       "browser": {
         "title": "Kept on your device",
-        "body": "Accounts are optional. Nothing stored on our server."
+        "body": "Accounts are optional; without one, our server stores nothing."
       },
       "model": {
         "title": "Any AI model",
@@ -524,7 +524,7 @@
     "metaDescription": "What protects a medical report on Diplodoctor, and what does not.",
     "kicker": "Security",
     "title": "What protects a report here",
-    "lede": "Health data is among the most sensitive data there is; Swiss law calls it «besonders schützenswert». Here is what is done about it, and where the limits are.",
+    "lede": "Swiss law treats health data as «besonders schützenswert». Here is what is done about it, and where the limits are.",
     "anon": {
       "title": "Anonymised before it leaves",
       "body": "The model needs the values, not who they belong to.",
@@ -532,12 +532,12 @@
       "d2": "You see each replacement before sending, can switch any off and can add words of your own.",
       "d3": "The table of what each placeholder stands for never leaves your device.",
       "d4": "Detection is deliberately generous: hiding one word too many costs a little detail; one too few would send your data.",
-      "d5": "Photos and speech are not read in the browser, so they are sent as they are; cover a photo's details first. Speech is not kept here and returns as editable text."
+      "d5": "Photos and speech cannot be anonymised in the browser, so cover a photo's details first. Speech is not kept and returns as editable text."
     },
     "browser": {
       "title": "Kept on your device",
       "body": "Your reports live in this browser's storage.",
-      "d1": "There is no account and no copy of your reports on our server.",
+      "d1": "No account means no copy on our server. With sync on, your file is stored there encrypted, under our key.",
       "d2": "Clearing this site's data deletes them; export a file first if you want to keep one.",
       "d3": "Anyone with access to this browser profile can read them."
     },
@@ -570,7 +570,7 @@
       },
       "operator": {
         "title": "We are compromised",
-        "body": "There is no database of reports to steal. An attacker could change the site to send data elsewhere, which is why the code is public and the headers are checked after every deploy."
+        "body": "Without an account there is nothing of yours to steal; synced files are encrypted under our key. An attacker could change the site to send data elsewhere, which is why the code is public and the headers are checked after every deploy."
       },
       "device": {
         "title": "Your device is lost or shared",

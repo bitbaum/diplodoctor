@@ -72,7 +72,7 @@
       },
       "browser": {
         "title": "Auf Ihrem Gerät",
-        "body": "Konto freiwillig. Nichts davon auf unserem Server."
+        "body": "Konto freiwillig; ohne Konto speichert unser Server nichts."
       },
       "model": {
         "title": "Jedes KI-Modell",
@@ -537,7 +537,7 @@
     "browser": {
       "title": "Auf Ihrem Gerät gespeichert",
       "body": "Ihre Berichte liegen im Speicher dieses Browsers.",
-      "d1": "Es gibt kein Konto und keine Kopie Ihrer Berichte auf unserem Server.",
+      "d1": "Ohne Konto keine Kopie auf unserem Server. Mit Synchronisierung liegt Ihre Datei dort verschlüsselt, mit unserem Schlüssel.",
       "d2": "Wenn Sie die Daten dieser Website löschen, werden sie gelöscht; exportieren Sie zuerst eine Datei, wenn Sie eine behalten möchten.",
       "d3": "Alle, die Zugriff auf dieses Browserprofil haben, können sie lesen."
     },
@@ -570,7 +570,7 @@
       },
       "operator": {
         "title": "Wir werden kompromittiert",
-        "body": "Es gibt keine Datenbank mit Berichten, die man stehlen könnte. Eine Angreiferin oder ein Angreifer könnte die Website so ändern, dass sie Daten woandershin sendet; darum ist der Code öffentlich und die Header werden nach jedem Deploy geprüft."
+        "body": "Ohne Konto gibt es nichts von Ihnen zu stehlen; synchronisierte Dateien sind mit unserem Schlüssel verschlüsselt. Eine Angreiferin oder ein Angreifer könnte die Website so ändern, dass sie Daten woandershin sendet; darum ist der Code öffentlich und die Header werden nach jedem Deploy geprüft."
       },
       "device": {
         "title": "Ihr Gerät geht verloren oder wird geteilt",
