@@ -1,3 +1,4 @@
+import { freeChain, usableChain } from "@bitbaum/ai-kit";
 import { describe, expect, it } from "vitest";
 import {
   AnalyzeRequestSchema,
@@ -7,6 +8,7 @@ import {
   extractJson,
   freeAvailability,
   freeLinks,
+  freeLinksFor,
 } from "./analyze";
 
 const request = (over: Record<string, unknown> = {}) =>
@@ -155,6 +157,55 @@ describe("freeAvailability", () => {
     expect(providers.some((id) => /google|gemini/i.test(id))).toBe(false);
     expect(providers[0]).toBe("groq");
     expect(providers.lastIndexOf("groq")).toBeLessThan(providers.indexOf("openrouter"));
+  });
+});
+
+describe("DIPLODOCTOR_MODEL on the free path", () => {
+  const keyed = { GROQ_API_KEY: "k", OPENROUTER_API_KEY: "k" };
+  const freeChainLinks = usableChain(freeChain("DIPLODOCTOR"), keyed);
+  const freeIds = new Set(freeChainLinks.map((link) => link.model));
+  /** A routed id without `:free`, and not in the free chain: a paid call. */
+  const paidId = "examplecorp/paid-chat";
+  const freeStart = freeChainLinks.find((link) => link.model.endsWith(":free"))!.model;
+
+  it("ignores a paid id so freeLinks and freeLinksFor stay on the free chain", () => {
+    expect(freeIds.has(paidId)).toBe(false);
+    const env = { ...keyed, DIPLODOCTOR_MODEL: paidId };
+    const links = freeLinks(env);
+    const picked = freeLinksFor(env, paidId);
+    expect(links.map((link) => link.model)).toEqual(freeChainLinks.map((link) => link.model));
+    expect(picked.map((link) => link.model)).toEqual(links.map((link) => link.model));
+    expect(links.every((link) => freeIds.has(link.model))).toBe(true);
+    expect(picked.every((link) => freeIds.has(link.model))).toBe(true);
+    expect(links.some((link) => link.model === paidId)).toBe(false);
+    expect(picked.some((link) => link.model === paidId)).toBe(false);
+  });
+
+  it("never calls a paid DIPLODOCTOR_MODEL id", async () => {
+    const { impl, seen } = vendor(REPLY);
+    const outcome = await analyzeReport(request(), {
+      env: { ...keyed, DIPLODOCTOR_MODEL: paidId },
+      fetchImpl: impl,
+    });
+    expect(outcome).toMatchObject({ ok: true, ownModel: false });
+    expect(seen.length).toBeGreaterThan(0);
+    expect(seen.every((call) => (call.body as { model: string }).model !== paidId)).toBe(true);
+    expect(seen.every((call) => freeIds.has((call.body as { model: string }).model))).toBe(true);
+  });
+
+  it("honours a :free id that is in the chain as the starting point", () => {
+    expect(freeStart.endsWith(":free")).toBe(true);
+    expect(freeIds.has(freeStart)).toBe(true);
+    const env = { ...keyed, DIPLODOCTOR_MODEL: freeStart };
+    const fromEnv = freeLinks(env);
+    const fromPick = freeLinksFor(env, freeStart);
+    const startAt = freeChainLinks.findIndex((link) => link.model === freeStart);
+    expect(startAt).toBeGreaterThan(0);
+    expect(fromEnv.map((link) => link.model)).toEqual(
+      freeChainLinks.slice(startAt).map((link) => link.model),
+    );
+    expect(fromEnv[0]!.model).toBe(freeStart);
+    expect(fromPick.map((link) => link.model)).toEqual(fromEnv.map((link) => link.model));
   });
 });
 

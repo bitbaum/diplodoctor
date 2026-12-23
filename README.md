@@ -2,7 +2,7 @@
 
 created_date: 2026-09-10
 last_modified_date: 2026-12-23
-last_modified_summary: Design overhaul, reusable kit, and neutral item schema behind a flag.
+last_modified_summary: DIPLODOCTOR_MODEL may only start the free chain at a free-chain id.
 
 One health platform. Your own health file, kept on your device; a symptom
 check-in by voice or text with urgency and red-flag rules; measurements and
@@ -202,7 +202,7 @@ and the intake page offers your own model or filing by hand.
 | Variable                               | Effect                                                                                                                                                                                                                   |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `GROQ_API_KEY`, `OPENROUTER_API_KEY`   | The shared free chain (Groq, then OpenRouter's `:free` models). Either switches free reading on. A photo needs OpenRouter: Groq's free models cannot read images. Google's Gemini API is billed and is not in the chain. |
-| `DIPLODOCTOR_MODEL`                    | Optional. Start the chain at this model instead of the front.                                                                                                                                                            |
+| `DIPLODOCTOR_MODEL`                    | Optional. Start the free chain at this model when it is already a free-chain id this deployment can reach. Any other value, including a paid id, is ignored. It is never a pin.                                          |
 | `DIPLODOCTOR_GROQ_MODELS` and the like | Optional per-vendor overrides, read by ai-kit's `freeChain("DIPLODOCTOR")`.                                                                                                                                              |
 
 Limits (per hour, in memory): 8 free readings per visitor, 60 on your own key;
