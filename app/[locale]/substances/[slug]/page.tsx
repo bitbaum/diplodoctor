@@ -70,11 +70,11 @@ export default async function SubstancePage({ params }: Params) {
   const ownClaims = substance.sections.reduce((n, s) => n + (s.claims?.length ?? 0), 0);
 
   return (
-    <main className="section-shell relative py-7">
+    <main className="section-shell relative py-7 max-lg:pb-24">
       {substance.smiles && (
         <MoleculeConstellation
           smiles={substance.smiles}
-          className="pointer-events-none absolute right-8 top-0 hidden text-fg-primary lg:block"
+          className="pointer-events-none absolute right-2 top-10 h-28 w-28 text-fg-primary lg:right-8 lg:top-0 lg:h-[280px] lg:w-[360px]"
           width={360}
           height={280}
         />
@@ -86,7 +86,7 @@ export default async function SubstancePage({ params }: Params) {
         {" / "}
         {substance.name[lang]}
       </p>
-      <div className="mt-3 max-w-2xl">
+      <div className="relative mt-3 max-w-2xl">
         <h1 className="headline text-5xl sm:text-6xl">{substance.name[lang]}</h1>
         <div className="mt-3 flex flex-wrap gap-2">
           {substance.reviewStatus === "draft" && (

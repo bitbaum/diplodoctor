@@ -79,6 +79,7 @@ export const CARD_LABELS = {
     medicines: "Regular medicines",
     conditions: "Key conditions",
     contact: "Emergency contact",
+    emergency: "Emergency 144 · 112",
   },
   de: {
     title: "Notfallkarte",
@@ -88,6 +89,7 @@ export const CARD_LABELS = {
     medicines: "Regelmässige Medikamente",
     conditions: "Wichtige Diagnosen",
     contact: "Notfallkontakt",
+    emergency: "Notruf 144 · 112",
   },
   fr: {
     title: "Carte médicale",
@@ -97,6 +99,7 @@ export const CARD_LABELS = {
     medicines: "Médicaments réguliers",
     conditions: "Maladies importantes",
     contact: "Contact d'urgence",
+    emergency: "Urgence 144 · 112",
   },
   it: {
     title: "Scheda medica",
@@ -106,6 +109,7 @@ export const CARD_LABELS = {
     medicines: "Farmaci abituali",
     conditions: "Patologie importanti",
     contact: "Contatto di emergenza",
+    emergency: "Emergenza 144 · 112",
   },
   es: {
     title: "Tarjeta médica",
@@ -115,6 +119,7 @@ export const CARD_LABELS = {
     medicines: "Medicamentos habituales",
     conditions: "Enfermedades importantes",
     contact: "Contacto de emergencia",
+    emergency: "Emergencia 144 · 112",
   },
 } as const;
 

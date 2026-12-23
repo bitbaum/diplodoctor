@@ -205,10 +205,10 @@ export default function CarePage() {
               {t("where")}
             </label>
             <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
-              <div className="grid gap-2 sm:relative">
+              <div className="relative">
                 <input
                   id="where"
-                  className={`${field} sm:pr-36`}
+                  className={`${field} pr-36`}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   autoComplete="postal-code"
@@ -217,7 +217,7 @@ export default function CarePage() {
                 />
                 <button
                   type="button"
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-accent sm:absolute sm:inset-y-0 sm:right-2 sm:my-auto"
+                  className="absolute inset-y-0 right-2 my-auto inline-flex min-h-11 items-center text-sm font-semibold text-accent"
                   onClick={locate}
                   disabled={busy}
                 >

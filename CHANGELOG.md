@@ -17,7 +17,8 @@ brackets, it is the pull request to read for the detail.
 - **Today** opens with one next step, then the file. On a phone, a tab bar
   holds Today, Ask, Find care and Records.
 - **Find care, reports and the medical card** follow the same quieter layout:
-  one obvious next action, less competing copy.
+  one obvious next action, less competing copy. The card puts allergies first
+  and keeps the QR beside the text.
 - **144** sits in the header on every page.
 
 ### Added

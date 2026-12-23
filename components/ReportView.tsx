@@ -195,9 +195,9 @@ export function ReportView({ data, others = [], onChange, onDelete, onSaveCopy }
   ).filter((fact): fact is readonly [(typeof fact)[0], string] => Boolean(fact[1]));
 
   return (
-    <article className="grid gap-10">
-      <header className="grid gap-6 lg:grid-cols-[1fr_21rem] lg:items-start">
-        <div>
+    <article className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+      <div className="grid gap-10">
+        <header>
           <h1 className="headline text-3xl sm:text-4xl">{data.title}</h1>
           {data.summary && (
             <p className="mt-4 max-w-prose leading-relaxed text-fg-secondary">{data.summary}</p>
@@ -217,206 +217,240 @@ export function ReportView({ data, others = [], onChange, onDelete, onSaveCopy }
               {t("aiNotice")}
             </p>
           )}
-        </div>
+          {analysed && (
+            <aside
+              aria-labelledby="attention"
+              className={`mt-6 rounded-surface border px-5 py-4 ${ATTENTION_BORDER[data.attention]}`}
+            >
+              <p className={eyebrow}>{t("howSoon")}</p>
+              <div className="mt-3 flex overflow-hidden rounded-control border border-border text-center text-sm">
+                {(["routine", "soon", "urgent"] as const).map((level) => (
+                  <span
+                    key={level}
+                    className={`flex-1 px-2 py-2.5 ${
+                      data.attention === level
+                        ? "bg-status-warning-subtle font-bold text-status-warning"
+                        : "bg-surface-page text-fg-tertiary"
+                    }`}
+                  >
+                    {t(`attention.${level}.title`)}
+                  </span>
+                ))}
+              </div>
+              <h2 id="attention" className="sr-only">
+                {t(`attention.${data.attention}.title`)}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
+                {data.attentionReason ?? t(`attention.${data.attention}.body`)}
+              </p>
+            </aside>
+          )}
+        </header>
 
-        {analysed && (
-          <aside
-            aria-labelledby="attention"
-            className={`rounded-surface border px-5 py-4 ${ATTENTION_BORDER[data.attention]}`}
-          >
-            <p className={eyebrow}>{t("howSoon")}</p>
-            <div className="mt-3 flex overflow-hidden rounded-control border border-border text-center text-sm">
-              {(["routine", "soon", "urgent"] as const).map((level) => (
-                <span
-                  key={level}
-                  className={`flex-1 px-2 py-2.5 ${
-                    data.attention === level
-                      ? "bg-status-warning-subtle font-bold text-status-warning"
-                      : "bg-surface-page text-fg-tertiary"
-                  }`}
-                >
-                  {t(`attention.${level}.title`)}
-                </span>
-              ))}
-            </div>
-            <h2 id="attention" className="sr-only">
-              {t(`attention.${data.attention}.title`)}
+        {data.results.length > 0 && (
+          <section aria-labelledby="results">
+            <h2 id="results" className="text-2xl font-semibold tracking-tight">
+              {outside.length > 0 ? t("outsideTitle", { count: outside.length }) : t("allInRange")}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
-              {data.attentionReason ?? t(`attention.${data.attention}.body`)}
-            </p>
-          </aside>
+            {outside.length > 0 && (
+              <ul className="mt-3 divide-y divide-border-subtle border-y border-border-subtle">
+                {outside.map((r) => (
+                  <ResultRow key={r.id} result={r} previous={previousOf(r)} />
+                ))}
+              </ul>
+            )}
+            {inside.length > 0 && (
+              <div className="mt-6">
+                <button
+                  type="button"
+                  aria-expanded={showInside}
+                  aria-controls="inside-list"
+                  onClick={() => setShowInside(!showInside)}
+                  className="flex min-h-12 w-full items-center justify-between gap-3 rounded-control border border-border bg-surface-raised px-4 text-left text-lg font-semibold tracking-tight transition-colors hover:border-fg-muted"
+                >
+                  <span>{t("insideTitle", { count: inside.length })}</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    className={`h-5 w-5 shrink-0 transition-transform ${showInside ? "rotate-180" : ""}`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="m5 8 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+                {showInside && (
+                  <ul
+                    id="inside-list"
+                    className="mt-2 divide-y divide-border-subtle border-y border-border-subtle"
+                  >
+                    {inside.map((r) => (
+                      <ResultRow key={r.id} result={r} previous={previousOf(r)} showSource />
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </section>
         )}
-      </header>
 
-      {data.results.length > 0 && (
-        <section aria-labelledby="results">
-          <h2 id="results" className="text-2xl font-semibold tracking-tight">
-            {outside.length > 0 ? t("outsideTitle", { count: outside.length }) : t("allInRange")}
-          </h2>
-          {outside.length > 0 && (
-            <ul className="mt-3 divide-y divide-border-subtle border-y border-border-subtle">
-              {outside.map((r) => (
-                <ResultRow key={r.id} result={r} previous={previousOf(r)} />
+        {data.questions.length > 0 && (
+          <section aria-labelledby="questions">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 id="questions" className="text-2xl font-semibold tracking-tight">
+                {t("questionsTitle")}
+              </h2>
+              <CopyButton text={data.questions.map((q) => `- ${q}`).join("\n")} />
+            </div>
+            <p className="mt-2 max-w-prose text-sm text-fg-secondary">{t("questionsHint")}</p>
+            <ul className="mt-4 grid max-w-prose list-disc gap-2.5 pl-5 leading-relaxed">
+              {data.questions.map((q) => (
+                <li key={q}>{q}</li>
               ))}
             </ul>
-          )}
-          {inside.length > 0 && (
-            <div className="mt-6">
-              <button
-                type="button"
-                aria-expanded={showInside}
-                aria-controls="inside-list"
-                onClick={() => setShowInside(!showInside)}
-                className="flex min-h-12 w-full items-center justify-between gap-3 rounded-control border border-border bg-surface-raised px-4 text-left text-lg font-semibold tracking-tight transition-colors hover:border-fg-muted"
-              >
-                <span>{t("insideTitle", { count: inside.length })}</span>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 20 20"
-                  className={`h-5 w-5 shrink-0 transition-transform ${showInside ? "rotate-180" : ""}`}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="m5 8 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              {showInside && (
-                <ul
-                  id="inside-list"
-                  className="mt-2 divide-y divide-border-subtle border-y border-border-subtle"
-                >
-                  {inside.map((r) => (
-                    <ResultRow key={r.id} result={r} previous={previousOf(r)} showSource />
-                  ))}
-                </ul>
+          </section>
+        )}
+
+        {data.terms.length > 0 && (
+          <section aria-labelledby="terms">
+            <h2 id="terms" className="text-2xl font-semibold tracking-tight">
+              {t("termsTitle")}
+            </h2>
+            <dl className="mt-4 grid max-w-prose gap-4">
+              {data.terms.map((term) => (
+                <div key={term.term}>
+                  <dt className="font-semibold">{term.term}</dt>
+                  <dd className="mt-1 leading-relaxed text-fg-secondary">{term.meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {data.followUps.length > 0 && (
+          <section aria-labelledby="followups">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 id="followups" className="text-2xl font-semibold tracking-tight">
+                {t("followUpsTitle")}
+              </h2>
+              {onChange && (
+                <p className="font-mono text-xs text-fg-secondary">
+                  {t("followUpsDone", { done: doneCount, total: data.followUps.length })}
+                </p>
               )}
             </div>
-          )}
-        </section>
-      )}
-
-      {data.questions.length > 0 && (
-        <section aria-labelledby="questions">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="questions" className="text-2xl font-semibold tracking-tight">
-              {t("questionsTitle")}
-            </h2>
-            <CopyButton text={data.questions.map((q) => `- ${q}`).join("\n")} />
-          </div>
-          <p className="mt-2 max-w-prose text-sm text-fg-secondary">{t("questionsHint")}</p>
-          <ul className="mt-4 grid max-w-prose list-disc gap-2.5 pl-5 leading-relaxed">
-            {data.questions.map((q) => (
-              <li key={q}>{q}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {data.terms.length > 0 && (
-        <section aria-labelledby="terms">
-          <h2 id="terms" className="text-2xl font-semibold tracking-tight">
-            {t("termsTitle")}
-          </h2>
-          <dl className="mt-4 grid max-w-prose gap-4">
-            {data.terms.map((term) => (
-              <div key={term.term}>
-                <dt className="font-semibold">{term.term}</dt>
-                <dd className="mt-1 leading-relaxed text-fg-secondary">{term.meaning}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      {data.followUps.length > 0 && (
-        <section aria-labelledby="followups">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="followups" className="text-2xl font-semibold tracking-tight">
-              {t("followUpsTitle")}
-            </h2>
-            {onChange && (
-              <p className="font-mono text-xs text-fg-secondary">
-                {t("followUpsDone", { done: doneCount, total: data.followUps.length })}
-              </p>
-            )}
-          </div>
-          <p className="mt-2 max-w-prose text-sm text-fg-secondary">{t("followUpsHint")}</p>
-          <ul className="mt-5 grid gap-3">
-            {data.followUps.map((f) => (
-              <li key={f.id} className={card}>
-                <label className="flex min-h-11 items-start gap-3.5">
-                  <input
-                    type="checkbox"
-                    className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-accent)]"
-                    checked={f.done}
-                    disabled={!onChange}
-                    onChange={(e) =>
-                      onChange?.({
-                        ...data,
-                        followUps: data.followUps.map((x) =>
-                          x.id === f.id ? { ...x, done: e.target.checked } : x,
-                        ),
-                      })
-                    }
-                  />
-                  <span className={f.done ? "text-fg-secondary line-through" : ""}>{f.text}</span>
-                </label>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {data.notes.length > 0 && (
-        <section aria-labelledby="notes">
-          <h2 id="notes" className="text-2xl font-semibold tracking-tight">
-            {t("notesTitle")}
-          </h2>
-          <ul className="mt-4 grid max-w-prose list-disc gap-2.5 pl-5 leading-relaxed text-fg-secondary">
-            {data.notes.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {shown && (
-        <section aria-labelledby="doc">
-          <h2 id="doc" className="text-2xl font-semibold tracking-tight">
-            {t("docTitle")}
-          </h2>
-          {data.texts.length > 1 && (
-            <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t("language")}>
-              {data.texts.map((text, i) => (
-                <button
-                  key={`${text.lang}-${i}`}
-                  type="button"
-                  aria-pressed={shown === text}
-                  onClick={() => setLang(i)}
-                  className={
-                    shown === text
-                      ? "min-h-11 rounded-control bg-accent px-4 text-sm font-medium text-on-accent"
-                      : btnQuiet
-                  }
-                >
-                  {text.label}
-                </button>
+            <p className="mt-2 max-w-prose text-sm text-fg-secondary">{t("followUpsHint")}</p>
+            <ul className="mt-5 grid gap-3">
+              {data.followUps.map((f) => (
+                <li key={f.id} className={card}>
+                  <label className="flex min-h-11 items-start gap-3.5">
+                    <input
+                      type="checkbox"
+                      className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-accent)]"
+                      checked={f.done}
+                      disabled={!onChange}
+                      onChange={(e) =>
+                        onChange?.({
+                          ...data,
+                          followUps: data.followUps.map((x) =>
+                            x.id === f.id ? { ...x, done: e.target.checked } : x,
+                          ),
+                        })
+                      }
+                    />
+                    <span className={f.done ? "text-fg-secondary line-through" : ""}>{f.text}</span>
+                  </label>
+                </li>
               ))}
+            </ul>
+          </section>
+        )}
+
+        {data.notes.length > 0 && (
+          <section aria-labelledby="notes">
+            <h2 id="notes" className="text-2xl font-semibold tracking-tight">
+              {t("notesTitle")}
+            </h2>
+            <ul className="mt-4 grid max-w-prose list-disc gap-2.5 pl-5 leading-relaxed text-fg-secondary">
+              {data.notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {shown && (
+          <section aria-labelledby="doc">
+            <h2 id="doc" className="text-2xl font-semibold tracking-tight">
+              {t("docTitle")}
+            </h2>
+            {data.texts.length > 1 && (
+              <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t("language")}>
+                {data.texts.map((text, i) => (
+                  <button
+                    key={`${text.lang}-${i}`}
+                    type="button"
+                    aria-pressed={shown === text}
+                    onClick={() => setLang(i)}
+                    className={
+                      shown === text
+                        ? "min-h-11 rounded-control bg-accent px-4 text-sm font-medium text-on-accent"
+                        : btnQuiet
+                    }
+                  >
+                    {text.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div
+              lang={shown.lang}
+              className={`${card} mt-4 whitespace-pre-wrap font-mono text-sm leading-relaxed`}
+            >
+              {shown.text}
             </div>
-          )}
-          <div
-            lang={shown.lang}
-            className={`${card} mt-4 whitespace-pre-wrap font-mono text-sm leading-relaxed`}
+          </section>
+        )}
+
+        <footer className="flex flex-wrap gap-3 border-t border-border-subtle pt-6">
+          <button
+            type="button"
+            className={btnQuiet}
+            onClick={() =>
+              download(anonymisedReport(data), `diplodoctor-${data.id}-anonymised.json`)
+            }
           >
-            {shown.text}
-          </div>
-        </section>
-      )}
+            {t("exportAnon")}
+          </button>
+          <button
+            type="button"
+            className={btnQuiet}
+            onClick={() => download(data, `diplodoctor-${data.id}.json`)}
+          >
+            {t("export")}
+          </button>
+          {onSaveCopy && (
+            <button type="button" className={btnQuiet} onClick={onSaveCopy}>
+              {t("saveCopy")}
+            </button>
+          )}
+          {onDelete && (
+            <button
+              type="button"
+              className={btnQuiet}
+              onClick={() => {
+                if (window.confirm(t("deleteConfirm"))) onDelete();
+              }}
+            >
+              {t("delete")}
+            </button>
+          )}
+        </footer>
+      </div>
 
       {analysed && (
-        <section aria-labelledby="who" className="card-soft">
+        <aside aria-labelledby="who" className="card-soft lg:sticky lg:top-6">
           <p className={eyebrow}>{t("person")}</p>
           <h2 id="who" className="headline mt-2 text-xl">
             {t("wantDoctor")}
@@ -428,41 +462,8 @@ export function ReportView({ data, others = [], onChange, onDelete, onSaveCopy }
             </Link>
           </p>
           <p className="mt-3 text-xs text-fg-tertiary">{t("misread")}</p>
-        </section>
+        </aside>
       )}
-
-      <footer className="flex flex-wrap gap-3 border-t border-border-subtle pt-6">
-        <button
-          type="button"
-          className={btnQuiet}
-          onClick={() => download(anonymisedReport(data), `diplodoctor-${data.id}-anonymised.json`)}
-        >
-          {t("exportAnon")}
-        </button>
-        <button
-          type="button"
-          className={btnQuiet}
-          onClick={() => download(data, `diplodoctor-${data.id}.json`)}
-        >
-          {t("export")}
-        </button>
-        {onSaveCopy && (
-          <button type="button" className={btnQuiet} onClick={onSaveCopy}>
-            {t("saveCopy")}
-          </button>
-        )}
-        {onDelete && (
-          <button
-            type="button"
-            className={btnQuiet}
-            onClick={() => {
-              if (window.confirm(t("deleteConfirm"))) onDelete();
-            }}
-          >
-            {t("delete")}
-          </button>
-        )}
-      </footer>
     </article>
   );
 }

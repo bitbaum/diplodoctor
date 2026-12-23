@@ -73,7 +73,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <Masthead signedIn={session !== null} />
 
-          <div id="main" className="flex-1 max-[640px]:pb-20">
+          <div id="main" className="flex-1">
             {children}
           </div>
 

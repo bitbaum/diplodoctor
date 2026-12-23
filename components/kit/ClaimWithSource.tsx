@@ -37,6 +37,7 @@ export function ClaimWithSource({
   copyLabel: string;
   extra?: ReactNode;
 }) {
+  const badges = sources.filter((s, i) => sources.findIndex((x) => x.id === s.id) === i);
   return (
     <article
       id={id}
@@ -47,7 +48,7 @@ export function ClaimWithSource({
       <AnchorLink id={id} label={copyLabel} />
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
         <span className="mr-0.5 text-xs text-fg-tertiary">{sourcesLabel}</span>
-        {sources.map((s) => (
+        {badges.map((s) => (
           <SourceYearBadge key={s.id} label={s.label} year={s.year} href={s.url} title={s.label} />
         ))}
       </div>
@@ -56,8 +57,11 @@ export function ClaimWithSource({
           {showLabel}
         </summary>
         <div className="mt-1">
-          {sources.map((s) => (
-            <blockquote key={s.id} className="mt-2.5 max-w-copy border-l-2 border-border pl-3.5">
+          {sources.map((s, i) => (
+            <blockquote
+              key={`${s.id}-${i}`}
+              className="mt-2.5 max-w-copy border-l-2 border-border pl-3.5"
+            >
               {s.quote && !s.hideQuote ? (
                 <q className="font-display text-[1.1rem] italic leading-snug">{s.quote}</q>
               ) : (

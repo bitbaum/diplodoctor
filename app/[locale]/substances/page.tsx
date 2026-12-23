@@ -32,7 +32,7 @@ export default async function SubstancesPage({ params }: Params) {
   const { substances, sources } = loadSubstances();
 
   return (
-    <main className="section-shell py-8 sm:py-10">
+    <main className="section-shell py-8 max-lg:pb-24 sm:py-10 lg:pb-10">
       <p className="text-sm text-fg-tertiary">
         <Link href={ROUTES.home} className="text-link">
           {brand.name}
