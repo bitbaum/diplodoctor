@@ -2,7 +2,7 @@
 
 created_date: 2026-12-23
 last_modified_date: 2026-12-23
-last_modified_summary: Recorded the design kit, chartkit, and the neutral item schema.
+last_modified_summary: Noted that a red production audit blocks Deploy.
 
 Diplodoctor is one Next.js app. Health data stays in the browser unless a
 signed-in person turns on the sealed account copy. The medical card never
@@ -34,5 +34,7 @@ flags by comparing numbers. The model cannot lower urgency.
 ## Release
 
 Work lands on `next`. A pull request into `main` runs CI (`verify` and
-`integration`). A green `main` deploys through `.github/workflows/deploy.yml`
-to the box (`diplodoctor-app.service`).
+`integration`) and the production dependency audit. A red audit stops Deploy.
+A green `main` deploys through `.github/workflows/deploy.yml` to the box
+(`diplodoctor-app.service`). Overrides for advisories that still fail that
+audit live in `pnpm-workspace.yaml`.
