@@ -1,23 +1,18 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { btnPrimary, soft } from "@/components/ui";
+import { FloorBand } from "@/components/kit/FloorBand";
+import { Rotorelief } from "@/components/kit/Rotorelief";
+import { btnPrimary } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { ROUTES } from "@/lib/routes";
 
-const DO = [
-  { key: "report", href: ROUTES.newReport },
-  { key: "measure", href: ROUTES.measure },
-  { key: "care", href: ROUTES.care },
-  { key: "ask", href: ROUTES.ask },
-] as const;
+const STEPS = ["say", "read", "choose"] as const;
 const PRIVACY = ["redact", "browser", "model"] as const;
 
 /**
- * The front door, and deliberately short: say plainly what you can do, offer
- * the one thing to press, and show the four things in one row. Nothing here is
- * claimed unless it is true today: no clinician count, no testimonial, no
- * "trusted by". Everything with depth lives one click away, and
- * lib/copy-budget.test.ts holds the page to a word budget.
+ * The front door: one sentence, one button, then how it goes. The spiral and
+ * the floor band live here only, so either can be dropped without touching
+ * another page. Depth sits one click away.
  */
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale(toLocale((await params).locale));
@@ -25,17 +20,22 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <main>
-      <section className="public-backdrop border-b border-border-subtle">
-        <div className="section-shell py-12 sm:py-section-tight">
-          <div className="rise max-w-3xl">
+      <section className="relative overflow-hidden bg-surface-public">
+        <div className="pointer-events-none absolute -top-16 right-[-8rem] max-[640px]:hidden">
+          <Rotorelief className="h-[36rem] w-[36rem]" />
+        </div>
+        <div className="pointer-events-none absolute -right-24 -top-8 hidden opacity-70 max-[640px]:block">
+          <Rotorelief className="h-44 w-44" />
+        </div>
+        <div className="section-shell relative py-12 sm:py-24">
+          <div className="rise max-w-xl">
             <div className="kicker">{t("hero.kicker")}</div>
-            <h1 className="headline-caps mt-4 text-4xl sm:text-6xl">
+            <h1 className="headline mt-4 text-5xl sm:text-7xl">
               {t("hero.line1")}
               <br />
               {t("hero.line2")}
             </h1>
             <p className="mt-5 max-w-lede text-lg text-fg-primary sm:text-xl">{t("hero.lede")}</p>
-            <p className="mt-3 max-w-lede text-base text-fg-secondary">{t("hero.mission")}</p>
             <p className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link href={ROUTES.symptom} className={btnPrimary}>
                 {t("hero.open")}
@@ -47,62 +47,67 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 {t("hero.sample")}
               </Link>
             </p>
+            <p className="mt-6 max-w-sm text-sm text-fg-tertiary">{t("hero.mission")}</p>
           </div>
         </div>
       </section>
 
-      <section className="section-shell py-10 sm:py-section-tight" aria-labelledby="can">
-        <h2 id="can" className="headline-caps text-2xl sm:text-3xl">
-          {t("can.title")}
-        </h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {DO.map(({ key, href }) => (
-            <li key={key}>
-              <Link
-                href={href}
-                className={`${soft} block h-full transition-colors hover:bg-surface-public`}
-              >
-                <span className="block text-lg font-semibold text-fg-primary">
-                  {t(`can.${key}.title`)}
-                </span>
-                <span className="mt-1 block text-fg-secondary">{t(`can.${key}.body`)}</span>
-              </Link>
+      <section className="section-shell py-14 sm:py-16" aria-labelledby="how">
+        <div id="how" className="kicker">
+          {t("how.title")}
+        </div>
+        <ol className="relative mt-5 grid gap-6 sm:grid-cols-3 sm:gap-12">
+          {STEPS.map((key, i) => (
+            <li key={key} className="relative grid grid-cols-[3rem_1fr] gap-x-2 sm:block">
+              <span className="headline text-5xl leading-none text-accent opacity-55">{i + 1}</span>
+              <h2 className="headline mt-0 text-xl sm:mt-3">{t(`how.${key}.title`)}</h2>
+              <p className="col-start-2 mt-2 max-w-[30ch] text-fg-tertiary sm:col-auto">
+                {t(`how.${key}.body`)}
+              </p>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
 
-      <section className="border-y border-border-subtle bg-surface-public py-10 sm:py-section-tight">
-        <div className="section-shell">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="headline-caps text-2xl sm:text-3xl">{t("privacy.title")}</h2>
-            <Link
-              href={ROUTES.security}
-              className="text-link inline-flex min-h-11 items-center text-base"
-            >
-              {t("privacy.cta")}
-            </Link>
-          </div>
-          <div className="mt-6 grid gap-6 sm:grid-cols-3">
-            {PRIVACY.map((p) => (
-              <div key={p}>
-                <span className="block h-1 w-6 bg-accent" aria-hidden="true" />
-                <h3 className="mt-3 text-lg font-semibold text-fg-primary">
-                  {t(`privacy.${p}.title`)}
-                </h3>
-                <p className="mt-1 text-fg-secondary">{t(`privacy.${p}.body`)}</p>
-              </div>
-            ))}
-          </div>
+      <section className="section-shell pb-10" aria-labelledby="privacy">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="privacy" className="headline text-2xl sm:text-3xl">
+            {t("privacy.title")}
+          </h2>
+          <Link
+            href={ROUTES.security}
+            className="text-link inline-flex min-h-11 items-center text-sm"
+          >
+            {t("privacy.cta")}
+          </Link>
         </div>
+        <div className="mt-6 grid gap-8 sm:grid-cols-3">
+          {PRIVACY.map((p) => (
+            <div key={p} className="border-t-2 border-accent pt-3.5">
+              <h3 className="font-semibold text-fg-primary">{t(`privacy.${p}.title`)}</h3>
+              <p className="mt-1 text-sm text-fg-tertiary">{t(`privacy.${p}.body`)}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-10 text-sm text-fg-tertiary">
+          {t("also.lead")}{" "}
+          <Link href={ROUTES.card} className="text-link">
+            {t("also.card")}
+          </Link>
+          {" · "}
+          <Link href={ROUTES.roadmap} className="text-link">
+            {t("also.roadmap")}
+          </Link>
+        </p>
+        <p className="mt-2 text-sm text-fg-tertiary">
+          {t("status.text")}{" "}
+          <Link href={ROUTES.platform} className="text-link">
+            {t("status.link")}
+          </Link>
+        </p>
       </section>
 
-      <p className="section-shell pb-10 pt-6 text-base text-fg-secondary">
-        {t("status.text")}{" "}
-        <Link href={ROUTES.platform} className="text-link">
-          {t("status.link")}
-        </Link>
-      </p>
+      <FloorBand />
     </main>
   );
 }

@@ -1,5 +1,9 @@
 # One platform
 
+created_date: 2026-10-01
+last_modified_date: 2026-12-23
+last_modified_summary: Pointed to the architecture note and the item-page schema.
+
 Diplodoctor is one health platform, not a family of apps. A shared core holds
 people, measurements, medicines, appointments, documents, tasks, teams and
 consent. Your own file, a care-home round, a practice visit and a pharmacy

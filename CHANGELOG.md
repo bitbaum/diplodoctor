@@ -1,8 +1,41 @@
 # Changelog
 
+created_date: 2026-09-10
+last_modified_date: 2026-12-23
+last_modified_summary: Home, Today, care, card, reports, and flagged item pages.
+
 What changed for the people who use Diplodoctor, newest first. Every entry
 comes from a change merged into this repository; where there is a number in
 brackets, it is the pull request to read for the detail.
+
+## 2026-12-23 — A clearer front door, and sourced item pages behind a flag
+
+### Changed
+
+- **Home** tells how it goes in three steps, with one button. A faint spiral
+  and a floor band appear on Home only.
+- **Today** opens with one next step, then the file. On a phone, a tab bar
+  holds Today, Ask, Find care and Records.
+- **Find care, reports and the medical card** follow the same quieter layout:
+  one obvious next action, less competing copy. The card puts allergies first
+  and keeps the QR beside the text.
+- **144** sits in the header on every page.
+
+### Added
+
+- **Item pages** for substances (and later devices and methods) stay off
+  unless `SUBSTANCE_PAGES=on`, and are never indexed. Each claim keeps its
+  source, year and a stable anchor.
+
+## 2026-12-13 — A private medical card
+
+### Added
+
+- **Medical card** (from Today): allergies, regular medicines, key conditions
+  and who to call, on one high-contrast card with a QR code of the plain text.
+  Show it full screen or print it. It is kept only on your device, is not part
+  of the copy in your account, and medicines, contact and birth year from your
+  file are offered for you to add.
 
 ## 2026-12-04 — QA walk: lasting problems, better Find care matches
 

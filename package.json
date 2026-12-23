@@ -25,10 +25,11 @@
     "check:ask": "vitest run --config vitest.live.config.mts live/ask.live.ts"
   },
   "dependencies": {
-    "@better-auth/passkey": "^1.7.12",
+    "@better-auth/passkey": "^1.7.16",
     "@bitbaum/accountkit": "^0.35.1",
     "@bitbaum/ai-kit": "^1.37.1",
     "@bitbaum/bip-kit": "^0.12.1",
+    "@bitbaum/chartkit": "^0.10.0",
     "@bitbaum/chatkit": "^0.50.0",
     "@bitbaum/design-tokens": "^1.9.1",
     "@bitbaum/limitkit": "^0.2.2",
@@ -36,7 +37,7 @@
     "@bitbaum/searchkit": "^0.2.4",
     "@bitbaum/sitekit": "^0.13.6",
     "@bitbaum/whenkit": "^0.3.4",
-    "better-auth": "^1.7.12",
+    "better-auth": "^1.7.16",
     "drizzle-orm": "^0.45.4",
     "listkit": "npm:@bitbaum/listkit@^0.2.3",
     "next": "16.4.6",
@@ -44,6 +45,7 @@
     "pg": "^8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "uqr": "^0.1.3",
     "zod": "^4.6.5"
   },
   "devDependencies": {
@@ -64,7 +66,7 @@
   "bitbaum": {
     "brand": {
       "file": "lib/site.ts",
-      "baseline": 115
+      "baseline": 120
     }
   }
 }

@@ -20,7 +20,8 @@
     "today": "Hoy",
     "records": "Historial",
     "ask": "Preguntas",
-    "care": "Buscar atención"
+    "care": "Buscar atención",
+    "emergency": "Emergencia"
   },
   "Footer": {
     "tagline": "La salud con personas siempre presentes: la IA lee y explica, y le pone en contacto con las personas que usted elija.",
@@ -83,28 +84,25 @@
       "text": "Beta: en funcionamiento, no publicado.",
       "link": "Qué funciona hoy"
     },
-    "can": {
-      "title": "Qué puede hacer",
-      "symptom": {
-        "title": "Cuéntenos qué le pasa",
-        "body": "Con sus palabras, y un siguiente paso."
+    "how": {
+      "title": "Cómo funciona",
+      "say": {
+        "title": "Decirlo o pegarlo",
+        "body": "Describa un síntoma, o pegue un informe de laboratorio. Los nombres se quitan primero en su navegador."
       },
-      "report": {
-        "title": "Leer un informe",
-        "body": "Un informe de laboratorio en palabras sencillas."
+      "read": {
+        "title": "Leerlo en palabras sencillas",
+        "body": "Una IA explica cada valor junto a la línea de la que se leyó. Puede equivocarse, así que puede comprobarlo."
       },
-      "measure": {
-        "title": "Anotar una medición",
-        "body": "Peso, tensión, glucosa y más."
-      },
-      "care": {
-        "title": "Buscar atención",
-        "body": "Médicos, clínicas y farmacias cerca de usted."
-      },
-      "ask": {
-        "title": "Preguntar sobre tu archivo",
-        "body": "Respuestas desde tu archivo."
+      "choose": {
+        "title": "Elegir a una persona",
+        "body": "Lleve una exportación anonimizada a un médico de su elección, o encuentre uno cerca."
       }
+    },
+    "also": {
+      "lead": "Además:",
+      "card": "Tarjeta médica",
+      "roadmap": "Hoja de ruta"
     }
   },
   "Reports": {
@@ -129,7 +127,8 @@
     "useOwn": "Usar su propio modelo",
     "textLabel": "El texto del informe",
     "textPlaceholder": "Péguelo aquí, en cualquier idioma.",
-    "photoLabel": "O fotos de sus páginas",
+    "or": "o",
+    "photoLabel": "Fotografiar las páginas",
     "photoHint": "Hasta {max} páginas, en orden. Se reducen antes en su navegador.",
     "pages": "{count, plural, one {# página añadida} other {# páginas añadidas}}",
     "page": "Página {n}",
@@ -168,7 +167,9 @@
       "server": "Algo ha fallado por nuestra parte. Inténtelo de nuevo."
     },
     "example": "Ver primero un ejemplo",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "privacyFirst": "Los nombres se quitan aquí, antes de enviar nada.",
+    "photoPages": "Fotografiar las páginas"
   },
   "Report": {
     "sampleBanner": "Un ejemplo. Todos los datos personales son inventados.",
@@ -243,7 +244,14 @@
     "export": "Exportar el informe completo",
     "saveCopy": "Guardar una copia en mis informes",
     "delete": "Eliminar",
-    "deleteConfirm": "¿Eliminar este informe de este navegador? No se puede deshacer."
+    "deleteConfirm": "¿Eliminar este informe de este navegador? No se puede deshacer.",
+    "howSoon": "Con qué prontitud hacerlo ver",
+    "aiExplains": "La IA explica",
+    "person": "Una persona",
+    "wantDoctor": "¿Quiere que un médico lo mire?",
+    "wantDoctorBody": "Lleve la exportación anonimizada a un médico de su elección.",
+    "findDoctor": "Encontrar un médico cerca",
+    "misread": "Una IA leyó esto y puede leer mal un número. Compruebe cada valor con su línea de origen. Información, no un diagnóstico."
   },
   "Settings": {
     "metaTitle": "Ajustes",
@@ -767,7 +775,19 @@
     "profile": "Perfil, {percent} % completo",
     "profileCta": "Completa tu perfil",
     "profileOpen": "Abrir tu perfil",
-    "profileMeter": "Perfil completado"
+    "profileMeter": "Perfil completado",
+    "card": "Tarjeta médica",
+    "nextKicker": "Siguiente paso",
+    "nextTitle": "Lea su último informe de laboratorio",
+    "nextBody": "Pegue el texto o fotografíe las páginas. Los nombres se quitan primero en su navegador.",
+    "nextAction": "Leer un informe",
+    "file": "Su historial",
+    "logOne": "Anotar una medida",
+    "cardTitle": "Tarjeta médica",
+    "cardBody": "Alergias, medicinas y un contacto en el teléfono, incluso sin red.",
+    "cardCta": "Crear su tarjeta",
+    "view": "Ver",
+    "sample": "Datos de ejemplo"
   },
   "Add": {
     "title": {
@@ -1103,6 +1123,90 @@
       "cta": "Ver OrangeCat"
     },
     "hintGeneric": "Consulta con tu aseguradora si la visita está cubierta y si necesitas antes una derivación o una llamada.",
-    "radius": "Distancia"
+    "radius": "Distancia",
+    "ledeShort": "Médicos, clínicas y farmacias cerca de usted.",
+    "within": "En un radio de {km} km",
+    "places": "{count} lugares cercanos"
+  },
+  "Card": {
+    "metaTitle": "Tarjeta médica",
+    "title": "Tarjeta médica",
+    "privacy": "Esta tarjeta se queda en este dispositivo. Diplodoctor no la recibe. Solo se comparte cuando usted la muestra o la imprime, y solo con la persona a quien se la muestra.",
+    "step": "{n} de {total}",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "show": "Mostrar tarjeta",
+    "needOne": "Rellene al menos un dato para mostrar una tarjeta.",
+    "onePerLine": "Uno por línea.",
+    "medicine": "Medicamento",
+    "dose": "Dosis (opcional)",
+    "addMedicine": "Añadir otro",
+    "removeMedicine": "Quitar {name}",
+    "contactName": "Nombre",
+    "contactPhone": "Teléfono",
+    "yourName": "Su nombre (opcional)",
+    "birth": "Fecha de nacimiento (opcional)",
+    "fromFile": "De su expediente",
+    "add": "Añadir {item}",
+    "qr": "Código QR con el texto de la tarjeta",
+    "qrHint": "Escanee para leer el texto. Sin internet.",
+    "tooLong": "Texto largo: puede costar escanear el código. Acórtelo.",
+    "noQr": "Demasiado largo para un código. Acorte el texto.",
+    "print": "Imprimir / guardar como PDF",
+    "full": "Pantalla completa",
+    "close": "Cerrar",
+    "edit": "Editar",
+    "delete": "Eliminar tarjeta",
+    "confirmDelete": "¿Eliminar su tarjeta médica de este dispositivo?",
+    "lock": "Permanece en este dispositivo",
+    "lede": "Muéstrela, imprímala o deje que alguien la escanee. Nunca se envía a nuestro servidor.",
+    "preview": "Vista previa de su tarjeta",
+    "soFar": "Su tarjeta hasta ahora",
+    "where": "Dónde vive",
+    "whereBody": "Solo en este navegador. Se comparte solo cuando la muestra o la imprime, y solo con la persona a quien se la muestra."
+  },
+  "Substances": {
+    "index": {
+      "title": "Substances: plain-language information",
+      "lede": "Calm, sourced information on substances, devices and methods. Health information, not a diagnosis and not medical advice.",
+      "card": "Read the page",
+      "crumb": "Substances",
+      "claims": "{count} claims",
+      "sources": "{count} sources"
+    },
+    "page": {
+      "disclaimer": "Health information, not a diagnosis and not medical advice. This is not a medical device and does not replace a doctor or pharmacist.",
+      "box144Title": "Emergency",
+      "box144Lead": "Call 144",
+      "box144Sub": "Free, every hour of every day. Call even if unsure.",
+      "poison": "145 · poisoning",
+      "listening": "143 · talk",
+      "call": "Call",
+      "sources": "Sources",
+      "showSources": "Show sources",
+      "hideSources": "Hide sources",
+      "lastChecked": "Last checked",
+      "draftNote": "Draft: not yet reviewed by a clinician.",
+      "next": "Find a doctor or pharmacist",
+      "nextKicker": "Next",
+      "nextHint": "Opens Find care. Nothing is sent from this page.",
+      "fallbackNotice": "Esta página está disponible en inglés y alemán.",
+      "quoteHidden": "Quote not shown.",
+      "statementLink": "Copy link to this claim",
+      "showQuote": "Show the quote",
+      "deeper": "Deeper research",
+      "onThisPage": "On this page",
+      "dependence": "Dependence",
+      "evidence": {
+        "systematic-review": "Evidence: systematic review",
+        "rct": "Evidence: randomised trial",
+        "observational": "Evidence: observational study",
+        "case-report": "Evidence: case report",
+        "expert-opinion": "Evidence: expert opinion or public-health guidance",
+        "traditional-use": "Evidence: traditional use"
+      },
+      "poisonShort": "intoxicación",
+      "listeningShort": "escucha"
+    }
   }
 }

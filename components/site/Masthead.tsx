@@ -3,6 +3,7 @@ import { brand } from "@/lib/site";
 
 import { SiteMasthead } from "@bitbaum/sitekit/react";
 import { useLocale, useTranslations } from "next-intl";
+import { EmergencyBox } from "@/components/kit/EmergencyBox";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Link, usePathname } from "@/i18n/navigation";
 import { localeNames, locales } from "@/i18n/routing";
@@ -49,6 +50,14 @@ export function Masthead({ signedIn }: { signedIn: boolean }) {
             {t("beta")}
           </span>
         </span>
+      }
+      pinned={
+        <EmergencyBox
+          variant="pill"
+          title={t("emergency")}
+          lead={t("emergency")}
+          numbers={[{ number: "144", label: t("emergency") }]}
+        />
       }
       actions={
         <>

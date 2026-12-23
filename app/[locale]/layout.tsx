@@ -3,6 +3,7 @@
 import "@bitbaum/design-tokens/tokens.css";
 // The shared header and footer (sitekit), themed from the tokens in globals.css.
 import "@bitbaum/sitekit/styles.css";
+import "@bitbaum/chartkit/styles.css";
 // This product's look: the one file that decides it (colour, faces, corners).
 import "../theme.css";
 import "../globals.css";
@@ -13,6 +14,7 @@ import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FileSync } from "@/components/FileSync";
+import { AppTabBar } from "@/components/site/AppTabBar";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Masthead } from "@/components/site/Masthead";
 import { routing, toLocale } from "@/i18n/routing";
@@ -76,6 +78,7 @@ export default async function LocaleLayout({
           </div>
 
           <SiteFooter />
+          <AppTabBar />
           {session && <FileSync />}
         </NextIntlClientProvider>
 

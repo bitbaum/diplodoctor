@@ -38,3 +38,9 @@ overrides:
   # vitest. Never served, but `pnpm audit --prod` fails, and a red audit stops
   # the Deploy (fleet templates/app carries the same line).
   vite@8: ^8.3.7
+  # 2026-12-23: better-auth <1.7.16 (GHSA-q747-mqgr-4gh7) and domutils <=4.0.2
+  # (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr). A red `pnpm audit --prod` stops
+  # Deploy. accountkit still asks for better-auth 1.7.12, so the floor is here.
+  better-auth: ^1.7.16
+  "@better-auth/passkey": ^1.7.16
+  domutils: ^4.1.0
