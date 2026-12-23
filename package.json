@@ -29,6 +29,7 @@
     "@bitbaum/accountkit": "^0.35.1",
     "@bitbaum/ai-kit": "^1.37.1",
     "@bitbaum/bip-kit": "^0.12.1",
+    "@bitbaum/chartkit": "^0.10.0",
     "@bitbaum/chatkit": "^0.50.0",
     "@bitbaum/design-tokens": "^1.9.1",
     "@bitbaum/limitkit": "^0.2.2",
@@ -65,7 +66,7 @@
   "bitbaum": {
     "brand": {
       "file": "lib/site.ts",
-      "baseline": 115
+      "baseline": 120
     }
   }
 }

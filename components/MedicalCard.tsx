@@ -60,9 +60,14 @@ export function MedicalCard() {
   const t = useTranslations("Card");
   const hydrated = useHydrated();
   return (
-    <div className="max-w-xl">
-      <h1 className={`${pageTitle} print:hidden`}>{t("title")}</h1>
-      <p className="mt-3 text-fg-secondary print:hidden">{t("privacy")}</p>
+    <div className="max-w-5xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <h1 className={pageTitle}>{t("title")}</h1>
+        <span className="inline-flex items-center gap-1.5 rounded-pill bg-accent-muted px-2.5 py-1 text-xs font-semibold text-accent-text">
+          {t("lock")}
+        </span>
+      </div>
+      <p className="mt-3 max-w-lede text-fg-secondary print:hidden">{t("lede")}</p>
       {hydrated && <Flow />}
     </div>
   );
@@ -195,8 +200,21 @@ function Form({
 
   return (
     <form onSubmit={submit} className="mt-6">
-      <p className="font-mono text-sm text-fg-secondary">
-        {t("step", { n: step + 1, total: STEPS.length })}
+      <ol
+        className="mt-2 flex gap-1.5"
+        aria-label={t("step", { n: step + 1, total: STEPS.length })}
+      >
+        {STEPS.map((s, i) => (
+          <li key={s} className="flex-1">
+            <div className={`h-1 rounded-pill ${i <= step ? "bg-accent" : "bg-border"}`} />
+            <div className="mt-1.5 hidden text-xs text-fg-tertiary sm:block">
+              {i + 1}. {words[s === "about" ? "title" : s]}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-2 text-sm sm:hidden">
+        <b>{t("step", { n: step + 1, total: STEPS.length })}</b>
       </p>
 
       <div className="mt-3 grid gap-4">
@@ -395,37 +413,43 @@ function View({
         )
       )}
 
-      <div className="print-card">
-        <Face card={card} />
-      </div>
-
-      <div className="mt-6 print:hidden">
-        <button
-          type="button"
-          className={`${btnPrimary} w-full sm:w-auto`}
-          onClick={() => full.current?.showModal()}
-        >
-          {t("full")}
-        </button>
-        <p className="mt-3">
-          <button type="button" className={btnQuiet} onClick={() => window.print()}>
-            {t("print")}
-          </button>
-        </p>
-        <p className="mt-3 flex flex-wrap gap-x-6">
-          <button type="button" className={`${link} min-h-11`} onClick={onEdit}>
-            {t("edit")}
-          </button>
+      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="print-card">
+          <Face card={card} />
+        </div>
+        <div className="print:hidden">
           <button
             type="button"
-            className={`${link} min-h-11`}
-            onClick={() => {
-              if (window.confirm(t("confirmDelete"))) onDelete();
-            }}
+            className={`${btnPrimary} w-full`}
+            onClick={() => full.current?.showModal()}
           >
-            {t("delete")}
+            {t("full")}
           </button>
-        </p>
+          <p className="mt-3">
+            <button type="button" className={`${btnQuiet} w-full`} onClick={() => window.print()}>
+              {t("print")}
+            </button>
+          </p>
+          <p className="mt-3 flex flex-wrap justify-center gap-x-6">
+            <button type="button" className={`${link} min-h-11`} onClick={onEdit}>
+              {t("edit")}
+            </button>
+            <button
+              type="button"
+              className={`${link} min-h-11 text-status-negative`}
+              onClick={() => {
+                if (window.confirm(t("confirmDelete"))) onDelete();
+              }}
+            >
+              {t("delete")}
+            </button>
+          </p>
+          <div className="card-soft mt-4 text-sm text-fg-secondary">
+            <b className="text-fg-primary">{t("where")}</b>
+            <br />
+            {t("whereBody")}
+          </div>
+        </div>
       </div>
 
       {/* A native dialog: above everything on the page, closed by Escape, focus kept inside. */}

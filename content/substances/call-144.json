@@ -4,11 +4,7 @@
     "en": "When to call 144",
     "de": "Wann soll man die 144 anrufen?"
   },
-  "usedBy": [
-    "lsd",
-    "psilocybin",
-    "2c-b"
-  ],
+  "usedBy": ["lsd", "psilocybin", "2c-b"],
   "claims": [
     {
       "id": "c144.1",
@@ -29,7 +25,8 @@
           "id": "zh144",
           "quote": "Wählen Sie die Sanitätsnotrufnummer 144 auch, wenn Sie unsicher sind, ob es sich tatsächlich um einen medizinischen Notfall handelt."
         }
-      ]
+      ],
+      "evidence": "expert-opinion"
     },
     {
       "id": "c144.2",
@@ -46,7 +43,8 @@
           "id": "spEmergency",
           "quote": "Symptoms: no lifting and lowering of the chest perceptible, no breathing perceptible at the nose and mouth, blue lips"
         }
-      ]
+      ],
+      "evidence": "expert-opinion"
     },
     {
       "id": "c144.3",
@@ -63,7 +61,8 @@
           "id": "spEmergency",
           "quote": "If the condition does not improve, call the ambulance (tel. 144) and request help."
         }
-      ]
+      ],
+      "evidence": "expert-opinion"
     },
     {
       "id": "c144.4",
@@ -80,7 +79,8 @@
           "id": "spEmergency",
           "quote": "changes in mental state, restlessness, rapid involuntary muscle twitches, increased reflexes, sweating, increase in body temperature, chills and tremors"
         }
-      ]
+      ],
+      "evidence": "expert-opinion"
     },
     {
       "id": "c144.5",
@@ -98,7 +98,8 @@
           "quote": "47% of 62 lithium plus psychedelic reports involved seizures"
         }
       ],
-      "note": "'A seizure is an emergency' is our application of the Stadt Zürich definition, not stated by a source; the page now says so. Clinician reviewer to confirm."
+      "note": "'A seizure is an emergency' is our application of the Stadt Zürich definition, not stated by a source; the page now says so. Clinician reviewer to confirm.",
+      "evidence": "observational"
     },
     {
       "id": "c144.6",
@@ -116,7 +117,8 @@
           "quote": "the risks of consuming substances that have been mislabelled or mis-sold"
         }
       ],
-      "note": "'Including anything else, a mixture, or a mislabelled drug' extends 'any substances taken' (saferparty) with the EUDA's mention of mislabelled or mis-sold substances. The source says paramedics; it does not name 145."
+      "note": "'Including anything else, a mixture, or a mislabelled drug' extends 'any substances taken' (saferparty) with the EUDA's mention of mislabelled or mis-sold substances. The source says paramedics; it does not name 145.",
+      "evidence": "expert-opinion"
     },
     {
       "id": "c144.7",
@@ -142,7 +144,8 @@
           "quote": "143 Die Dargebotene Hand"
         }
       ],
-      "note": "'143 is a listening line' and 'neither replaces 144' are our framing; the source only lists the numbers."
+      "note": "'143 is a listening line' and 'neither replaces 144' are our framing; the source only lists the numbers.",
+      "evidence": "expert-opinion"
     },
     {
       "id": "c144.8",
@@ -164,7 +167,8 @@
           "quote": "Herzinfarkte"
         }
       ],
-      "note": "The Heart Foundation describes heart-attack chest pain; it does not say every chest pain is a heart attack. 'Chest pain' as a 144 reason is our short form of this."
+      "note": "The Heart Foundation describes heart-attack chest pain; it does not say every chest pain is a heart attack. 'Chest pain' as a 144 reason is our short form of this.",
+      "evidence": "expert-opinion"
     },
     {
       "id": "c144.9",
@@ -190,7 +194,8 @@
           "quote": "Wenn Sie oder eine andere Person sich nach kurzer Zeit nicht besser fühlen, rufen Sie unverzüglich einen Arzt oder eine Ärztin oder 144!"
         }
       ],
-      "note": "BAG says call 144 if there is no improvement after a short time; the saferparty heat-stroke section does not itself say call 144."
+      "note": "BAG says call 144 if there is no improvement after a short time; the saferparty heat-stroke section does not itself say call 144.",
+      "evidence": "expert-opinion"
     },
     {
       "id": "c144.10",
@@ -227,7 +232,8 @@
           "id": "swissED2025",
           "quote": "Risk of dangerous behaviours (self-harm, fleeing, defenestration)"
         }
-      ]
+      ],
+      "evidence": "expert-opinion"
     }
   ]
 }

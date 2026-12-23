@@ -33,7 +33,8 @@
               "id": "spPsi",
               "quote": "synthetic (pure) psilocybin as a white powder"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.ov2",
@@ -46,7 +47,8 @@
               "id": "infodrog",
               "quote": "Psychedelika unterliegen dem BetmG."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         }
       ]
     },
@@ -80,7 +82,8 @@
               "id": "spPsi",
               "quote": "Also possible are balance disorders, confusion and anxiety in the context of so-called \"bad trips\""
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.ef2",
@@ -97,7 +100,8 @@
               "id": "emMush",
               "quote": "dizziness, nausea, weakness, muscle aching, shivering, abdominal pain, dilation of pupils (mydriasis), mild-to-moderate increase in heart rate (tachycardia)"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         }
       ]
     },
@@ -131,7 +135,8 @@
               "id": "emMush",
               "quote": "hallucinogenic effects usually occur within 30 minutes of ingestion with a duration of effect of 4–6 hours"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.du2",
@@ -148,7 +153,8 @@
               "id": "holze2022",
               "quote": "alterations of mind that are induced by LSD and psilocybin do not differ beyond the effect duration"
             }
-          ]
+          ],
+          "evidence": "observational"
         }
       ]
     },
@@ -178,7 +184,8 @@
               "id": "emMush",
               "quote": "can also involve panic reactions and psychosis-like states"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.rk2",
@@ -199,7 +206,8 @@
               "id": "spPsi",
               "quote": "Psilocybin dependence is not known."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.rk3",
@@ -228,7 +236,8 @@
               "id": "studerus2011",
               "quote": "healthy, high-functioning and well-prepared subjects in the context of a carefully monitored research environment"
             }
-          ]
+          ],
+          "evidence": "observational"
         },
         {
           "id": "psi.rk4",
@@ -249,7 +258,8 @@
               "id": "spPsi",
               "quote": "circulatory collapse (especially in combination with alcohol)"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.rk5",
@@ -283,7 +293,8 @@
               "quote": "Persons with schizophrenia are excluded from psychedelic-assisted therapy due to concerns about the risk of triggering or worsening psychosis."
             }
           ],
-          "note": "Covers LSD, psilocybin, mescaline, DMT and MDMA together, not LSD alone."
+          "note": "Covers LSD, psilocybin, mescaline, DMT and MDMA together, not LSD alone.",
+          "evidence": "systematic-review"
         }
       ]
     },
@@ -313,7 +324,8 @@
               "id": "spPsi",
               "quote": "People who have first-degree relatives suffering from chronic psychosis should refrain from consumption, as they are at increased risk of triggering psychosis."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.nf2",
@@ -330,7 +342,8 @@
               "id": "davis2021",
               "quote": "without histories of psychotic disorder"
             }
-          ]
+          ],
+          "evidence": "rct"
         },
         {
           "id": "psi.nf3",
@@ -352,7 +365,8 @@
               "quote": "we provisionally conclude"
             }
           ],
-          "note": "Self-reports from Erowid, Shroomery, Reddit; not a trial."
+          "note": "Self-reports from Erowid, Shroomery, Reddit; not a trial.",
+          "evidence": "observational"
         },
         {
           "id": "psi.nf4",
@@ -390,7 +404,8 @@
               "quote": "Chronic administration of serotonin reuptake inhibitors (Stolz et al., 1983; Strassman, 1992; Bonson et al., 1996) and monoamine oxidase inhibitors (Bonson and Murphy, 1996) have been shown to decrease sensitivity to hallucinogens"
             }
           ],
-          "note": "Johnson 2008 describes these as findings from earlier studies on hallucinogens in general; originals not opened."
+          "note": "Johnson 2008 describes these as findings from earlier studies on hallucinogens in general; originals not opened.",
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.nf6",
@@ -412,7 +427,8 @@
               "quote": "can be observed especially with a combined use of serotonergic drugs with MAO inhibitors"
             }
           ],
-          "note": "Johnson 2008 statements on lithium remain second-hand (flag 7)."
+          "note": "Johnson 2008 statements on lithium remain second-hand (flag 7).",
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.nf5",
@@ -429,7 +445,8 @@
               "id": "infodrog",
               "quote": "Deshalb wird vom Konsum psychedelischer Substanzen während einer Schwangerschaft abgeraten."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.nf7",
@@ -458,7 +475,8 @@
               "id": "adfPsi",
               "quote": "At the moment, the best advice is to avoid using magic mushrooms if you’re pregnant, trying to become pregnant, or breastfeeding."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.nf8",
@@ -483,7 +501,8 @@
               "id": "sgpp2024",
               "quote": "der Vorgeschichte"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         }
       ]
     },
@@ -513,7 +532,8 @@
               "id": "infodrog",
               "quote": "Die Psilocybin- oder Psilocin-Konzentration variiert von Art zu Art und auch innerhalb der gleichen Gattung."
             }
-          ]
+          ],
+          "evidence": "observational"
         },
         {
           "id": "psi.ds2",
@@ -534,7 +554,8 @@
               "id": "studerus2011",
               "quote": "carefully monitored research environment"
             }
-          ]
+          ],
+          "evidence": "observational"
         },
         {
           "id": "psi.ds3",
@@ -563,7 +584,8 @@
               "id": "emFaq",
               "quote": "the risks of consuming substances that have been mislabelled or mis-sold"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.ds4",
@@ -580,7 +602,8 @@
               "id": "spPsi",
               "quote": "do not consume mushrooms together with alcohol under any circumstances"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         }
       ]
     },
@@ -621,7 +644,8 @@
               "quote": "Larger and longer trials, including comparison with existing treatments, are required"
             }
           ],
-          "note": "The first Goodwin quote holds trial dose figures (mg) and is marked hideQuote: it is kept for auditing only and must never be displayed. The page text does not show them."
+          "note": "The first Goodwin quote holds trial dose figures (mg) and is marked hideQuote: it is kept for auditing only and must never be displayed. The page text does not show them.",
+          "evidence": "observational"
         },
         {
           "id": "psi.rs2",
@@ -646,7 +670,8 @@
               "id": "davis2021",
               "quote": "The effect sizes were large at week 5"
             }
-          ]
+          ],
+          "evidence": "rct"
         },
         {
           "id": "psi.rs3",
@@ -663,7 +688,8 @@
               "id": "carhart2021",
               "quote": "Secondary outcomes generally favored psilocybin over escitalopram, but the analyses of these outcomes lacked correction for multiple comparisons."
             }
-          ]
+          ],
+          "evidence": "observational"
         },
         {
           "id": "psi.rs4",
@@ -680,7 +706,8 @@
               "id": "nichols2016",
               "quote": "Two small pilot studies of psilocybin-assisted psychotherapy also have shown positive benefit in treating both alcohol and nicotine addiction."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.rs5",
@@ -702,7 +729,8 @@
               "quote": "At the time of writing in 2024, no classical psychedelics have been approved by any regulatory mechanisms at the Member State or EU level for the medical treatment of neuropsychiatric disorders."
             }
           ],
-          "note": "Status in Dec 2026 not verified: re-check. The EUDA FAQ also reports Australia allowing psychiatrists to prescribe psilocybin for treatment-resistant depression from 1 July 2023 (not on the page)."
+          "note": "Status in Dec 2026 not verified: re-check. The EUDA FAQ also reports Australia allowing psychiatrists to prescribe psilocybin for treatment-resistant depression from 1 July 2023 (not on the page).",
+          "evidence": "expert-opinion"
         },
         {
           "id": "psi.rs6",
@@ -724,9 +752,72 @@
               "quote": "Direkt von den Patientinnen/den Patienten eingereichte Gesuche sind nicht zulässig."
             }
           ],
-          "note": "Legal wording: Solon should confirm (D2 owns the full explainer)."
+          "note": "Legal wording: Solon should confirm (D2 owns the full explainer).",
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": {
+        "en": "History of medicine",
+        "de": "Geschichte der Medizin"
+      },
+      "claims": [
+        {
+          "id": "psilocybin.hx1",
+          "text": {
+            "en": "Psilocybin has been studied most for depression. In a phase 2 trial of 233 adults with treatment-resistant depression, the highest of three amounts reduced depression scores more than the lowest by week 3, the middle amount did not, and 77% had an adverse event. The authors say larger and longer trials are needed.",
+            "de": "Psilocybin wurde am meisten bei Depression untersucht. In einer Phase-2-Studie mit 233 Erwachsenen mit therapieresistenter Depression senkte die höchste von drei Mengen die Depressionswerte nach 3 Wochen stärker als die tiefste, die mittlere nicht, und 77 % hatten eine Nebenwirkung. Die Autoren halten grössere und längere Studien für nötig."
+          },
+          "sources": [
+            {
+              "id": "goodwin2022",
+              "quote": "psilocybin at a single dose of 25 mg, but not 10 mg",
+              "hideQuote": true,
+              "hideReason": "Contains trial dose figures (mg). Never displayed; the source is shown without its quote."
+            },
+            {
+              "id": "goodwin2022",
+              "quote": "Adverse events occurred in 179 of 233 participants (77%)"
+            },
+            {
+              "id": "goodwin2022",
+              "quote": "Larger and longer trials, including comparison with existing treatments, are required"
+            }
+          ],
+          "evidence": "observational"
         }
       ]
     }
-  ]
+  ],
+  "kind": "substance",
+  "smiles": "CN(C)CCc1c[nH]c2cccc(OP(=O)(O)O)c12",
+  "summary": {
+    "text": {
+      "en": "Psilocybin is the active compound in many mushroom species (more than 50 species in the genera Psilocybe, Panaeolus and Copelandia). The body converts it into psilocin, which causes the effects. A pure synthetic form also exists.",
+      "de": "Psilocybin ist der Wirkstoff in vielen Pilzarten (über 50 Arten der Gattungen Psilocybe, Panaeolus und Copelandia). Der Körper wandelt es in Psilocin um, das die Wirkung auslöst. Daneben gibt es eine reine synthetische Form."
+    },
+    "sources": [
+      {
+        "id": "emMush",
+        "quote": "their number exceeds 50 species"
+      }
+    ],
+    "evidence": "expert-opinion"
+  },
+  "dependence": {
+    "level": "low",
+    "text": {
+      "en": "Psilocybin dependence is not known. That is not a statement that use is safe.",
+      "de": "Eine Psilocybin-Abhängigkeit ist nicht bekannt. Das heisst nicht, dass der Konsum sicher ist."
+    },
+    "sources": [
+      {
+        "id": "spPsi",
+        "quote": "Psilocybin dependence is not known."
+      }
+    ],
+    "evidence": "expert-opinion"
+  }
 }

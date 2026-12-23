@@ -20,7 +20,8 @@
     "today": "Aujourd’hui",
     "records": "Dossier",
     "ask": "Questions",
-    "care": "Trouver des soins"
+    "care": "Trouver des soins",
+    "emergency": "Urgence"
   },
   "Footer": {
     "tagline": "La santé avec l'humain dans la boucle : l'IA lit et explique, et vous met en relation avec les personnes que vous choisissez.",
@@ -83,28 +84,25 @@
       "text": "Bêta : en service, pas encore publié.",
       "link": "Ce qui fonctionne aujourd'hui"
     },
-    "can": {
-      "title": "Ce que vous pouvez faire",
-      "symptom": {
-        "title": "Dites-nous ce qui ne va pas",
-        "body": "Avec vos mots, pour une prochaine étape."
+    "how": {
+      "title": "Comment ça se passe",
+      "say": {
+        "title": "Le dire ou le coller",
+        "body": "Décrivez un symptôme, ou collez un rapport de laboratoire. Les noms sont d'abord retirés dans votre navigateur."
       },
-      "report": {
-        "title": "Lire un rapport",
-        "body": "Un rapport de laboratoire en mots simples."
+      "read": {
+        "title": "Le lire en mots simples",
+        "body": "Une IA explique chaque valeur à côté de la ligne d'où elle a été lue. Elle peut se tromper, vous pouvez vérifier."
       },
-      "measure": {
-        "title": "Noter une mesure",
-        "body": "Poids, tension, glycémie et plus."
-      },
-      "care": {
-        "title": "Trouver des soins",
-        "body": "Médecins, cliniques et pharmacies près de vous."
-      },
-      "ask": {
-        "title": "Poser une question sur votre dossier",
-        "body": "Des réponses tirées de votre dossier."
+      "choose": {
+        "title": "Choisir une personne",
+        "body": "Apportez un export anonymisé à un médecin de votre choix, ou trouvez-en un près de chez vous."
       }
+    },
+    "also": {
+      "lead": "Aussi :",
+      "card": "Carte médicale",
+      "roadmap": "Feuille de route"
     }
   },
   "Reports": {
@@ -168,7 +166,9 @@
       "server": "Un problème est survenu de notre côté. Réessayez."
     },
     "example": "Voir d’abord un exemple",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "privacyFirst": "Les noms sont retirés ici, avant tout envoi.",
+    "photoPages": "Photographier les pages"
   },
   "Report": {
     "sampleBanner": "Un exemple détaillé. Tous les détails personnels sont inventés.",
@@ -243,7 +243,14 @@
     "export": "Exporter le rapport complet",
     "saveCopy": "Enregistrer une copie dans mes rapports",
     "delete": "Supprimer",
-    "deleteConfirm": "Supprimer ce rapport de ce navigateur ? Cette action est irréversible."
+    "deleteConfirm": "Supprimer ce rapport de ce navigateur ? Cette action est irréversible.",
+    "howSoon": "Dans quel délai le faire voir",
+    "aiExplains": "L'IA explique",
+    "person": "Une personne",
+    "wantDoctor": "Un médecin doit-il le regarder ?",
+    "wantDoctorBody": "Apportez l'export anonymisé à un médecin de votre choix.",
+    "findDoctor": "Trouver un médecin près de chez vous",
+    "misread": "Une IA a lu ceci et peut mal lire un chiffre. Vérifiez chaque valeur avec sa ligne source. Information, pas un diagnostic."
   },
   "Settings": {
     "metaTitle": "Réglages",
@@ -768,7 +775,18 @@
     "profileCta": "Compléter votre profil",
     "profileOpen": "Ouvrir votre profil",
     "profileMeter": "Complétude du profil",
-    "card": "Carte médicale"
+    "card": "Carte médicale",
+    "nextKicker": "Prochaine étape",
+    "nextTitle": "Lire votre dernier rapport de laboratoire",
+    "nextBody": "Collez le texte ou photographiez les pages. Les noms sont d'abord retirés dans votre navigateur.",
+    "nextAction": "Lire un rapport",
+    "file": "Votre dossier",
+    "logOne": "Noter une mesure",
+    "cardTitle": "Carte médicale",
+    "cardBody": "Allergies, médicaments et un contact sur le téléphone, même hors ligne.",
+    "cardCta": "Créer votre carte",
+    "view": "Voir",
+    "sample": "Données d'exemple"
   },
   "Add": {
     "title": {
@@ -1104,7 +1122,10 @@
       "cta": "Voir OrangeCat"
     },
     "hintGeneric": "Vérifiez auprès de votre assurance si la visite est couverte et si un renvoi ou un appel est nécessaire au préalable.",
-    "radius": "Distance"
+    "radius": "Distance",
+    "ledeShort": "Médecins, cliniques et pharmacies près de chez vous.",
+    "within": "Dans un rayon de {km} km",
+    "places": "{count} lieux à proximité"
   },
   "Card": {
     "metaTitle": "Carte médicale",
@@ -1135,6 +1156,56 @@
     "close": "Fermer",
     "edit": "Modifier",
     "delete": "Supprimer la carte",
-    "confirmDelete": "Supprimer votre carte médicale de cet appareil ?"
+    "confirmDelete": "Supprimer votre carte médicale de cet appareil ?",
+    "lock": "Reste sur cet appareil",
+    "lede": "Montrez-la, imprimez-la, ou laissez quelqu'un la scanner. Elle n'est jamais envoyée à notre serveur.",
+    "preview": "Aperçu de votre carte",
+    "soFar": "Votre carte jusqu'ici",
+    "where": "Où elle vit",
+    "whereBody": "Dans ce navigateur seulement. Elle n'est partagée que lorsque vous la montrez ou l'imprimez, et seulement avec la personne à qui vous la montrez."
+  },
+  "Substances": {
+    "index": {
+      "title": "Substances: plain-language information",
+      "lede": "Calm, sourced information on substances, devices and methods. Health information, not a diagnosis and not medical advice.",
+      "card": "Read the page",
+      "crumb": "Substances",
+      "claims": "{count} claims",
+      "sources": "{count} sources"
+    },
+    "page": {
+      "disclaimer": "Health information, not a diagnosis and not medical advice. This is not a medical device and does not replace a doctor or pharmacist.",
+      "box144Title": "Emergency",
+      "box144Lead": "Call 144",
+      "box144Sub": "Free, every hour of every day. Call even if unsure.",
+      "poison": "145 · poisoning",
+      "listening": "143 · talk",
+      "call": "Call",
+      "sources": "Sources",
+      "showSources": "Show sources",
+      "hideSources": "Hide sources",
+      "lastChecked": "Last checked",
+      "draftNote": "Draft: not yet reviewed by a clinician.",
+      "next": "Find a doctor or pharmacist",
+      "nextKicker": "Next",
+      "nextHint": "Opens Find care. Nothing is sent from this page.",
+      "fallbackNotice": "Cette page est disponible en anglais et en allemand.",
+      "quoteHidden": "Quote not shown.",
+      "statementLink": "Copy link to this claim",
+      "showQuote": "Show the quote",
+      "deeper": "Deeper research",
+      "onThisPage": "On this page",
+      "dependence": "Dependence",
+      "evidence": {
+        "systematic-review": "Evidence: systematic review",
+        "rct": "Evidence: randomised trial",
+        "observational": "Evidence: observational study",
+        "case-report": "Evidence: case report",
+        "expert-opinion": "Evidence: expert opinion or public-health guidance",
+        "traditional-use": "Evidence: traditional use"
+      },
+      "poisonShort": "intoxication",
+      "listeningShort": "écoute"
+    }
   }
 }

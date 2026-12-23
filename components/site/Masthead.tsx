@@ -3,6 +3,7 @@ import { brand } from "@/lib/site";
 
 import { SiteMasthead } from "@bitbaum/sitekit/react";
 import { useLocale, useTranslations } from "next-intl";
+import { EmergencyBox } from "@/components/kit/EmergencyBox";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Link, usePathname } from "@/i18n/navigation";
 import { localeNames, locales } from "@/i18n/routing";
@@ -48,10 +49,22 @@ export function Masthead({ signedIn }: { signedIn: boolean }) {
           <span className="hidden rounded-control border border-border px-1.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-caps text-fg-secondary sm:inline">
             {t("beta")}
           </span>
+          <a
+            href="tel:144"
+            className="inline-flex min-h-9 items-center rounded-pill border border-status-negative/45 bg-status-negative-subtle px-2 text-sm font-bold text-status-negative no-underline sm:hidden"
+          >
+            144
+          </a>
         </span>
       }
       actions={
         <>
+          <EmergencyBox
+            variant="pill"
+            title={t("emergency")}
+            lead={t("emergency")}
+            numbers={[{ number: "144", label: t("emergency") }]}
+          />
           <Link
             href={signedIn ? ROUTES.account : ROUTES.signIn}
             aria-current={current === (signedIn ? "account" : "sign-in") ? "page" : undefined}

@@ -1,5 +1,9 @@
 # Roadmap
 
+created_date: 2026-09-10
+last_modified_date: 2026-12-23
+last_modified_summary: Recorded the design overhaul as done and item pages as waiting on a clinician read.
+
 Where Diplodoctor is going, in the order it is going there. Nothing below is
 dated on purpose, and nothing is ticked unless it is shipped and live. "Now" is
 what is shipped, "Next" is being built or planned next, "Later" is wanted but
@@ -113,6 +117,8 @@ position. A map of who is nearby, not a recommendation or a rating.
 ### A look of its own, and one place that says what it is {#look}
 
 - [x] A light, calm theme, dark on request, the whole look in one file {#theme}
+- [x] Home in three steps, one next action per page, phone tab bar {#overhaul}
+- [ ] Substance, device and method pages, after a clinician read; flag stays off {#items}
 - [x] A test that keeps any theme readable (WCAG AA) {#theme-test}
 - [x] Roadmap and changelog kept in this repository and rendered from the fleet map {#records}
 - [ ] Problem, solution, mission and vision filled in on the Loki profile

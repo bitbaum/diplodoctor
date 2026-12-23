@@ -88,6 +88,13 @@ describe("substance content", () => {
     expect(unexplained).toEqual([]);
   });
 
+  it("gives every item a kind, and every claim an evidence grade", () => {
+    expect(
+      substances.every((s) => s.kind === "substance" || s.kind === "device" || s.kind === "method"),
+    ).toBe(true);
+    expect(claims.filter((c) => !c.evidence).map((c) => c.id)).toEqual([]);
+  });
+
   it("does not point at pages that have no stable address yet", () => {
     for (const file of readdirSync(DIR)) {
       expect(readFileSync(join(DIR, file), "utf8"), file).not.toContain("nerd.orangecat.ch");
@@ -99,6 +106,7 @@ describe("the substance pages are linked from nowhere", () => {
   const own = [
     "app/[locale]/substances",
     "components/substances",
+    "components/site/AppTabBar.tsx",
     "lib/routes.ts",
     "lib/substance-pages.ts",
   ];

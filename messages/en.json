@@ -20,7 +20,8 @@
     "today": "Today",
     "records": "Records",
     "ask": "Ask",
-    "care": "Find care"
+    "care": "Find care",
+    "emergency": "Emergency"
   },
   "Footer": {
     "tagline": "Humans in the loop for health: AI reads and explains, and connects you to the people you choose.",
@@ -83,28 +84,25 @@
       "text": "Beta: running, not released.",
       "link": "What works today"
     },
-    "can": {
-      "title": "What you can do",
-      "symptom": {
-        "title": "Tell us what's wrong",
-        "body": "Say it in your own words and get a next step."
+    "how": {
+      "title": "How it goes",
+      "say": {
+        "title": "Say it or paste it",
+        "body": "Describe a symptom, or paste a lab report. Names are removed in your browser first."
       },
-      "report": {
-        "title": "Read a report",
-        "body": "A lab report in plain words."
+      "read": {
+        "title": "Read it in plain words",
+        "body": "An AI explains each value beside the line it was read from. It can misread, so you can check."
       },
-      "measure": {
-        "title": "Log a measurement",
-        "body": "Weight, blood pressure, glucose and more."
-      },
-      "care": {
-        "title": "Find care",
-        "body": "Doctors, clinics and pharmacies near you."
-      },
-      "ask": {
-        "title": "Ask about your file",
-        "body": "Answers from what you saved."
+      "choose": {
+        "title": "Choose a person",
+        "body": "Take an anonymised export to a doctor you choose, or find one near you."
       }
+    },
+    "also": {
+      "lead": "Also:",
+      "card": "Medical card",
+      "roadmap": "Roadmap"
     }
   },
   "Reports": {
@@ -168,7 +166,9 @@
       "server": "Something went wrong on our side. Try again."
     },
     "example": "See an example first",
-    "retry": "Retry"
+    "retry": "Retry",
+    "privacyFirst": "Names are removed here, before anything is sent.",
+    "photoPages": "Photograph its pages"
   },
   "Report": {
     "sampleBanner": "A worked example. Every personal detail is invented.",
@@ -243,7 +243,14 @@
     "export": "Export the full report",
     "saveCopy": "Save a copy to my reports",
     "delete": "Delete",
-    "deleteConfirm": "Delete this report from this browser? This cannot be undone."
+    "deleteConfirm": "Delete this report from this browser? This cannot be undone.",
+    "howSoon": "How soon to have it looked at",
+    "aiExplains": "AI explains",
+    "person": "A person",
+    "wantDoctor": "Want a doctor to look at it?",
+    "wantDoctorBody": "Take the anonymised export to a doctor you choose.",
+    "findDoctor": "Find a doctor near you",
+    "misread": "An AI read this and can misread a number. Check each value against its source line. Information, not a diagnosis."
   },
   "Settings": {
     "metaTitle": "Settings",
@@ -768,7 +775,18 @@
     "profileCta": "Complete your profile",
     "profileOpen": "Open your profile",
     "profileMeter": "Profile completeness",
-    "card": "Medical card"
+    "card": "Medical card",
+    "nextKicker": "Next step",
+    "nextTitle": "Read your latest lab report",
+    "nextBody": "Paste the text or photograph its pages. Names are removed in your browser first.",
+    "nextAction": "Read a report",
+    "file": "Your file",
+    "logOne": "Log a measurement",
+    "cardTitle": "Medical card",
+    "cardBody": "Allergies, medicines and a contact on your phone, even offline.",
+    "cardCta": "Make your card",
+    "view": "View",
+    "sample": "Sample data"
   },
   "Add": {
     "title": {
@@ -1104,7 +1122,10 @@
       "cta": "Browse OrangeCat"
     },
     "hintGeneric": "Check with your insurer whether a visit is covered, and whether you need a referral or a call first.",
-    "radius": "Distance"
+    "radius": "Distance",
+    "ledeShort": "Doctors, clinics and pharmacies near you.",
+    "within": "Within {km} km",
+    "places": "{count} places nearby"
   },
   "Card": {
     "metaTitle": "Medical card",
@@ -1135,6 +1156,56 @@
     "close": "Close",
     "edit": "Edit",
     "delete": "Delete card",
-    "confirmDelete": "Delete your medical card from this device?"
+    "confirmDelete": "Delete your medical card from this device?",
+    "lock": "Stays on this device",
+    "lede": "Show it, print it, or let someone scan it. It is never sent to our server.",
+    "preview": "Preview your card",
+    "soFar": "Your card so far",
+    "where": "Where it lives",
+    "whereBody": "In this browser only. It is shared only when you show or print it, and only with the person you show it to."
+  },
+  "Substances": {
+    "index": {
+      "title": "Substances: plain-language information",
+      "lede": "Calm, sourced information on substances, devices and methods. Health information, not a diagnosis and not medical advice.",
+      "card": "Read the page",
+      "crumb": "Substances",
+      "claims": "{count} claims",
+      "sources": "{count} sources"
+    },
+    "page": {
+      "disclaimer": "Health information, not a diagnosis and not medical advice. This is not a medical device and does not replace a doctor or pharmacist.",
+      "box144Title": "Emergency",
+      "box144Lead": "Call 144",
+      "box144Sub": "Free, every hour of every day. Call even if unsure.",
+      "poison": "145 · poisoning",
+      "listening": "143 · talk",
+      "call": "Call",
+      "sources": "Sources",
+      "showSources": "Show sources",
+      "hideSources": "Hide sources",
+      "lastChecked": "Last checked",
+      "draftNote": "Draft: not yet reviewed by a clinician.",
+      "next": "Find a doctor or pharmacist",
+      "nextKicker": "Next",
+      "nextHint": "Opens Find care. Nothing is sent from this page.",
+      "fallbackNotice": "This page is available in English and German.",
+      "quoteHidden": "Quote not shown.",
+      "statementLink": "Copy link to this claim",
+      "showQuote": "Show the quote",
+      "deeper": "Deeper research",
+      "onThisPage": "On this page",
+      "dependence": "Dependence",
+      "evidence": {
+        "systematic-review": "Evidence: systematic review",
+        "rct": "Evidence: randomised trial",
+        "observational": "Evidence: observational study",
+        "case-report": "Evidence: case report",
+        "expert-opinion": "Evidence: expert opinion or public-health guidance",
+        "traditional-use": "Evidence: traditional use"
+      },
+      "poisonShort": "poisoning",
+      "listeningShort": "talk"
+    }
   }
 }

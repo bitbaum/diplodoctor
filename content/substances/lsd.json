@@ -29,7 +29,8 @@
               "id": "holze2021",
               "quote": "The full psychedelic effects of LSD are primarily mediated by serotonin 5-HT2A receptor activation."
             }
-          ]
+          ],
+          "evidence": "observational"
         },
         {
           "id": "lsd.ov2",
@@ -42,7 +43,8 @@
               "id": "infodrog",
               "quote": "Psychedelika unterliegen dem BetmG."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         }
       ]
     },
@@ -68,7 +70,8 @@
               "id": "emLSD",
               "quote": "The perception of time may appear to slow down."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.ef2",
@@ -85,7 +88,8 @@
               "id": "emLSD",
               "quote": "Cross-sensory perception (synaesthesia)"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.ef3",
@@ -106,7 +110,8 @@
               "id": "holze2021",
               "quote": "LSD moderately increased blood pressure and heart rate."
             }
-          ]
+          ],
+          "evidence": "observational"
         }
       ]
     },
@@ -140,7 +145,8 @@
               "id": "emLSD",
               "quote": "the effects become apparent within about 30 minutes and may continue for 8 to 12 hours or more"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.du2",
@@ -157,7 +163,8 @@
               "id": "holze2022",
               "quote": "LSD at both doses had clearly longer effect durations than psilocybin."
             }
-          ]
+          ],
+          "evidence": "observational"
         }
       ]
     },
@@ -183,7 +190,8 @@
               "id": "spLSD",
               "quote": "loss of orientation, panic, paranoia"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.rk2",
@@ -200,7 +208,8 @@
               "id": "emLSD",
               "quote": "occasionally hallucinations last up to 48 hours and psychotic states for 3–4 days"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.rk3",
@@ -217,7 +226,8 @@
               "id": "emLSD",
               "quote": "Serious side effects often attributed to LSD such as irrational acts leading to suicide or accidental deaths, are extremely rare."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.rk4",
@@ -242,7 +252,8 @@
               "id": "infodrog",
               "quote": "Es ist unklar, ob bereits ab der ersten Einnahme und auch bei einer kleinen Dosis latente psychische Störungen ausgelöst werden können"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.rk5",
@@ -263,7 +274,8 @@
               "id": "martinotti2018",
               "quote": "is a rare, and therefore, poorly understood condition linked to hallucinogenic drugs consumption"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.rk6",
@@ -284,7 +296,8 @@
               "id": "emLSD",
               "quote": "Like other hallucinogens, dependence does not occur."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.rk8",
@@ -318,7 +331,8 @@
               "quote": "Persons with schizophrenia are excluded from psychedelic-assisted therapy due to concerns about the risk of triggering or worsening psychosis."
             }
           ],
-          "note": "Covers LSD, psilocybin, mescaline, DMT and MDMA together, not LSD alone."
+          "note": "Covers LSD, psilocybin, mescaline, DMT and MDMA together, not LSD alone.",
+          "evidence": "systematic-review"
         },
         {
           "id": "lsd.rk7",
@@ -340,7 +354,8 @@
               "quote": "21,967 respondents (13.4% weighted) reported lifetime psychedelic use"
             }
           ],
-          "note": "Survey limits are our reading of the abstract wording (self-reported use; association, not cause). Nerd's N2 brief says read the results section of Krebs 2013 before quoting an association: only the abstract was opened here."
+          "note": "Survey limits are our reading of the abstract wording (self-reported use; association, not cause). Nerd's N2 brief says read the results section of Krebs 2013 before quoting an association: only the abstract was opened here.",
+          "evidence": "observational"
         },
         {
           "id": "lsd.rk9",
@@ -357,7 +372,8 @@
               "id": "spEmergency",
               "quote": "can be observed especially with a combined use of serotonergic drugs with MAO in"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         }
       ]
     },
@@ -383,7 +399,8 @@
               "id": "johnson2008",
               "quote": "We also exclude those with a first or second-degree relative with these disorders."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.nf2",
@@ -400,7 +417,8 @@
               "id": "infodrog",
               "quote": "Deshalb wird vom Konsum psychedelischer Substanzen während einer Schwangerschaft abgeraten."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.nf3",
@@ -422,7 +440,8 @@
               "quote": "Although further research is needed, we provisionally conclude that psychedelic use may pose a significant seizure risk for patients on lithium."
             }
           ],
-          "note": "Reports cover classic psychedelics (LSD or psilocybin) from Erowid, Shroomery and Reddit; self-reports, not a trial."
+          "note": "Reports cover classic psychedelics (LSD or psilocybin) from Erowid, Shroomery and Reddit; self-reports, not a trial.",
+          "evidence": "observational"
         },
         {
           "id": "lsd.nf4",
@@ -464,7 +483,8 @@
               "quote": "Chronic administration of serotonin reuptake inhibitors (Stolz et al., 1983; Strassman, 1992; Bonson et al., 1996) and monoamine oxidase inhibitors (Bonson and Murphy, 1996) have been shown to decrease sensitivity to hallucinogens"
             }
           ],
-          "note": "Johnson 2008 attributes these findings to earlier studies (Bonson and Murphy 1996, Fiorella 1996, Vollenweider 1998); those originals were not opened. Bonson 1996 abstract was."
+          "note": "Johnson 2008 attributes these findings to earlier studies (Bonson and Murphy 1996, Fiorella 1996, Vollenweider 1998); those originals were not opened. Bonson 1996 abstract was.",
+          "evidence": "observational"
         },
         {
           "id": "lsd.nf6",
@@ -494,7 +514,8 @@
               "quote": "can be observed especially with a combined use of serotonergic drugs with MAO inhibitors"
             }
           ],
-          "note": "The English saferparty page says 'bathroom trips', apparently a translation error; the page says 'bad trips'. Johnson 2008 statements on lithium and tricyclics remain second-hand (flag 7)."
+          "note": "The English saferparty page says 'bathroom trips', apparently a translation error; the page says 'bad trips'. Johnson 2008 statements on lithium and tricyclics remain second-hand (flag 7).",
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.nf5",
@@ -511,7 +532,8 @@
               "id": "johnson2008",
               "quote": "We also advise investigators to include questions concerning over-the-counter dietary supplements in addition to prescription medications"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.nf7",
@@ -536,7 +558,8 @@
               "id": "adfLSD",
               "quote": "At the moment, the best advice is to avoid using LSD if you are pregnant, trying to become pregnant, or breastfeeding."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.nf8",
@@ -573,7 +596,8 @@
               "id": "sgpp2024",
               "quote": "Gefässerkrankungen"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         }
       ]
     },
@@ -599,7 +623,8 @@
               "id": "emLSD",
               "quote": "The duration and intensity of effects are dose-dependant."
             }
-          ]
+          ],
+          "evidence": "observational"
         },
         {
           "id": "lsd.ds2",
@@ -624,7 +649,8 @@
               "id": "johnson2008",
               "quote": "Persisting adverse reactions are rare when research is conducted along these guidelines."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.ds3",
@@ -650,7 +676,8 @@
               "quote": "sind nicht repräsentativ für den gesamten"
             }
           ],
-          "note": "Factor computed by us from the report's range (3.8 to 316.3 micrograms per piece; 316.3/3.8 = 83). The figures are deliberately not shown on the page."
+          "note": "Factor computed by us from the report's range (3.8 to 316.3 micrograms per piece; 316.3/3.8 = 83). The figures are deliberately not shown on the page.",
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.ds4",
@@ -683,7 +710,8 @@
               "id": "poklis2015",
               "quote": "These drugs have been the cause of severe intoxications and even deaths."
             }
-          ]
+          ],
+          "evidence": "observational"
         },
         {
           "id": "lsd.ds5",
@@ -696,7 +724,8 @@
               "id": "infodrog",
               "quote": "kann die Wirkungen der Substanzen mit unabsehbaren Folgen verstärken, abschwächen oder verändern"
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         }
       ]
     },
@@ -730,7 +759,8 @@
               "id": "infodrog",
               "quote": "Dies führte zum Ende der medizinischen LSD-Forschung bis in die 1990er-Jahre."
             }
-          ]
+          ],
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.rs2",
@@ -756,7 +786,8 @@
               "quote": "suggesting that larger controlled studies are warranted"
             }
           ],
-          "note": "Authors are affiliated with Solothurn and Bern, Switzerland (author block). n=12, partly open-label crossover."
+          "note": "Authors are affiliated with Solothurn and Bern, Switzerland (author block). n=12, partly open-label crossover.",
+          "evidence": "rct"
         },
         {
           "id": "lsd.rs3",
@@ -778,7 +809,8 @@
               "quote": "At the time of writing in 2024, no classical psychedelics have been approved by any regulatory mechanisms at the Member State or EU level for the medical treatment of neuropsychiatric disorders."
             }
           ],
-          "note": "EUDA page last updated 30 July 2024. Status in Dec 2026 is not verified: re-check before publishing."
+          "note": "EUDA page last updated 30 July 2024. Status in Dec 2026 is not verified: re-check before publishing.",
+          "evidence": "expert-opinion"
         },
         {
           "id": "lsd.rs4",
@@ -800,9 +832,66 @@
               "quote": "Direkt von den Patientinnen/den Patienten eingereichte Gesuche sind nicht zulässig."
             }
           ],
-          "note": "Legal wording: Solon should confirm (D2 owns the full explainer)."
+          "note": "Legal wording: Solon should confirm (D2 owns the full explainer).",
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": {
+        "en": "History of medicine",
+        "de": "Geschichte der Medizin"
+      },
+      "claims": [
+        {
+          "id": "lsd.hx1",
+          "text": {
+            "en": "LSD was used in psychotherapy until the 1960s. After it was placed under international control in 1971, medical research largely stopped until the 1990s, when interest returned.",
+            "de": "LSD wurde bis in die 1960er-Jahre in der Psychotherapie eingesetzt. Nach der internationalen Unterstellung 1971 kam die medizinische Forschung bis in die 1990er-Jahre weitgehend zum Erliegen, dann kehrte das Interesse zurück."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "LSD wurde bis in die 1960er-Jahre in der Therapie eingesetzt."
+            },
+            {
+              "id": "infodrog",
+              "quote": "Dies führte zum Ende der medizinischen LSD-Forschung bis in die 1990er-Jahre."
+            }
+          ],
+          "evidence": "expert-opinion"
         }
       ]
     }
-  ]
+  ],
+  "kind": "substance",
+  "smiles": "CCN(CC)C(=O)[C@H]1CN([C@@H]2Cc3c[nH]c4cccc(c34)C2=C1)C",
+  "summary": {
+    "text": {
+      "en": "LSD (lysergic acid diethylamide) is a synthetic psychedelic. It works mainly on the brain's serotonin system.",
+      "de": "LSD (Lysergsäurediethylamid) ist ein synthetisches Psychedelikum. Es wirkt vor allem auf das Serotoninsystem des Gehirns."
+    },
+    "sources": [
+      {
+        "id": "spLSD",
+        "quote": "LSD (lysergic acid diethylamide) is a hallucinogenic substance that is chemically synthesized."
+      }
+    ],
+    "evidence": "expert-opinion"
+  },
+  "dependence": {
+    "level": "low",
+    "text": {
+      "en": "Published sources describe little or no typical dependence for this substance. That is not a statement that use is safe.",
+      "de": "Publizierte Quellen beschreiben geringe oder keine typische Abhängigkeit von dieser Substanz. Das heisst nicht, dass der Konsum sicher ist."
+    },
+    "sources": [
+      {
+        "id": "emLSD",
+        "quote": "Like other hallucinogens, dependence does not occur."
+      }
+    ],
+    "evidence": "expert-opinion"
+  }
 }

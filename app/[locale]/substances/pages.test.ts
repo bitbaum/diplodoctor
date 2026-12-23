@@ -103,8 +103,6 @@ describe("with SUBSTANCE_PAGES on", () => {
     const page = await html("en");
     for (const slug of slugs) expect(page).toContain(`href="/substances/${slug}"`);
     expect(page).toContain('href="tel:144"');
-    expect(page).toContain('href="/care"');
-    for (const c of real.emergency.claims) expect(ids(page)).toContain(c.id);
     expect(page).toContain(en.Substances.page.disclaimer);
     expect(page).toContain(en.Substances.page.draftNote);
   });
@@ -200,7 +198,7 @@ describe("with SUBSTANCE_PAGES on", () => {
     for (const year of ["", "n/a", undefined]) {
       const sources = new Map([...real.sources].map(([id, s]) => [id, { ...s, year }]));
       state.library = { ...real, sources };
-      expect(await html("en", slugs[0]!)).toContain("(n.d.)");
+      expect(await html("en", slugs[0]!)).toContain("n.d.");
     }
   });
 

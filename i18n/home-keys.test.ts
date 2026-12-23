@@ -56,9 +56,8 @@ describe.each(PAGES)("%s", (page) => {
   it("finds the messages it uses", () => {
     expect(namespace).toBe("Home");
     expect(keys.length).toBeGreaterThan(10);
-    // The two that once showed as raw keys.
-    expect(keys).toContain("can.ask.title");
-    expect(keys).toContain("can.ask.body");
+    expect(keys).toContain("how.say.title");
+    expect(keys).toContain("how.choose.body");
   });
 
   // A template is expanded over every filler, and some fillers belong to the
@@ -71,12 +70,12 @@ describe.each(PAGES)("%s", (page) => {
   });
 });
 
-/** `can.redact.title` is not a key: "redact" belongs to the privacy list, "report" to the can list. */
+/** Fillers from one list must not be treated as keys of another. */
 function isForeignFill(key: string): boolean {
   const [group, item] = key.split(".");
   const privacy = ["redact", "browser", "model"];
-  const can = ["report", "measure", "care", "ask"];
+  const how = ["say", "read", "choose"];
   return (
-    (group === "can" && privacy.includes(item!)) || (group === "privacy" && can.includes(item!))
+    (group === "how" && privacy.includes(item!)) || (group === "privacy" && how.includes(item!))
   );
 }

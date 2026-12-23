@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PageLayout } from "@/components/site/PageLayout";
-import { Claims } from "@/components/substances/Claims";
-import { claimLabels, emergencyLabels } from "@/components/substances/labels";
-import { EmergencyBox, NextStep } from "@/components/substances/Parts";
-import { link } from "@/components/ui";
-import { contentLang, loadSubstances } from "@/content/substances/types";
+import { ClaimWithSource } from "@/components/kit/ClaimWithSource";
+import { CollapsibleSection } from "@/components/kit/CollapsibleSection";
+import { EmergencyBox } from "@/components/kit/EmergencyBox";
+import { MoleculeConstellation } from "@/components/kit/MoleculeConstellation";
+import { btnPrimary } from "@/components/ui";
+import { contentLang, loadSubstances, type Claim, type Source } from "@/content/substances/types";
+import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
+import { ROUTES } from "@/lib/routes";
 import { substancePagesOn } from "@/lib/substance-pages";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
-// The flag is read per request: a build must never bake either answer in.
 export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
@@ -27,6 +28,31 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return { title: substance?.name[contentLang(toLocale(locale))], robots };
 }
 
+function hostOf(url: string): string {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+}
+
+function claimSources(claim: Claim, sources: Map<string, Source>) {
+  return claim.sources.map((c) => {
+    const src = sources.get(c.id);
+    return {
+      id: c.id,
+      label: src?.label ?? c.id,
+      year: src?.year,
+      url: src?.url,
+      quote: c.quote,
+      hideQuote: c.hideQuote,
+      kind: src?.kind,
+      opened: src?.opened,
+      host: src?.url ? hostOf(src.url) : undefined,
+    };
+  });
+}
+
 export default async function SubstancePage({ params }: Params) {
   if (!substancePagesOn()) notFound();
   const { locale: segment, slug } = await params;
@@ -38,72 +64,156 @@ export default async function SubstancePage({ params }: Params) {
 
   const t = await getTranslations("Substances");
   const lang = contentLang(locale);
-  const labels = claimLabels(t);
   const checked = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
     new Date(substance.lastChecked),
   );
-  const deeper = substance.deeperResearch;
+  const ownClaims = substance.sections.reduce((n, s) => n + (s.claims?.length ?? 0), 0);
 
   return (
-    <PageLayout title={substance.name[lang]}>
-      {locale !== lang && <p className="mb-6 text-fg-secondary">{t("page.fallbackNotice")}</p>}
-      <EmergencyBox
-        emergency={emergency}
-        sources={sources}
-        lang={lang}
-        labels={emergencyLabels(t)}
-        claimLabels={labels}
-      />
-      <p className="mt-6 max-w-prose text-fg-secondary">{t("page.disclaimer")}</p>
-      <p className="mt-2 text-sm text-fg-secondary">
-        {substance.reviewStatus === "draft" && <span>{t("page.draftNote")} </span>}
-        <span>
-          {t("page.lastChecked")}: <time dateTime={substance.lastChecked}>{checked}</time>
-        </span>
-      </p>
-
-      {/* Open from the start, so sources are in plain sight and a link to one
-          statement lands on it in every browser, with no script. */}
-      {substance.sections
-        .filter((section) => !section.sharedFile)
-        .map((section) => {
-          const title = (
-            <h2 lang={lang} className="inline text-2xl font-semibold text-fg-primary">
-              {section.title[lang]}
-            </h2>
-          );
-          const body = (
-            <div className="mt-6">
-              <Claims claims={section.claims ?? []} sources={sources} lang={lang} labels={labels} />
-            </div>
-          );
-          // Who should not take it never folds away.
-          return section.id === "notFor" ? (
-            <section key={section.id} className="mt-10 border-t border-border-strong pt-4">
-              {title}
-              {body}
-            </section>
-          ) : (
-            <details key={section.id} open className="mt-10 border-t border-border pt-4">
-              <summary className="min-h-11 cursor-pointer">{title}</summary>
-              {body}
-            </details>
-          );
-        })}
-
-      {deeper && (
-        <p className="mt-10">
-          <a
-            href={deeper.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${link} inline-flex min-h-11 items-center`}
-          >
-            {deeper.label || t("page.deeper")}
-          </a>
-        </p>
+    <main className="section-shell relative py-7">
+      {substance.smiles && (
+        <MoleculeConstellation
+          smiles={substance.smiles}
+          className="pointer-events-none absolute right-8 top-0 hidden text-fg-primary lg:block"
+          width={360}
+          height={280}
+        />
       )}
-      <NextStep label={t("page.next")} />
-    </PageLayout>
+      <p className="text-sm text-fg-tertiary">
+        <Link href={ROUTES.substances} className="text-link">
+          {t("index.crumb")}
+        </Link>
+        {" / "}
+        {substance.name[lang]}
+      </p>
+      <div className="mt-3 max-w-2xl">
+        <h1 className="headline text-5xl sm:text-6xl">{substance.name[lang]}</h1>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {substance.reviewStatus === "draft" && (
+            <span className="rounded-pill border border-status-warning/40 bg-status-warning-subtle px-2.5 py-0.5 text-xs font-semibold text-status-warning">
+              {t("page.draftNote")}
+            </span>
+          )}
+          <span className="rounded-pill border border-border px-2.5 py-0.5 text-xs">
+            {t("page.lastChecked")} {checked}
+          </span>
+          <span className="rounded-pill border border-border px-2.5 py-0.5 text-xs">
+            {t("index.claims", { count: ownClaims })}
+          </span>
+        </div>
+        {locale !== lang && <p className="mt-3 text-fg-secondary">{t("page.fallbackNotice")}</p>}
+        <p className="mt-3 max-w-lede text-sm text-fg-secondary">{t("page.disclaimer")}</p>
+        {substance.summary && (
+          <p className="mt-3 max-w-lede text-fg-primary">{substance.summary.text[lang]}</p>
+        )}
+        {substance.dependence && (
+          <p className="mt-2 text-sm text-fg-secondary">
+            {t("page.dependence")}: {substance.dependence.level}. {substance.dependence.text[lang]}
+          </p>
+        )}
+      </div>
+
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div>
+          {substance.sections.map((section) => {
+            const claims =
+              section.sharedFile === "call-144.json" ? emergency.claims : (section.claims ?? []);
+            if (claims.length === 0) return null;
+            const open =
+              section.id === "overview" || section.id === "notFor" || section.id === "risks";
+            return (
+              <CollapsibleSection
+                key={section.id}
+                id={section.id}
+                title={section.title[lang]}
+                count={t("index.claims", { count: claims.length })}
+                defaultOpen={open}
+              >
+                {claims.map((claim) => (
+                  <ClaimWithSource
+                    key={claim.id}
+                    id={claim.id}
+                    text={claim.text[lang]}
+                    sources={claimSources(claim, sources)}
+                    sourcesLabel={t("page.sources")}
+                    showLabel={t("page.showSources")}
+                    hideLabel={t("page.quoteHidden")}
+                    copyLabel={t("page.statementLink")}
+                    extra={
+                      claim.evidence ? (
+                        <p className="mt-1 text-xs text-fg-tertiary">
+                          {t(`page.evidence.${claim.evidence}`)}
+                        </p>
+                      ) : null
+                    }
+                  />
+                ))}
+              </CollapsibleSection>
+            );
+          })}
+
+          {substance.deeperResearch && (
+            <p className="mt-8">
+              <a
+                href={substance.deeperResearch.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link inline-flex min-h-11 items-center"
+              >
+                {substance.deeperResearch.label || t("page.deeper")}
+              </a>
+            </p>
+          )}
+
+          <div className="mt-9 flex flex-col items-start gap-2">
+            <div className="kicker">{t("page.nextKicker")}</div>
+            <Link href={ROUTES.care} className={`${btnPrimary} w-full max-w-md`}>
+              {t("page.next")}
+            </Link>
+            <p className="max-w-md text-xs text-fg-tertiary">{t("page.nextHint")}</p>
+          </div>
+        </div>
+        <aside className="hidden lg:sticky lg:top-6 lg:block">
+          <EmergencyBox
+            title={t("page.box144Title")}
+            lead={t("page.box144Lead")}
+            sub={t("page.box144Sub")}
+            numbers={[
+              { number: "144", label: t("page.box144Lead") },
+              { number: "145", label: t("page.poisonShort") },
+              { number: "143", label: t("page.listeningShort") },
+            ]}
+          />
+          <nav className="mt-5" aria-label={t("page.onThisPage")}>
+            <div className="kicker mb-1.5">{t("page.onThisPage")}</div>
+            {substance.sections.map((section) => {
+              const n =
+                section.sharedFile === "call-144.json"
+                  ? emergency.claims.length
+                  : (section.claims?.length ?? 0);
+              return (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  className="flex justify-between gap-3 border-b border-border-subtle py-1.5 text-sm text-fg-secondary no-underline"
+                >
+                  <span>{section.title[lang]}</span>
+                  <b className="font-mono text-xs font-normal text-fg-muted">{n}</b>
+                </a>
+              );
+            })}
+          </nav>
+        </aside>
+      </div>
+      <div className="fixed inset-x-0 bottom-0 z-20 lg:hidden">
+        <EmergencyBox
+          variant="bar"
+          title={t("page.box144Title")}
+          lead={t("page.box144Lead")}
+          sub={`${t("page.poison")} · ${t("page.listening")}`}
+          numbers={[{ number: "144", label: t("page.call") }]}
+        />
+      </div>
+    </main>
   );
 }

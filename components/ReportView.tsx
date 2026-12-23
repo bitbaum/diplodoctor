@@ -4,10 +4,17 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { analyteLabel, formatValue } from "@/lib/format";
-import { formatDate, type Flag, type ReportFile, type ReportResult } from "@/lib/report";
+import {
+  formatDate,
+  parseNumber,
+  type Flag,
+  type ReportFile,
+  type ReportResult,
+} from "@/lib/report";
 import { anonymisedReport } from "@/lib/report-export";
 import { previousValue } from "@/lib/report-trends";
 import { ROUTES } from "@/lib/routes";
+import { parsePrintedRange, RangeBar } from "@/components/kit/RangeBar";
 import { btnPrimary, btnQuiet, card, eyebrow } from "./ui";
 
 interface Props {
@@ -91,27 +98,34 @@ function ResultRow({
   const locale = useLocale();
   const style = FLAG_STYLE[result.flag];
   const label = analyteLabel(result.name, result.analyte);
+  const numeric = parseNumber(result.value);
+  const bounds = parsePrintedRange(result.range);
   return (
-    <li className="py-4">
-      <div className="grid gap-x-6 gap-y-1 sm:grid-cols-[1fr_11rem_9rem] sm:items-baseline">
+    <li className="py-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <span className="font-semibold text-fg-primary">{label.name}</span>
           {label.alt && <span className="ml-2 text-sm text-fg-secondary">{label.alt}</span>}
         </div>
-        <div className={`tabular font-mono text-lg ${style.text}`}>
-          <span aria-hidden="true" className="mr-1.5">
+        <span className={`text-xs font-bold uppercase tracking-caps ${style.text}`}>
+          <span aria-hidden="true" className="mr-1">
             {style.mark}
           </span>
-          {formatValue(result.value, locale)}
-          {result.unit && <span className="ml-1 text-sm text-fg-secondary">{result.unit}</span>}
-          <span className="ml-2 font-sans text-xs font-bold uppercase tracking-caps">
-            {t(`flag.${result.flag}`)}
-          </span>
-        </div>
-        <div className="text-sm text-fg-secondary">
-          {result.range ? t("range", { range: result.range }) : t("noRange")}
-        </div>
+          {t(`flag.${result.flag}`)}
+        </span>
       </div>
+      <div className="mt-1 flex flex-wrap items-baseline gap-2">
+        <span className={`headline text-4xl ${style.text}`}>
+          {formatValue(result.value, locale)}
+        </span>
+        {result.unit && <span className="text-fg-secondary">{result.unit}</span>}
+        <span className="ml-auto text-sm text-fg-tertiary">
+          {result.range ? t("range", { range: result.range }) : t("noRange")}
+        </span>
+      </div>
+      {numeric !== null && (bounds.low !== undefined || bounds.high !== undefined) && (
+        <RangeBar value={numeric} low={bounds.low} high={bounds.high} flag={result.flag} />
+      )}
       {previous && (
         <p className="mt-1 text-sm text-fg-secondary">
           {t("before", {
@@ -130,7 +144,12 @@ function ResultRow({
         </p>
       )}
       {result.note && (
-        <p className="mt-2 max-w-prose text-sm leading-relaxed text-fg-secondary">{result.note}</p>
+        <p className="mt-3 max-w-copy leading-relaxed">
+          <span className="mr-1.5 inline-flex rounded-pill bg-accent-muted px-2 py-0.5 text-xs font-semibold text-accent-text">
+            {t("aiExplains")}
+          </span>
+          {result.note}
+        </p>
       )}
       {result.quote ? (
         <details className="mt-1 text-sm" open={showSource}>
@@ -203,18 +222,28 @@ export function ReportView({ data, others = [], onChange, onDelete, onSaveCopy }
         {analysed && (
           <aside
             aria-labelledby="attention"
-            className={`rounded-control border-2 px-5 py-4 ${ATTENTION_BORDER[data.attention]}`}
+            className={`rounded-surface border px-5 py-4 ${ATTENTION_BORDER[data.attention]}`}
           >
-            <p className={eyebrow}>{t("attentionEyebrow")}</p>
-            <h2 id="attention" className="mt-1.5 text-xl font-semibold tracking-tight">
+            <p className={eyebrow}>{t("howSoon")}</p>
+            <div className="mt-3 flex overflow-hidden rounded-control border border-border text-center text-sm">
+              {(["routine", "soon", "urgent"] as const).map((level) => (
+                <span
+                  key={level}
+                  className={`flex-1 px-2 py-2.5 ${
+                    data.attention === level
+                      ? "bg-status-warning-subtle font-bold text-status-warning"
+                      : "bg-surface-page text-fg-tertiary"
+                  }`}
+                >
+                  {t(`attention.${level}.title`)}
+                </span>
+              ))}
+            </div>
+            <h2 id="attention" className="sr-only">
               {t(`attention.${data.attention}.title`)}
             </h2>
-            {/* The report's own reason when there is one; the general sentence only as its fallback. */}
             <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
               {data.attentionReason ?? t(`attention.${data.attention}.body`)}
-            </p>
-            <p className="mt-3 border-t border-border-subtle pt-3 text-xs leading-relaxed text-fg-secondary">
-              {t("emergency")}
             </p>
           </aside>
         )}
@@ -387,17 +416,18 @@ export function ReportView({ data, others = [], onChange, onDelete, onSaveCopy }
       )}
 
       {analysed && (
-        <section aria-labelledby="who" className={`${card} sm:p-8`}>
-          <p className={eyebrow}>{t("whoEyebrow")}</p>
-          <h2 id="who" className="mt-2 text-2xl font-semibold tracking-tight">
-            {t("whoTitle")}
+        <section aria-labelledby="who" className="card-soft">
+          <p className={eyebrow}>{t("person")}</p>
+          <h2 id="who" className="headline mt-2 text-xl">
+            {t("wantDoctor")}
           </h2>
-          <p className="mt-2 max-w-prose leading-relaxed text-fg-secondary">{t("whoBody")}</p>
+          <p className="mt-2 text-sm text-fg-tertiary">{t("wantDoctorBody")}</p>
           <p className="mt-4">
-            <Link href={ROUTES.care} className={btnPrimary}>
-              {t("findClinician")}
+            <Link href={ROUTES.care} className={`${btnPrimary} w-full`}>
+              {t("findDoctor")}
             </Link>
           </p>
+          <p className="mt-3 text-xs text-fg-tertiary">{t("misread")}</p>
         </section>
       )}
 
