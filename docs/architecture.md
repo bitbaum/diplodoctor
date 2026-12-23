@@ -2,7 +2,7 @@
 
 created_date: 2026-12-23
 last_modified_date: 2026-12-23
-last_modified_summary: Noted that a red production audit blocks Deploy.
+last_modified_summary: Noted that a skip token in a squash message stops Deploy.
 
 Diplodoctor is one Next.js app. Health data stays in the browser unless a
 signed-in person turns on the sealed account copy. The medical card never
@@ -38,3 +38,9 @@ Work lands on `next`. A pull request into `main` runs CI (`verify` and
 A green `main` deploys through `.github/workflows/deploy.yml` to the box
 (`diplodoctor-app.service`). Overrides for advisories that still fail that
 audit live in `pnpm-workspace.yaml`.
+
+GitHub skips every `push` workflow when the commit message contains a skip
+token (`[skip ci]`, `[ci skip]`, `[no ci]`, `[skip actions]`, `[actions skip]`;
+[GitHub Docs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs)).
+A squash that copies an older commit message with one of those tokens never
+starts Deploy. Use the pull request title as the squash message.

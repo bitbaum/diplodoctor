@@ -3,6 +3,10 @@ name: Deploy
 # Push to main → deploy to bitbaum. All logic lives in one place:
 # bitbaum/loki/.github/workflows/selfhost-deploy.yml
 #
+# GitHub skips this workflow when the pushed commit message contains a skip
+# token such as the one listed in docs/architecture.md. A squash that copies
+# an older "[skip ci]" line never deploys.
+#
 # THIS IS THE ONLY FILE IN THIS REPOSITORY THAT KNOWS ABOUT OUR INFRASTRUCTURE.
 # Delete it and this becomes an ordinary Next app the owner can host anywhere —
 # which is what makes handover a transfer rather than a migration.
