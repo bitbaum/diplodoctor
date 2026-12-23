@@ -1,3 +1,4 @@
+import { brand } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
 /**
@@ -8,10 +9,9 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Diplodoctor — understand your medical reports",
-    short_name: "Diplodoctor",
-    description:
-      "Diplodoctor reads a lab report with you: every value, which ones are outside their range, and what to ask.",
+    name: `${brand.name} — understand your medical reports`,
+    short_name: brand.name,
+    description: `${brand.name} reads a lab report with you: every value, which ones are outside their range, and what to ask.`,
     start_url: "/",
     scope: "/",
     display: "standalone",
