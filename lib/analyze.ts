@@ -166,7 +166,12 @@ export function buildMessages(request: AnalyzeRequest): ChatMessage[] {
 
 /** Whether this deployment can analyse anything without the reader's own key. */
 export function freeLinks(env: Env): Link[] {
-  return chainFrom(env.DIPLODOCTOR_MODEL, usableChain(freeChain(ENV_PREFIX), env));
+  const chain = usableChain(freeChain(ENV_PREFIX), env);
+  // chainFrom tries an id the chain does not list against the first keyed
+  // vendor. On the shared free path that would call a paid model, so only an
+  // id already in this deployment's free chain may start it.
+  const start = env.DIPLODOCTOR_MODEL?.trim();
+  return start && chain.some((link) => link.model === start) ? chainFrom(start, chain) : chain;
 }
 
 /** One model the picker may offer: an id, who serves it, and whether it can read a photo. */
