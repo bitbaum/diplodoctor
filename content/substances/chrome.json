@@ -1,0 +1,49 @@
+{
+ "en": {
+  "index": {
+   "title": "Substances: plain-language information",
+   "lede": "Calm, sourced information on LSD, psilocybin and 2C-B. Health information, not a diagnosis and not medical advice.",
+   "card": "Read the page"
+  },
+  "page": {
+   "disclaimer": "Health information, not a diagnosis and not medical advice. This is not a medical device and does not replace a doctor or pharmacist.",
+   "box144Title": "Emergency",
+   "box144Lead": "Call 144",
+   "box144Sub": "Free, every hour of every day. Call even if unsure.",
+   "poison": "Poisoning question: 145",
+   "listening": "Someone to talk to: 143",
+   "sources": "Sources",
+   "showSources": "Show sources",
+   "hideSources": "Hide sources",
+   "lastChecked": "Last checked",
+   "draftNote": "Draft: not yet reviewed by a clinician.",
+   "next": "Find a doctor or pharmacist",
+   "fallbackNotice": "This page is available in English and German.",
+   "quoteHidden": "Quote not shown."
+  }
+ },
+ "de": {
+  "index": {
+   "title": "Substanzen: Information in einfachen Worten",
+   "lede": "Ruhige, belegte Information zu LSD, Psilocybin und 2C-B. Gesundheitsinformation, keine Diagnose und kein medizinischer Rat.",
+   "card": "Seite lesen"
+  },
+  "page": {
+   "disclaimer": "Gesundheitsinformation, keine Diagnose und kein medizinischer Rat. Dies ist kein Medizinprodukt und ersetzt weder Arzt noch Apotheke.",
+   "box144Title": "Notfall",
+   "box144Lead": "144 anrufen",
+   "box144Sub": "Kostenlos, jederzeit. Auch bei Unsicherheit anrufen.",
+   "poison": "Frage zu Vergiftung: 145",
+   "listening": "Jemand zum Reden: 143",
+   "sources": "Quellen",
+   "showSources": "Quellen zeigen",
+   "hideSources": "Quellen ausblenden",
+   "lastChecked": "Zuletzt geprüft",
+   "draftNote": "Entwurf: noch nicht klinisch geprüft.",
+   "next": "Ärztin, Arzt oder Apotheke finden",
+   "fallbackNotice": "Diese Seite gibt es auf Englisch und Deutsch.",
+   "quoteHidden": "Zitat nicht angezeigt."
+  }
+ },
+ "_todo": "fr/it/es chrome labels are written in Phase 2 (messages/{fr,it,es}.json); content falls back to EN."
+}
