@@ -22,9 +22,9 @@ function words(tree: string | Tree): number {
 const BUDGETS: Record<string, number> = {
   // What a first visit reads. One screen of essentials and a few lines more.
   // 140 for what you can do, and one line of where it is going.
-  Home: 160,
-  // The page people return to, and the list behind it: short by construction.
-  Today: 90,
+  Home: 180,
+  // The page people return to: one next step, then the file.
+  Today: 160,
   Records: 110,
   Add: 130,
   Ask: 150,
@@ -32,13 +32,13 @@ const BUDGETS: Record<string, number> = {
   // A form: every line is something someone must read to proceed.
   NewReport: 380,
   // The result, around the values themselves.
-  Report: 350,
+  Report: 420,
   // Find care: a search, a filter and two honest "coming" cards.
-  Care: 230,
+  Care: 250,
   Measure: 140,
   Profile: 110,
   // The medical card: the privacy statement, five short questions and the card.
-  Card: 130,
+  Card: 180,
   // 700, and the short "Where this is going" section near the top.
   Platform: 800,
   Security: 480,

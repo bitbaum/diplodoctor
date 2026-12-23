@@ -20,7 +20,8 @@
     "today": "Heute",
     "records": "Unterlagen",
     "ask": "Fragen",
-    "care": "Hilfe finden"
+    "care": "Hilfe finden",
+    "emergency": "Notfall"
   },
   "Footer": {
     "tagline": "Gesundheit mit Menschen an Ihrer Seite: KI liest und erklärt und verbindet Sie mit den Menschen, die Sie wählen.",
@@ -72,7 +73,7 @@
       },
       "browser": {
         "title": "Auf Ihrem Gerät",
-        "body": "Konto freiwillig. Nichts davon auf unserem Server."
+        "body": "Konto freiwillig; ohne Konto speichert unser Server nichts."
       },
       "model": {
         "title": "Jedes KI-Modell",
@@ -83,28 +84,25 @@
       "text": "Beta: in Betrieb, nicht veröffentlicht.",
       "link": "Was heute funktioniert"
     },
-    "can": {
-      "title": "Was Sie tun können",
-      "symptom": {
-        "title": "Sagen Sie, was los ist",
-        "body": "In eigenen Worten, mit einem nächsten Schritt."
+    "how": {
+      "title": "So geht es",
+      "say": {
+        "title": "Sagen oder einfügen",
+        "body": "Beschreiben Sie ein Symptom oder fügen Sie einen Laborbericht ein. Namen werden zuerst in Ihrem Browser entfernt."
       },
-      "report": {
-        "title": "Bericht lesen",
-        "body": "Ein Laborbericht in einfachen Worten."
+      "read": {
+        "title": "In einfachen Worten lesen",
+        "body": "Eine KI erklärt jeden Wert neben der Zeile, aus der er gelesen wurde. Sie kann sich irren, darum können Sie prüfen."
       },
-      "measure": {
-        "title": "Messwert erfassen",
-        "body": "Gewicht, Blutdruck, Blutzucker und mehr."
-      },
-      "care": {
-        "title": "Hilfe finden",
-        "body": "Praxen, Kliniken und Apotheken in Ihrer Nähe."
-      },
-      "ask": {
-        "title": "Fragen zu Ihrer Akte",
-        "body": "Antworten aus Ihren Daten."
+      "choose": {
+        "title": "Einen Menschen wählen",
+        "body": "Nehmen Sie einen anonymisierten Export zu einer Ärztin oder einem Arzt Ihrer Wahl, oder finden Sie jemanden in der Nähe."
       }
+    },
+    "also": {
+      "lead": "Ausserdem:",
+      "card": "Medizinische Karte",
+      "roadmap": "Roadmap"
     }
   },
   "Reports": {
@@ -129,7 +127,8 @@
     "useOwn": "Eigenes Modell verwenden",
     "textLabel": "Der Text des Berichts",
     "textPlaceholder": "Hier einfügen, in jeder Sprache.",
-    "photoLabel": "Oder Fotos der Seiten",
+    "or": "oder",
+    "photoLabel": "Seiten fotografieren",
     "photoHint": "Bis zu {max} Seiten, in der richtigen Reihenfolge. Werden zuerst in Ihrem Browser verkleinert.",
     "pages": "{count, plural, one {# Seite hinzugefügt} other {# Seiten hinzugefügt}}",
     "page": "Seite {n}",
@@ -168,7 +167,9 @@
       "server": "Bei uns ist etwas schiefgelaufen. Versuchen Sie es noch einmal."
     },
     "example": "Zuerst ein Beispiel ansehen",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "privacyFirst": "Namen werden hier entfernt, bevor etwas gesendet wird.",
+    "photoPages": "Seiten fotografieren"
   },
   "Report": {
     "sampleBanner": "Ein durchgespieltes Beispiel. Alle persönlichen Angaben sind erfunden.",
@@ -243,7 +244,14 @@
     "export": "Den ganzen Bericht exportieren",
     "saveCopy": "Kopie in meinen Berichten speichern",
     "delete": "Löschen",
-    "deleteConfirm": "Diesen Bericht aus diesem Browser löschen? Das lässt sich nicht rückgängig machen."
+    "deleteConfirm": "Diesen Bericht aus diesem Browser löschen? Das lässt sich nicht rückgängig machen.",
+    "howSoon": "Wie bald anschauen lassen",
+    "aiExplains": "KI erklärt",
+    "person": "Ein Mensch",
+    "wantDoctor": "Soll eine Ärztin oder ein Arzt es ansehen?",
+    "wantDoctorBody": "Nehmen Sie den anonymisierten Export zu einer Person Ihrer Wahl.",
+    "findDoctor": "Ärztin oder Arzt in der Nähe finden",
+    "misread": "Eine KI hat das gelesen und kann eine Zahl falsch lesen. Prüfen Sie jeden Wert an der Quellzeile. Information, keine Diagnose."
   },
   "Settings": {
     "metaTitle": "Einstellungen",
@@ -537,7 +545,7 @@
     "browser": {
       "title": "Auf Ihrem Gerät gespeichert",
       "body": "Ihre Berichte liegen im Speicher dieses Browsers.",
-      "d1": "Es gibt kein Konto und keine Kopie Ihrer Berichte auf unserem Server.",
+      "d1": "Ohne Konto keine Kopie auf unserem Server. Mit Synchronisierung liegt Ihre Datei dort verschlüsselt, mit unserem Schlüssel.",
       "d2": "Wenn Sie die Daten dieser Website löschen, werden sie gelöscht; exportieren Sie zuerst eine Datei, wenn Sie eine behalten möchten.",
       "d3": "Alle, die Zugriff auf dieses Browserprofil haben, können sie lesen."
     },
@@ -570,7 +578,7 @@
       },
       "operator": {
         "title": "Wir werden kompromittiert",
-        "body": "Es gibt keine Datenbank mit Berichten, die man stehlen könnte. Eine Angreiferin oder ein Angreifer könnte die Website so ändern, dass sie Daten woandershin sendet; darum ist der Code öffentlich und die Header werden nach jedem Deploy geprüft."
+        "body": "Ohne Konto gibt es nichts von Ihnen zu stehlen; synchronisierte Dateien sind mit unserem Schlüssel verschlüsselt. Eine Angreiferin oder ein Angreifer könnte die Website so ändern, dass sie Daten woandershin sendet; darum ist der Code öffentlich und die Header werden nach jedem Deploy geprüft."
       },
       "device": {
         "title": "Ihr Gerät geht verloren oder wird geteilt",
@@ -768,7 +776,18 @@
     "profileCta": "Profil vervollständigen",
     "profileOpen": "Profil öffnen",
     "profileMeter": "Vollständigkeit des Profils",
-    "card": "Notfallkarte"
+    "card": "Notfallkarte",
+    "nextKicker": "Nächster Schritt",
+    "nextTitle": "Lesen Sie Ihren letzten Laborbericht",
+    "nextBody": "Text einfügen oder die Seiten fotografieren. Namen werden zuerst in Ihrem Browser entfernt.",
+    "nextAction": "Bericht lesen",
+    "file": "Ihre Akte",
+    "logOne": "Messwert eintragen",
+    "cardTitle": "Medizinische Karte",
+    "cardBody": "Allergien, Medikamente und ein Kontakt auf dem Telefon, auch ohne Netz.",
+    "cardCta": "Karte anlegen",
+    "view": "Ansehen",
+    "sample": "Beispieldaten"
   },
   "Add": {
     "title": {
@@ -1104,7 +1123,10 @@
       "cta": "OrangeCat ansehen"
     },
     "hintGeneric": "Fragen Sie bei Ihrer Versicherung nach, ob ein Besuch gedeckt ist und ob Sie zuerst eine Überweisung oder einen Anruf brauchen.",
-    "radius": "Entfernung"
+    "radius": "Entfernung",
+    "ledeShort": "Ärztinnen, Kliniken und Apotheken in Ihrer Nähe.",
+    "within": "Innerhalb von {km} km",
+    "places": "{count} Orte in der Nähe"
   },
   "Card": {
     "metaTitle": "Notfallkarte",
@@ -1135,6 +1157,56 @@
     "close": "Schliessen",
     "edit": "Bearbeiten",
     "delete": "Karte löschen",
-    "confirmDelete": "Ihre Notfallkarte von diesem Gerät löschen?"
+    "confirmDelete": "Ihre Notfallkarte von diesem Gerät löschen?",
+    "lock": "Bleibt auf diesem Gerät",
+    "lede": "Zeigen, drucken oder scannen lassen. Sie wird nie an unseren Server gesendet.",
+    "preview": "Karte vorschauen",
+    "soFar": "Ihre Karte bisher",
+    "where": "Wo sie liegt",
+    "whereBody": "Nur in diesem Browser. Geteilt wird sie nur, wenn Sie sie zeigen oder drucken, und nur mit der Person, der Sie sie zeigen."
+  },
+  "Substances": {
+    "index": {
+      "title": "Substanzen: Information in einfachen Worten",
+      "lede": "Ruhige, belegte Information zu Substanzen, Geräten und Methoden. Gesundheitsinformation, keine Diagnose und kein medizinischer Rat.",
+      "card": "Seite lesen",
+      "crumb": "Substanzen",
+      "claims": "{count} Aussagen",
+      "sources": "{count} Quellen"
+    },
+    "page": {
+      "disclaimer": "Gesundheitsinformation, keine Diagnose und kein medizinischer Rat. Dies ist kein Medizinprodukt und ersetzt weder Arzt noch Apotheke.",
+      "box144Title": "Notfall",
+      "box144Lead": "144 anrufen",
+      "box144Sub": "Kostenlos, jederzeit. Auch bei Unsicherheit anrufen.",
+      "poison": "145 · Vergiftung",
+      "listening": "143 · Gespräch",
+      "call": "Anrufen",
+      "sources": "Quellen",
+      "showSources": "Quellen zeigen",
+      "hideSources": "Quellen ausblenden",
+      "lastChecked": "Zuletzt geprüft",
+      "draftNote": "Entwurf: noch nicht von einer Fachperson gelesen.",
+      "next": "Ärztin, Arzt oder Apotheke finden",
+      "nextKicker": "Weiter",
+      "nextHint": "Öffnet die Versorgungssuche. Von dieser Seite wird nichts gesendet.",
+      "fallbackNotice": "Diese Seite gibt es auf Englisch und Deutsch.",
+      "quoteHidden": "Zitat nicht gezeigt.",
+      "statementLink": "Link zu dieser Aussage kopieren",
+      "showQuote": "Zitat zeigen",
+      "deeper": "Weitere Forschung",
+      "onThisPage": "Auf dieser Seite",
+      "dependence": "Abhängigkeit",
+      "evidence": {
+        "systematic-review": "Evidenz: systematische Übersicht",
+        "rct": "Evidenz: randomisierte Studie",
+        "observational": "Evidenz: Beobachtungsstudie",
+        "case-report": "Evidenz: Fallbericht",
+        "expert-opinion": "Evidenz: Fachmeinung oder Leitlinie",
+        "traditional-use": "Evidenz: traditionelle Anwendung"
+      },
+      "poisonShort": "Vergiftung",
+      "listeningShort": "Gespräch"
+    }
   }
 }

@@ -19,6 +19,15 @@ body {
   height: 100%;
 }
 
+/* Phone bars sit over the last footer row unless the page can scroll past them.
+   Body height is locked to the viewport, so the clearance lives on the footer. */
+@media (max-width: 1023px) {
+  .sk-footer {
+    padding-bottom: 7rem;
+    padding-block-end: 7rem;
+  }
+}
+
 /* Native checkboxes and radios in the one accent. */
 html {
   accent-color: var(--public-accent);
@@ -178,44 +187,148 @@ html {
 .medical-card {
   background: #fff;
   color: #000;
-  border: 3px solid #000;
-  border-radius: var(--radius-surface);
-  padding: 1.25rem;
+  border: 2px solid #000;
+  border-radius: 1.25rem;
+  padding: 1.25rem 1.5rem 1.4rem;
   overflow-wrap: anywhere;
 }
+.medical-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-bottom: 2px solid #000;
+  padding-bottom: 0.6rem;
+}
 .medical-card-title {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 800;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
-.medical-card dt {
-  margin-top: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
+.medical-card-compact .medical-card-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
 }
-.medical-card dd {
-  font-size: 1.25rem;
+.medical-card-compact .medical-card-who {
+  flex-direction: column;
+  gap: 0;
+}
+.medical-card-compact .medical-card-grid {
+  grid-template-columns: 1fr;
+}
+.medical-card-compact .medical-card-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+.medical-card-compact svg,
+.medical-card-compact figcaption {
+  max-width: 9.5rem;
+}
+.medical-card-emergency {
+  font-size: 0.8rem;
   font-weight: 600;
-  line-height: 1.35;
+  white-space: nowrap;
+}
+.medical-card-who {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.medical-card-born {
+  font-weight: 500;
+  color: #444;
+}
+.medical-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11rem;
+  gap: 1.5rem;
+  margin-top: 0.35rem;
+}
+.medical-card-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #555;
+}
+.medical-card-allergy {
+  background: #f8e8e6;
+  border-left: 5px solid #b42318;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.4rem;
+  margin: 0.5rem 0 0.85rem;
+}
+.medical-card-allergy-item {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.medical-card-block {
+  margin-top: 0.75rem;
+}
+.medical-card-line {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.medical-card-line span {
+  font-weight: 400;
+  color: #444;
 }
 .medical-card-call {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
   text-decoration: underline;
+}
+.medical-card-qr {
+  align-self: end;
 }
 .medical-card svg {
   width: 100%;
-  max-width: 18rem;
-  margin: 1rem auto 0;
+  max-width: 11rem;
   background: #fff;
 }
 .medical-card figcaption {
-  text-align: center;
-  font-size: 0.875rem;
+  margin-top: 0.45rem;
+  max-width: 11rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: #555;
+}
+@media (max-width: 640px) {
+  .medical-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .medical-card-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+  .medical-card svg,
+  .medical-card figcaption {
+    max-width: 13rem;
+  }
+  .medical-card-who {
+    flex-direction: column;
+    gap: 0;
+  }
+  .medical-card-title {
+    font-size: 1.1rem;
+  }
 }
 .medical-card-full {
   width: 100%;
@@ -258,7 +371,10 @@ body:has([data-private-card]) #loki-feedback-host {
     break-inside: avoid;
   }
   .print-card .medical-card svg {
-    width: 6.5cm;
+    width: 4.2cm;
+  }
+  .print-card .medical-card-grid {
+    grid-template-columns: minmax(0, 1fr) 4.4cm;
   }
   .print-card .medical-card-call {
     display: none;

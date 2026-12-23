@@ -20,7 +20,8 @@
     "today": "Oggi",
     "records": "Cartella",
     "ask": "Domande",
-    "care": "Trova cure"
+    "care": "Trova cure",
+    "emergency": "Emergenza"
   },
   "Footer": {
     "tagline": "La salute con le persone sempre coinvolte: l'IA legge e spiega, e La mette in contatto con le persone che sceglie.",
@@ -72,7 +73,7 @@
       },
       "browser": {
         "title": "Sul Suo dispositivo",
-        "body": "Account facoltativo. Niente di tutto questo sul nostro server."
+        "body": "Account facoltativo; senza, il nostro server non conserva nulla."
       },
       "model": {
         "title": "Qualsiasi modello di IA",
@@ -83,28 +84,25 @@
       "text": "Beta: in funzione, non ancora pubblicato.",
       "link": "Cosa funziona oggi"
     },
-    "can": {
-      "title": "Cosa può fare",
-      "symptom": {
-        "title": "Ci dica cosa non va",
-        "body": "Con parole Sue, per un prossimo passo."
+    "how": {
+      "title": "Come funziona",
+      "say": {
+        "title": "Dirlo o incollarlo",
+        "body": "Descriva un sintomo, o incolli un referto di laboratorio. I nomi vengono tolti prima nel browser."
       },
-      "report": {
-        "title": "Leggere un referto",
-        "body": "Un referto di laboratorio in parole semplici."
+      "read": {
+        "title": "Leggerlo in parole semplici",
+        "body": "Un'IA spiega ogni valore accanto alla riga da cui è stato letto. Può sbagliare, quindi può controllare."
       },
-      "measure": {
-        "title": "Registrare una misurazione",
-        "body": "Peso, pressione, glicemia e altro."
-      },
-      "care": {
-        "title": "Trova cure",
-        "body": "Medici, cliniche e farmacie vicino a Lei."
-      },
-      "ask": {
-        "title": "Fai una domanda sul tuo fascicolo",
-        "body": "Risposte dal tuo fascicolo."
+      "choose": {
+        "title": "Scegliere una persona",
+        "body": "Porti un export anonimizzato a un medico di sua scelta, o ne trovi uno vicino."
       }
+    },
+    "also": {
+      "lead": "Inoltre:",
+      "card": "Tessera medica",
+      "roadmap": "Roadmap"
     }
   },
   "Reports": {
@@ -129,7 +127,8 @@
     "useOwn": "Usare il proprio modello",
     "textLabel": "Il testo del referto",
     "textPlaceholder": "Lo incolli qui, in qualsiasi lingua.",
-    "photoLabel": "Oppure le foto delle pagine",
+    "or": "oppure",
+    "photoLabel": "Fotografa le pagine",
     "photoHint": "Fino a {max} pagine, in ordine. Rimpicciolite prima nel Suo browser.",
     "pages": "{count, plural, one {# pagina aggiunta} other {# pagine aggiunte}}",
     "page": "Pagina {n}",
@@ -168,7 +167,9 @@
       "server": "Qualcosa è andato storto da parte nostra. Riprovi."
     },
     "example": "Prima veda un esempio",
-    "retry": "Riprova"
+    "retry": "Riprova",
+    "privacyFirst": "I nomi vengono tolti qui, prima di qualsiasi invio.",
+    "photoPages": "Fotografare le pagine"
   },
   "Report": {
     "sampleBanner": "Un esempio svolto. Ogni dato personale è inventato.",
@@ -243,7 +244,14 @@
     "export": "Esportare il referto completo",
     "saveCopy": "Salvare una copia nei miei referti",
     "delete": "Eliminare",
-    "deleteConfirm": "Eliminare questo referto da questo browser? Non è possibile annullare l’operazione."
+    "deleteConfirm": "Eliminare questo referto da questo browser? Non è possibile annullare l’operazione.",
+    "howSoon": "Entro quando farlo vedere",
+    "aiExplains": "L'IA spiega",
+    "person": "Una persona",
+    "wantDoctor": "Vuole che un medico lo guardi?",
+    "wantDoctorBody": "Porti l'export anonimizzato a un medico di sua scelta.",
+    "findDoctor": "Trovare un medico vicino",
+    "misread": "Un'IA ha letto questo e può leggere male un numero. Controlli ogni valore con la riga di origine. Informazione, non una diagnosi."
   },
   "Settings": {
     "metaTitle": "Impostazioni",
@@ -537,7 +545,7 @@
     "browser": {
       "title": "Conservato sul Suo dispositivo",
       "body": "I Suoi referti risiedono nella memoria di questo browser.",
-      "d1": "Non c’è alcun account e nessuna copia dei Suoi referti sul nostro server.",
+      "d1": "Senza account, nessuna copia sul nostro server. Con la sincronizzazione il Suo file è lì cifrato, con la nostra chiave.",
       "d2": "Cancellare i dati di questo sito li elimina; esporti prima un file se desidera conservarne uno.",
       "d3": "Chiunque abbia accesso a questo profilo del browser può leggerli."
     },
@@ -570,7 +578,7 @@
       },
       "operator": {
         "title": "Siamo noi a subire una violazione",
-        "body": "Non esiste un database di referti da rubare. Un aggressore potrebbe modificare il sito per inviare dati altrove, ed è per questo che il codice è pubblico e le intestazioni vengono controllate dopo ogni rilascio."
+        "body": "Senza account non c’è nulla di Suo da rubare; i file sincronizzati sono cifrati con la nostra chiave. Un aggressore potrebbe modificare il sito per inviare dati altrove, ed è per questo che il codice è pubblico e le intestazioni vengono controllate dopo ogni rilascio."
       },
       "device": {
         "title": "Il Suo dispositivo viene perso o condiviso",
@@ -768,7 +776,18 @@
     "profileCta": "Completa il profilo",
     "profileOpen": "Apri il profilo",
     "profileMeter": "Completezza del profilo",
-    "card": "Scheda medica"
+    "card": "Scheda medica",
+    "nextKicker": "Prossimo passo",
+    "nextTitle": "Legga il suo ultimo referto",
+    "nextBody": "Incolli il testo o fotografi le pagine. I nomi vengono tolti prima nel browser.",
+    "nextAction": "Leggere un referto",
+    "file": "La sua cartella",
+    "logOne": "Registrare una misura",
+    "cardTitle": "Tessera medica",
+    "cardBody": "Allergie, farmaci e un contatto sul telefono, anche senza rete.",
+    "cardCta": "Creare la tessera",
+    "view": "Vedere",
+    "sample": "Dati di esempio"
   },
   "Add": {
     "title": {
@@ -1104,7 +1123,10 @@
       "cta": "Vedi OrangeCat"
     },
     "hintGeneric": "Chiedi alla tua assicurazione se la visita è coperta e se serve prima un'impegnativa o una telefonata.",
-    "radius": "Distanza"
+    "radius": "Distanza",
+    "ledeShort": "Medici, cliniche e farmacie vicino a lei.",
+    "within": "Entro {km} km",
+    "places": "{count} luoghi vicini"
   },
   "Card": {
     "metaTitle": "Scheda medica",
@@ -1135,6 +1157,56 @@
     "close": "Chiudi",
     "edit": "Modifica",
     "delete": "Elimina la scheda",
-    "confirmDelete": "Eliminare la sua scheda medica da questo dispositivo?"
+    "confirmDelete": "Eliminare la sua scheda medica da questo dispositivo?",
+    "lock": "Resta su questo dispositivo",
+    "lede": "La mostri, la stampi o la faccia scansionare. Non viene mai inviata al nostro server.",
+    "preview": "Anteprima della tessera",
+    "soFar": "La sua tessera finora",
+    "where": "Dove vive",
+    "whereBody": "Solo in questo browser. Si condivide solo quando la mostra o la stampa, e solo con la persona a cui la mostra."
+  },
+  "Substances": {
+    "index": {
+      "title": "Substances: plain-language information",
+      "lede": "Calm, sourced information on substances, devices and methods. Health information, not a diagnosis and not medical advice.",
+      "card": "Read the page",
+      "crumb": "Substances",
+      "claims": "{count} claims",
+      "sources": "{count} sources"
+    },
+    "page": {
+      "disclaimer": "Health information, not a diagnosis and not medical advice. This is not a medical device and does not replace a doctor or pharmacist.",
+      "box144Title": "Emergency",
+      "box144Lead": "Call 144",
+      "box144Sub": "Free, every hour of every day. Call even if unsure.",
+      "poison": "145 · poisoning",
+      "listening": "143 · talk",
+      "call": "Call",
+      "sources": "Sources",
+      "showSources": "Show sources",
+      "hideSources": "Hide sources",
+      "lastChecked": "Last checked",
+      "draftNote": "Draft: not yet reviewed by a clinician.",
+      "next": "Find a doctor or pharmacist",
+      "nextKicker": "Next",
+      "nextHint": "Opens Find care. Nothing is sent from this page.",
+      "fallbackNotice": "Questa pagina è disponibile in inglese e tedesco.",
+      "quoteHidden": "Quote not shown.",
+      "statementLink": "Copy link to this claim",
+      "showQuote": "Show the quote",
+      "deeper": "Deeper research",
+      "onThisPage": "On this page",
+      "dependence": "Dependence",
+      "evidence": {
+        "systematic-review": "Evidence: systematic review",
+        "rct": "Evidence: randomised trial",
+        "observational": "Evidence: observational study",
+        "case-report": "Evidence: case report",
+        "expert-opinion": "Evidence: expert opinion or public-health guidance",
+        "traditional-use": "Evidence: traditional use"
+      },
+      "poisonShort": "avvelenamento",
+      "listeningShort": "ascolto"
+    }
   }
 }

@@ -17,7 +17,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.mts",
-    "verify": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
+    "verify": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && design-tokens-brand-check",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "role:grant": "node scripts/grant-role.mjs",
@@ -26,19 +26,20 @@
   },
   "dependencies": {
     "@better-auth/passkey": "^1.7.12",
-    "@bitbaum/accountkit": "^0.32.1",
-    "@bitbaum/ai-kit": "^1.31.0",
-    "@bitbaum/bip-kit": "^0.10.0",
-    "@bitbaum/chatkit": "^0.45.0",
-    "@bitbaum/design-tokens": "^1.7.1",
-    "@bitbaum/limitkit": "^0.2.1",
-    "@bitbaum/mail-kit": "^0.4.0",
-    "@bitbaum/searchkit": "^0.2.3",
-    "@bitbaum/sitekit": "^0.7.0",
-    "@bitbaum/whenkit": "^0.3.3",
+    "@bitbaum/accountkit": "^0.35.1",
+    "@bitbaum/ai-kit": "^1.37.1",
+    "@bitbaum/bip-kit": "^0.12.1",
+    "@bitbaum/chartkit": "^0.10.0",
+    "@bitbaum/chatkit": "^0.50.0",
+    "@bitbaum/design-tokens": "^1.9.1",
+    "@bitbaum/limitkit": "^0.2.2",
+    "@bitbaum/mail-kit": "^0.4.1",
+    "@bitbaum/searchkit": "^0.2.4",
+    "@bitbaum/sitekit": "^0.13.6",
+    "@bitbaum/whenkit": "^0.3.4",
     "better-auth": "^1.7.12",
     "drizzle-orm": "^0.45.4",
-    "listkit": "npm:@bitbaum/listkit@^0.2.2",
+    "listkit": "npm:@bitbaum/listkit@^0.2.3",
     "next": "16.4.6",
     "next-intl": "^4.14.9",
     "pg": "^8.23.1",
@@ -61,5 +62,11 @@
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"
+  },
+  "bitbaum": {
+    "brand": {
+      "file": "lib/site.ts",
+      "baseline": 120
+    }
   }
 }

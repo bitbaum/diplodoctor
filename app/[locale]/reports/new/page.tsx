@@ -234,13 +234,6 @@ export default function NewReportPage() {
         </Link>
       </p>
 
-      <div className="mt-5 max-w-prose rounded-control border border-border-subtle px-4 pt-3 text-sm text-fg-secondary">
-        <p>{modelLine}</p>
-        <Link href={ROUTES.ownModel} className={`${link} inline-flex min-h-11 items-center`}>
-          {usingOwn ? t("change") : t("useOwn")}
-        </Link>
-      </div>
-
       <form onSubmit={analyse} className="mt-8 grid max-w-3xl gap-6">
         <TextBox
           id="text"
@@ -251,9 +244,21 @@ export default function NewReportPage() {
           placeholder={t("textPlaceholder")}
         />
 
+        <div className="flex items-center gap-3 text-sm text-fg-tertiary">
+          <span className="h-px flex-1 bg-border-subtle" />
+          {t("or")}
+          <span className="h-px flex-1 bg-border-subtle" />
+        </div>
+
         <div>
-          <label htmlFor="image" className={label}>
-            {t("photoLabel")}
+          <label
+            htmlFor="image"
+            className="flex min-h-[4.5rem] cursor-pointer flex-col justify-center rounded-surface border border-dashed border-border px-5 py-4"
+          >
+            <span className="font-semibold text-fg-primary">{t("photoLabel")}</span>
+            <span className="mt-0.5 text-sm text-fg-secondary">
+              {t("photoHint", { max: MAX_PAGES })}
+            </span>
           </label>
           <input
             id="image"
@@ -265,9 +270,8 @@ export default function NewReportPage() {
               void addPages(e.target.files);
               e.target.value = "";
             }}
-            className="mt-2 block w-full text-sm text-fg-secondary file:mr-4 file:min-h-11 file:rounded-control file:border file:border-solid file:border-border-subtle file:bg-surface-raised file:px-4 file:text-sm file:font-medium file:text-fg-primary"
+            className="sr-only"
           />
-          <p className="mt-1.5 text-xs text-fg-secondary">{t("photoHint", { max: MAX_PAGES })}</p>
           {pages.length > 0 && (
             <>
               <p aria-live="polite" className="mt-3 text-sm">
@@ -309,13 +313,46 @@ export default function NewReportPage() {
           )}
         </div>
 
-        <section aria-labelledby="privacy-title" className={`${card} grid gap-4`}>
+        <fieldset>
+          <legend className="text-sm font-medium">{t("languagesLegend")}</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {LANGUAGES.map((l) => {
+              const on = languages.includes(l);
+              return (
+                <label
+                  key={l}
+                  className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-control border px-3.5 text-sm ${
+                    on ? "border-fg-primary bg-surface-raised" : "border-border-subtle"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={on}
+                    onChange={() =>
+                      setLanguages(on ? languages.filter((x) => x !== l) : [...languages, l])
+                    }
+                    className="accent-[var(--color-accent)]"
+                  />
+                  {t(`lang.${l}`)}
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        <section aria-labelledby="privacy-title" className="card-soft grid gap-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="max-w-prose">
               <h2 id="privacy-title" className="text-lg font-semibold tracking-tight">
                 {r("title")}
               </h2>
               <p className="mt-1 text-sm leading-relaxed text-fg-secondary">{r("lead")}</p>
+              <p className="mt-1 text-sm text-fg-secondary">
+                {modelLine}{" "}
+                <Link href={ROUTES.ownModel} className={link}>
+                  {usingOwn ? t("change") : t("useOwn")}
+                </Link>
+              </p>
             </div>
             <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
               <input
@@ -412,33 +449,6 @@ export default function NewReportPage() {
             </p>
           )}
         </section>
-
-        <fieldset>
-          <legend className="text-sm font-medium">{t("languagesLegend")}</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {LANGUAGES.map((l) => {
-              const on = languages.includes(l);
-              return (
-                <label
-                  key={l}
-                  className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-control border px-3.5 text-sm ${
-                    on ? "border-fg-primary bg-surface-raised" : "border-border-subtle"
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    checked={on}
-                    onChange={() =>
-                      setLanguages(on ? languages.filter((x) => x !== l) : [...languages, l])
-                    }
-                    className="accent-[var(--color-accent)]"
-                  />
-                  {t(`lang.${l}`)}
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
 
         {failure && (
           <div role="alert" className="rounded-control border border-accent px-4 py-3 text-sm">

@@ -25,7 +25,10 @@ const nextConfig: NextConfig = {
   // The box's launch.sh starts the standalone server.js.
   output: "standalone",
   // The roadmap page reads ROADMAP.md at run time when the fleet map lacks its goals.
-  outputFileTracingIncludes: { "/[locale]/roadmap": ["./ROADMAP.md"] },
+  outputFileTracingIncludes: {
+    "/[locale]/roadmap": ["./ROADMAP.md"],
+    "/*": ["./content/substances/*.json"],
+  },
   reactStrictMode: true,
   // Nothing to gain from telling the internet which framework this is.
   poweredByHeader: false,

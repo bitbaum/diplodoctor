@@ -3,8 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import { btnPrimary, btnQuiet, chip, field, lead, link, pageTitle, shell } from "@/components/ui";
-import { Link } from "@/i18n/navigation";
+import { DistanceRings } from "@/components/kit/DistanceRings";
+import { btnPrimary, btnQuiet, chip, field, lead, pageTitle, shell } from "@/components/ui";
 import {
   RADII_KM,
   SPECIALTIES,
@@ -20,7 +20,7 @@ import {
   type Specialty,
 } from "@/lib/care";
 import { numberLocale } from "@/lib/format";
-import { API, EXTERNAL, ROUTES } from "@/lib/routes";
+import { API } from "@/lib/routes";
 import { useProfile } from "@/lib/store";
 import { useLocale } from "next-intl";
 
@@ -188,189 +188,193 @@ export default function CarePage() {
 
   return (
     <main className={`${shell} py-8 sm:py-12`}>
-      <p
-        role="note"
-        className="mb-6 flex flex-wrap items-center gap-x-4 rounded-control border-2 border-status-negative px-4 py-2"
-      >
-        <span className="font-semibold">{t("emergency")}</span>
-        <a href="tel:144" className={`${link} inline-flex min-h-11 items-center font-semibold`}>
-          {t("call144")}
-        </a>
-        <a href="tel:112" className={`${link} inline-flex min-h-11 items-center font-semibold`}>
-          {t("call112")}
-        </a>
-      </p>
-
       <h1 className={pageTitle}>{t("title")}</h1>
-      <p className={lead}>{t("lead")}</p>
+      <p className={lead}>{t("ledeShort")}</p>
 
-      <form
-        className="mt-6 grid max-w-2xl gap-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const q = query.trim();
-          if (q.length >= 2 && !busy) void search({ q }, specialty, radius);
-        }}
-      >
-        <label htmlFor="where" className="block text-sm font-semibold text-fg-secondary">
-          {t("where")}
-        </label>
-        <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
-          <input
-            id="where"
-            className={field}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            autoComplete="postal-code"
-            placeholder={t("placeholder")}
-            maxLength={80}
-          />
-          <button type="submit" className={btnPrimary} disabled={busy || query.trim().length < 2}>
-            {busy ? t("searching") : t("search")}
-          </button>
-        </div>
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("radius")}>
-          <span className="text-sm font-semibold text-fg-secondary">{t("radius")}</span>
-          {RADII_KM.map((r) => (
-            <button
-              key={r}
-              type="button"
-              className={chip}
-              aria-pressed={radius === r}
-              onClick={() => chooseRadius(r)}
-            >
-              {t("km", { km: r })}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <button type="button" className={btnQuiet} onClick={locate} disabled={busy}>
-            {t("useLocation")}
-          </button>
-          <p className="text-sm text-fg-secondary">{t("consent")}</p>
-        </div>
-      </form>
-
-      <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={t("filter")}>
-        <button
-          type="button"
-          className={chip}
-          aria-pressed={specialty === null}
-          onClick={() => pick(null)}
-        >
-          {t("all")}
-        </button>
-        {SPECIALTIES.map((s) => (
-          <button
-            key={s}
-            type="button"
-            className={chip}
-            aria-pressed={specialty === s}
-            onClick={() => pick(s)}
+      <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div>
+          <form
+            className="grid gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const q = query.trim();
+              if (q.length >= 2 && !busy) void search({ q }, specialty, radius);
+            }}
           >
-            {t(`specialty.${s}`)}
-          </button>
-        ))}
-      </div>
-
-      <div aria-live="polite" className="mt-6">
-        {status === "error" && (
-          <div role="alert" className="rounded-control border border-accent px-4 py-3">
-            <p>{t(`errors.${error || "unavailable"}`)}</p>
-            {error === "unavailable" && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                <a href={mapUrl} rel="noopener noreferrer" target="_blank" className={btnPrimary}>
-                  {t("openMap")}
-                </a>
+            <label htmlFor="where" className="block text-sm font-semibold text-fg-secondary">
+              {t("where")}
+            </label>
+            <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+              <div className="relative">
+                <input
+                  id="where"
+                  className={`${field} pr-36`}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  autoComplete="postal-code"
+                  placeholder={t("placeholder")}
+                  maxLength={80}
+                />
                 <button
                   type="button"
-                  className={btnQuiet}
+                  className="absolute inset-y-0 right-2 my-auto inline-flex min-h-11 items-center text-sm font-semibold text-accent"
+                  onClick={locate}
                   disabled={busy}
-                  onClick={() => {
-                    const l = last.current;
-                    if (l) void search(l.from, l.spec, l.km);
-                  }}
                 >
-                  {t("retry")}
+                  {t("useLocation")}
                 </button>
               </div>
+              <button
+                type="submit"
+                className={btnPrimary}
+                disabled={busy || query.trim().length < 2}
+              >
+                {busy ? t("searching") : t("search")}
+              </button>
+            </div>
+            <p className="text-xs text-fg-tertiary">{t("consent")}</p>
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label={t("radius")}
+            >
+              <span className="text-xs text-fg-tertiary">{t("radius")}</span>
+              {RADII_KM.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  className={`${chip} min-h-9 px-3 text-sm`}
+                  aria-pressed={radius === r}
+                  onClick={() => chooseRadius(r)}
+                >
+                  {t("km", { km: r })}
+                </button>
+              ))}
+            </div>
+          </form>
+
+          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={t("filter")}>
+            <button
+              type="button"
+              className={chip}
+              aria-pressed={specialty === null}
+              onClick={() => pick(null)}
+            >
+              {t("all")}
+            </button>
+            {SPECIALTIES.map((s) => (
+              <button
+                key={s}
+                type="button"
+                className={chip}
+                aria-pressed={specialty === s}
+                onClick={() => pick(s)}
+              >
+                {t(`specialty.${s}`)}
+              </button>
+            ))}
+          </div>
+
+          <div aria-live="polite" className="mt-6">
+            {status === "error" && (
+              <div role="alert" className="rounded-control border border-accent px-4 py-3">
+                <p>{t(`errors.${error || "unavailable"}`)}</p>
+                {error === "unavailable" && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a
+                      href={mapUrl}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      className={btnPrimary}
+                    >
+                      {t("openMap")}
+                    </a>
+                    <button
+                      type="button"
+                      className={btnQuiet}
+                      disabled={busy}
+                      onClick={() => {
+                        const l = last.current;
+                        if (l) void search(l.from, l.spec, l.km);
+                      }}
+                    >
+                      {t("retry")}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+            {status === "done" && result && (
+              <section aria-labelledby="results">
+                <h2
+                  id="results"
+                  ref={resultsRef}
+                  tabIndex={-1}
+                  className="scroll-mt-24 text-xl font-semibold tracking-tight outline-none"
+                >
+                  {t("results", { count: result.places.length })}
+                </h2>
+                <p role="note" className="card-soft mt-3 max-w-2xl text-base">
+                  {t(hintKey)}
+                </p>
+                {result.places.length === 0 ? (
+                  <p className="mt-2 text-fg-secondary">{t("none")}</p>
+                ) : (
+                  <ul className="mt-4 grid gap-3">
+                    {result.places.map((p, i) => {
+                      // Headings only in a hand-and-bones list; "All" is plain distance order.
+                      const group = result.places.every((x) => x.specialty === "hand")
+                        ? p.group
+                        : undefined;
+                      const heading = group && group !== result.places[i - 1]?.group;
+                      return (
+                        <Fragment key={p.id}>
+                          {heading && (
+                            <li
+                              role="presentation"
+                              className="mt-2 text-sm font-semibold uppercase tracking-wide text-fg-secondary first:mt-0"
+                            >
+                              {t(group === "also" ? "groupAlso" : "groupSpecialist")}
+                            </li>
+                          )}
+                          <PlaceCard place={p} km={km.format(p.distanceKm)} />
+                        </Fragment>
+                      );
+                    })}
+                  </ul>
+                )}
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
+                  {radius !== RADII_KM[RADII_KM.length - 1] && (
+                    <button type="button" className={btnQuiet} onClick={wider} disabled={busy}>
+                      {t("wider", { km: RADII_KM[RADII_KM.indexOf(radius) + 1]! })}
+                    </button>
+                  )}
+                  <p className="text-sm text-fg-secondary">{t("coverage")}</p>
+                </div>
+                <p className="mt-2 text-xs text-fg-tertiary">{t("osm")}</p>
+              </section>
             )}
           </div>
-        )}
-        {status === "done" && result && (
-          <section aria-labelledby="results">
-            <h2
-              id="results"
-              ref={resultsRef}
-              tabIndex={-1}
-              className="scroll-mt-24 text-xl font-semibold tracking-tight outline-none"
-            >
-              {t("results", { count: result.places.length })}
-            </h2>
-            <p role="note" className="card-soft mt-3 max-w-2xl text-base">
-              {t(hintKey)}
+        </div>
+        <aside className="hidden lg:block">
+          <DistanceRings
+            radiusKm={radius}
+            dots={(result?.places ?? [])
+              .slice(0, 6)
+              .map((p) => ({ km: p.distanceKm, label: p.name }))}
+            caption={t("within", { km: radius })}
+          />
+          <div className="card-soft mt-6 text-left">
+            <div className="kicker">{t("soon.title")}</div>
+            <p className="mt-2 text-sm">
+              <b>{t("abroad.title")}.</b> {t("abroad.body")}
             </p>
-            {result.places.length === 0 ? (
-              <p className="mt-2 text-fg-secondary">{t("none")}</p>
-            ) : (
-              <ul className="mt-4 grid gap-3">
-                {result.places.map((p, i) => {
-                  // Headings only in a hand-and-bones list; "All" is plain distance order.
-                  const group = result.places.every((x) => x.specialty === "hand")
-                    ? p.group
-                    : undefined;
-                  const heading = group && group !== result.places[i - 1]?.group;
-                  return (
-                    <Fragment key={p.id}>
-                      {heading && (
-                        <li
-                          role="presentation"
-                          className="mt-2 text-sm font-semibold uppercase tracking-wide text-fg-secondary first:mt-0"
-                        >
-                          {t(group === "also" ? "groupAlso" : "groupSpecialist")}
-                        </li>
-                      )}
-                      <PlaceCard place={p} km={km.format(p.distanceKm)} />
-                    </Fragment>
-                  );
-                })}
-              </ul>
-            )}
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
-              {radius !== RADII_KM[RADII_KM.length - 1] && (
-                <button type="button" className={btnQuiet} onClick={wider} disabled={busy}>
-                  {t("wider", { km: RADII_KM[RADII_KM.indexOf(radius) + 1]! })}
-                </button>
-              )}
-              <p className="text-sm text-fg-secondary">{t("coverage")}</p>
-            </div>
-            <p className="mt-2 text-xs text-fg-tertiary">{t("osm")}</p>
-          </section>
-        )}
+            <p className="mt-1.5 text-sm">
+              <b>{t("goods.title")}.</b> {t("goods.body")}
+            </p>
+          </div>
+        </aside>
       </div>
-
-      <section className="mt-12 grid gap-4 sm:grid-cols-2" aria-label={t("soon.title")}>
-        <article className="card-soft">
-          <p className="kicker">{t("soon.badge")}</p>
-          <h2 className="mt-2 text-xl font-semibold tracking-tight">{t("abroad.title")}</h2>
-          <p className="mt-2 text-fg-secondary">{t("abroad.body")}</p>
-          <p className="mt-4">
-            <Link href={ROUTES.ask} className={btnQuiet}>
-              {t("abroad.cta")}
-            </Link>
-          </p>
-        </article>
-        <article className="card-soft">
-          <p className="kicker">{t("soon.badge")}</p>
-          <h2 className="mt-2 text-xl font-semibold tracking-tight">{t("goods.title")}</h2>
-          <p className="mt-2 text-fg-secondary">{t("goods.body")}</p>
-          <p className="mt-4">
-            <a href={EXTERNAL.orangecatServices} className={btnQuiet}>
-              {t("goods.cta")}
-            </a>
-          </p>
-        </article>
-      </section>
     </main>
   );
 }

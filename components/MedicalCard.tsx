@@ -7,7 +7,6 @@ import { btnPrimary, btnQuiet, chip, field, label, link, pageTitle } from "@/com
 import {
   buildCardText,
   cardLabels,
-  cardSections,
   cardSuggestions,
   cardTextTooLong,
   medicineLine,
@@ -60,9 +59,14 @@ export function MedicalCard() {
   const t = useTranslations("Card");
   const hydrated = useHydrated();
   return (
-    <div className="max-w-xl">
-      <h1 className={`${pageTitle} print:hidden`}>{t("title")}</h1>
-      <p className="mt-3 text-fg-secondary print:hidden">{t("privacy")}</p>
+    <div className="max-w-5xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <h1 className={pageTitle}>{t("title")}</h1>
+        <span className="inline-flex items-center gap-1.5 rounded-pill bg-accent-muted px-2.5 py-1 text-xs font-semibold text-accent-text">
+          {t("lock")}
+        </span>
+      </div>
+      <p className="mt-3 max-w-lede text-fg-secondary print:hidden">{t("lede")}</p>
       {hydrated && <Flow />}
     </div>
   );
@@ -193,124 +197,157 @@ function Form({
             }))
           : [];
 
+  const preview = fromDraft(draft);
+
   return (
-    <form onSubmit={submit} className="mt-6">
-      <p className="font-mono text-sm text-fg-secondary">
-        {t("step", { n: step + 1, total: STEPS.length })}
-      </p>
-
-      <div className="mt-3 grid gap-4">
-        {(name === "allergies" || name === "conditions") && lines(name)}
-
-        {name === "medicines" && (
-          <fieldset className="grid gap-3">
-            <legend className="mb-3 text-xl font-semibold">{words.medicines}</legend>
-            {draft.medicines.map((m, i) => (
-              <div key={i} className="flex flex-wrap items-end gap-2">
-                <label className="min-w-40 flex-1">
-                  <span className={label}>{t("medicine")}</span>
-                  <input
-                    className={`${field} mt-1`}
-                    maxLength={120}
-                    autoComplete="off"
-                    value={m.name}
-                    onChange={(e) => setMedicine(i, { name: e.target.value })}
-                  />
-                </label>
-                <label className="min-w-32 flex-1">
-                  <span className={label}>{t("dose")}</span>
-                  <input
-                    className={`${field} mt-1`}
-                    maxLength={200}
-                    autoComplete="off"
-                    value={m.dose}
-                    onChange={(e) => setMedicine(i, { dose: e.target.value })}
-                  />
-                </label>
-                {(m.name || m.dose) && (
-                  <button
-                    type="button"
-                    className={btnQuiet}
-                    aria-label={t("removeMedicine", { name: m.name || String(i + 1) })}
-                    onClick={() => {
-                      const rest = draft.medicines.filter((_, x) => x !== i);
-                      set({ medicines: rest.length ? rest : [BLANK] });
-                    }}
-                  >
-                    ×
-                  </button>
-                )}
-              </div>
-            ))}
-            <button
-              type="button"
-              className={`${link} min-h-11 justify-self-start`}
-              onClick={() => set({ medicines: [...draft.medicines, BLANK] })}
-            >
-              {t("addMedicine")}
-            </button>
-          </fieldset>
-        )}
-
-        {name === "contact" && (
-          <fieldset className="grid gap-3">
-            <legend className="mb-3 text-xl font-semibold">{words.contact}</legend>
-            {input("contactName", t("contactName"))}
-            {input("contactPhone", t("contactPhone"))}
-          </fieldset>
-        )}
-
-        {name === "about" && (
-          <>
-            {input("name", t("yourName"))}
-            {input("birth", t("birth"))}
-          </>
-        )}
-
-        {offered.length > 0 && (
-          <div>
-            <p className={label}>{t("fromFile")}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {offered.map((o) => (
-                <button
-                  key={o.key}
-                  type="button"
-                  className={chip}
-                  aria-label={t("add", { item: o.text })}
-                  onClick={o.add}
-                >
-                  <span aria-hidden="true">+&nbsp;</span>
-                  {o.text}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="mt-6">
-        <button
-          type="submit"
-          className={`${btnPrimary} w-full sm:w-auto`}
-          disabled={last && !filled}
+    <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      <form onSubmit={submit}>
+        <ol
+          className="mt-2 flex gap-1.5"
+          aria-label={t("step", { n: step + 1, total: STEPS.length })}
         >
-          {last ? t("show") : t("next")}
-        </button>
-        {last && !filled && <p className="mt-2 text-sm text-fg-secondary">{t("needOne")}</p>}
-      </div>
-      <p className="mt-3 flex flex-wrap gap-x-6">
-        {step > 0 && (
-          <button type="button" className={`${link} min-h-11`} onClick={() => onStep(step - 1)}>
-            {t("back")}
+          {STEPS.map((s, i) => (
+            <li key={s} className="flex-1">
+              <div className={`h-1 rounded-pill ${i <= step ? "bg-accent" : "bg-border"}`} />
+              <div className="mt-1.5 hidden text-xs text-fg-tertiary sm:block">
+                {i + 1}. {words[s === "about" ? "name" : s]}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-2 text-sm sm:hidden">
+          <b>{t("step", { n: step + 1, total: STEPS.length })}</b>
+        </p>
+
+        <div className="mt-3 grid gap-4">
+          {(name === "allergies" || name === "conditions") && lines(name)}
+
+          {name === "medicines" && (
+            <fieldset className="grid gap-3">
+              <legend className="mb-3 text-xl font-semibold">{words.medicines}</legend>
+              {draft.medicines.map((m, i) => (
+                <div key={i} className="flex flex-wrap items-end gap-2">
+                  <label className="min-w-40 flex-1">
+                    <span className={label}>{t("medicine")}</span>
+                    <input
+                      className={`${field} mt-1`}
+                      maxLength={120}
+                      autoComplete="off"
+                      value={m.name}
+                      onChange={(e) => setMedicine(i, { name: e.target.value })}
+                    />
+                  </label>
+                  <label className="min-w-32 flex-1">
+                    <span className={label}>{t("dose")}</span>
+                    <input
+                      className={`${field} mt-1`}
+                      maxLength={200}
+                      autoComplete="off"
+                      value={m.dose}
+                      onChange={(e) => setMedicine(i, { dose: e.target.value })}
+                    />
+                  </label>
+                  {(m.name || m.dose) && (
+                    <button
+                      type="button"
+                      className={btnQuiet}
+                      aria-label={t("removeMedicine", { name: m.name || String(i + 1) })}
+                      onClick={() => {
+                        const rest = draft.medicines.filter((_, x) => x !== i);
+                        set({ medicines: rest.length ? rest : [BLANK] });
+                      }}
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+              ))}
+              <button
+                type="button"
+                className={`${link} min-h-11 justify-self-start`}
+                onClick={() => set({ medicines: [...draft.medicines, BLANK] })}
+              >
+                {t("addMedicine")}
+              </button>
+            </fieldset>
+          )}
+
+          {name === "contact" && (
+            <fieldset className="grid gap-3">
+              <legend className="mb-3 text-xl font-semibold">{words.contact}</legend>
+              {input("contactName", t("contactName"))}
+              {input("contactPhone", t("contactPhone"))}
+            </fieldset>
+          )}
+
+          {name === "about" && (
+            <>
+              {input("name", t("yourName"))}
+              {input("birth", t("birth"))}
+            </>
+          )}
+
+          {offered.length > 0 && (
+            <div>
+              <p className={label}>{t("fromFile")}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {offered.map((o) => (
+                  <button
+                    key={o.key}
+                    type="button"
+                    className={chip}
+                    aria-label={t("add", { item: o.text })}
+                    onClick={o.add}
+                  >
+                    <span aria-hidden="true">+&nbsp;</span>
+                    {o.text}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-6">
+          <button
+            type="submit"
+            className={`${btnPrimary} w-full sm:w-auto`}
+            disabled={last && !filled}
+          >
+            {last ? t("show") : t("next")}
           </button>
-        )}
-        {!last && filled && (
-          <button type="button" className={`${link} min-h-11`} onClick={() => onStep(null)}>
-            {t("show")}
-          </button>
-        )}
-      </p>
-    </form>
+          {last && !filled && <p className="mt-2 text-sm text-fg-secondary">{t("needOne")}</p>}
+        </div>
+        <p className="mt-3 flex flex-wrap gap-x-6">
+          {step > 0 && (
+            <button type="button" className={`${link} min-h-11`} onClick={() => onStep(step - 1)}>
+              {t("back")}
+            </button>
+          )}
+          {!last && filled && (
+            <button type="button" className={`${link} min-h-11`} onClick={() => onStep(null)}>
+              {t("show")}
+            </button>
+          )}
+        </p>
+      </form>
+      {preview && (
+        <aside className="print:hidden">
+          <div className="kicker hidden lg:block">{t("soFar")}</div>
+          <details className="lg:hidden">
+            <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold">
+              {t("preview")}
+            </summary>
+            <div className="mt-3">
+              <Face card={preview} compact />
+            </div>
+          </details>
+          <div className="mt-3 hidden lg:block">
+            <Face card={preview} compact />
+          </div>
+        </aside>
+      )}
+    </div>
   );
 }
 
@@ -328,42 +365,92 @@ function qrPath(text: string): { size: number; d: string } | null {
 }
 
 /** The card itself: black on white whatever the theme, for a screen held up or a sheet of paper. */
-function Face({ card }: { card: Card }) {
+function Face({ card, compact = false }: { card: Card; compact?: boolean }) {
   const t = useTranslations("Card");
   const locale = useLocale();
+  const words = cardLabels(locale);
   const text = buildCardText(card, locale);
   const qr = qrPath(text);
+  const contact = [card.contactName, card.contactPhone].filter(Boolean).join(" · ");
   return (
-    <div className="medical-card">
-      <p className="medical-card-title">{cardLabels(locale).title}</p>
-      <dl>
-        {cardSections(card, locale).map((s) => (
-          <div key={s.label}>
-            <dt>{s.label}</dt>
-            {s.values.map((v, i) => (
-              <dd key={i}>{v}</dd>
-            ))}
-          </div>
-        ))}
-      </dl>
-      {card.contactPhone && (
-        <a className="medical-card-call" href={`tel:${card.contactPhone.replace(/[^\d+]/g, "")}`}>
-          {card.contactPhone}
-        </a>
+    <div className={compact ? "medical-card medical-card-compact" : "medical-card"}>
+      <div className="medical-card-head">
+        <p className="medical-card-title">{words.title}</p>
+        <p className="medical-card-emergency">{words.emergency}</p>
+      </div>
+      {(card.name || card.birth) && (
+        <p className="medical-card-who">
+          {card.name && <span>{card.name}</span>}
+          {card.birth && (
+            <span className="medical-card-born">
+              {words.birth} {card.birth}
+            </span>
+          )}
+        </p>
       )}
-      {qr && (
-        <figure>
-          <svg
-            viewBox={`0 0 ${qr.size} ${qr.size}`}
-            role="img"
-            aria-label={t("qr")}
-            shapeRendering="crispEdges"
-          >
-            <path d={qr.d} fill="#000" />
-          </svg>
-          <figcaption>{t("qrHint")}</figcaption>
-        </figure>
-      )}
+      <div className="medical-card-grid">
+        <div>
+          {card.allergies.length > 0 && (
+            <div className="medical-card-allergy">
+              <p className="medical-card-kicker">{words.allergies}</p>
+              {card.allergies.map((item) => (
+                <p key={item} className="medical-card-allergy-item">
+                  {item}
+                </p>
+              ))}
+            </div>
+          )}
+          {card.medicines.length > 0 && (
+            <div className="medical-card-block">
+              <p className="medical-card-kicker">{words.medicines}</p>
+              {card.medicines.map((m) => (
+                <p key={m.name} className="medical-card-line">
+                  {m.name}
+                  {m.dose ? <span> · {m.dose}</span> : null}
+                </p>
+              ))}
+            </div>
+          )}
+          {card.conditions.length > 0 && (
+            <div className="medical-card-block">
+              <p className="medical-card-kicker">{words.conditions}</p>
+              {card.conditions.map((item) => (
+                <p key={item} className="medical-card-line">
+                  {item}
+                </p>
+              ))}
+            </div>
+          )}
+          {contact && (
+            <div className="medical-card-block">
+              <p className="medical-card-kicker">{words.contact}</p>
+              {card.contactPhone ? (
+                <a
+                  className="medical-card-call"
+                  href={`tel:${card.contactPhone.replace(/[^\d+]/g, "")}`}
+                >
+                  {contact}
+                </a>
+              ) : (
+                <p className="medical-card-line">{contact}</p>
+              )}
+            </div>
+          )}
+        </div>
+        {qr && (
+          <figure className="medical-card-qr">
+            <svg
+              viewBox={`0 0 ${qr.size} ${qr.size}`}
+              role="img"
+              aria-label={t("qr")}
+              shapeRendering="crispEdges"
+            >
+              <path d={qr.d} fill="#000" />
+            </svg>
+            <figcaption>{t("qrHint")}</figcaption>
+          </figure>
+        )}
+      </div>
     </div>
   );
 }
@@ -395,37 +482,43 @@ function View({
         )
       )}
 
-      <div className="print-card">
-        <Face card={card} />
-      </div>
-
-      <div className="mt-6 print:hidden">
-        <button
-          type="button"
-          className={`${btnPrimary} w-full sm:w-auto`}
-          onClick={() => full.current?.showModal()}
-        >
-          {t("full")}
-        </button>
-        <p className="mt-3">
-          <button type="button" className={btnQuiet} onClick={() => window.print()}>
-            {t("print")}
-          </button>
-        </p>
-        <p className="mt-3 flex flex-wrap gap-x-6">
-          <button type="button" className={`${link} min-h-11`} onClick={onEdit}>
-            {t("edit")}
-          </button>
+      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="print-card">
+          <Face card={card} />
+        </div>
+        <div className="print:hidden">
           <button
             type="button"
-            className={`${link} min-h-11`}
-            onClick={() => {
-              if (window.confirm(t("confirmDelete"))) onDelete();
-            }}
+            className={`${btnPrimary} w-full`}
+            onClick={() => full.current?.showModal()}
           >
-            {t("delete")}
+            {t("full")}
           </button>
-        </p>
+          <p className="mt-3">
+            <button type="button" className={`${btnQuiet} w-full`} onClick={() => window.print()}>
+              {t("print")}
+            </button>
+          </p>
+          <p className="mt-3 flex flex-wrap justify-center gap-x-6">
+            <button type="button" className={`${link} min-h-11`} onClick={onEdit}>
+              {t("edit")}
+            </button>
+            <button
+              type="button"
+              className={`${link} min-h-11 text-status-negative`}
+              onClick={() => {
+                if (window.confirm(t("confirmDelete"))) onDelete();
+              }}
+            >
+              {t("delete")}
+            </button>
+          </p>
+          <div className="card-soft mt-4 text-sm text-fg-secondary">
+            <b className="text-fg-primary">{t("where")}</b>
+            <br />
+            {t("whereBody")}
+          </div>
+        </div>
       </div>
 
       {/* A native dialog: above everything on the page, closed by Escape, focus kept inside. */}

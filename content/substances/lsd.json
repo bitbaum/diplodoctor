@@ -1,0 +1,897 @@
+{
+  "slug": "lsd",
+  "name": {
+    "en": "LSD",
+    "de": "LSD"
+  },
+  "reviewStatus": "draft",
+  "lastChecked": "2026-12-13",
+  "sections": [
+    {
+      "id": "overview",
+      "title": {
+        "en": "What it is",
+        "de": "Was es ist"
+      },
+      "claims": [
+        {
+          "id": "lsd.ov1",
+          "text": {
+            "en": "LSD (lysergic acid diethylamide) is a synthetic psychedelic. It works mainly on the brain's serotonin system.",
+            "de": "LSD (Lysergsäurediethylamid) ist ein synthetisches Psychedelikum. Es wirkt vor allem auf das Serotoninsystem des Gehirns."
+          },
+          "sources": [
+            {
+              "id": "spLSD",
+              "quote": "LSD (lysergic acid diethylamide) is a hallucinogenic substance that is chemically synthesized."
+            },
+            {
+              "id": "holze2021",
+              "quote": "The full psychedelic effects of LSD are primarily mediated by serotonin 5-HT2A receptor activation."
+            }
+          ],
+          "evidence": "observational"
+        },
+        {
+          "id": "lsd.ov2",
+          "text": {
+            "en": "In Switzerland, psychedelics fall under the Narcotics Act (BetmG).",
+            "de": "In der Schweiz unterliegen Psychedelika dem Betäubungsmittelgesetz (BetmG)."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "Psychedelika unterliegen dem BetmG."
+            }
+          ],
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "title": {
+        "en": "Effects",
+        "de": "Wirkungen"
+      },
+      "claims": [
+        {
+          "id": "lsd.ef1",
+          "text": {
+            "en": "LSD changes how space, time and the body are perceived. Senses and feelings can become more intense, and mood can shift abruptly.",
+            "de": "LSD verändert das Erleben von Raum, Zeit und Körper. Sinneseindrücke und Gefühle können intensiver werden, die Stimmung kann abrupt umschlagen."
+          },
+          "sources": [
+            {
+              "id": "spLSD",
+              "quote": "LSD intensifies and alienates sensory perceptions and the sense of space-time. Mood and feelings can change abruptly."
+            },
+            {
+              "id": "emLSD",
+              "quote": "The perception of time may appear to slow down."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.ef2",
+          "text": {
+            "en": "Visual changes are typical: patterns, strong colours, objects that seem to move. Senses can mix, for example sounds that evoke colours (synaesthesia).",
+            "de": "Typisch sind Veränderungen beim Sehen: Muster, kräftige Farben, Gegenstände, die sich zu bewegen scheinen. Sinne können sich vermischen, etwa Töne, die Farben auslösen (Synästhesie)."
+          },
+          "sources": [
+            {
+              "id": "emLSD",
+              "quote": "Visual disturbances are perceived with eyes closed or open and may consist of geometric shapes or figures in patterns."
+            },
+            {
+              "id": "emLSD",
+              "quote": "Cross-sensory perception (synaesthesia)"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.ef3",
+          "text": {
+            "en": "The body reacts too: wider pupils, a faster heartbeat, higher blood pressure, sweating and sometimes nausea, mostly early on.",
+            "de": "Auch der Körper reagiert: weite Pupillen, schnellerer Puls, höherer Blutdruck, Schwitzen und manchmal Übelkeit, vor allem am Anfang."
+          },
+          "sources": [
+            {
+              "id": "emLSD",
+              "quote": "Physical effects (e.g. dilated pupils, mild hypertension and occasionally raised body temperature) appear first."
+            },
+            {
+              "id": "spLSD",
+              "quote": "slight breathing difficulties, palpitations, sweating, altered blood pressure and nausea may occur"
+            },
+            {
+              "id": "holze2021",
+              "quote": "LSD moderately increased blood pressure and heart rate."
+            }
+          ],
+          "evidence": "observational"
+        }
+      ]
+    },
+    {
+      "id": "duration",
+      "title": {
+        "en": "Onset and duration",
+        "de": "Beginn und Dauer"
+      },
+      "claims": [
+        {
+          "id": "lsd.du1",
+          "text": {
+            "en": "Effects usually begin 20 to 60 minutes after taking it by mouth and last about 8 to 12 hours. Some people feel low and tired for another 12 to 24 hours.",
+            "de": "Die Wirkung beginnt meist 20 bis 60 Minuten nach der Einnahme durch den Mund und dauert etwa 8 bis 12 Stunden. Manche fühlen sich danach noch 12 bis 24 Stunden niedergeschlagen und müde."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "Die Wirkung von LSD beginnt nach ungefähr 20 bis 60 Minuten und dauert zwischen 8 bis 12 Stunden."
+            },
+            {
+              "id": "infodrog",
+              "quote": "Einige Konsumierende fühlen sich während 12 bis 24 Stunden nach dem Ende der psychoaktiven Wirkung deprimiert und müde."
+            },
+            {
+              "id": "spLSD",
+              "quote": "Onset of action: after 20-60 min. Duration of action: approx. 8-12 hrs."
+            },
+            {
+              "id": "emLSD",
+              "quote": "the effects become apparent within about 30 minutes and may continue for 8 to 12 hours or more"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.du2",
+          "text": {
+            "en": "In a laboratory study with healthy adults, the average length of subjective effects rose from about 6.7 to 11 hours as the amount increased. LSD effects lasted clearly longer than those of psilocybin.",
+            "de": "In einer Laborstudie mit gesunden Erwachsenen stieg die mittlere Dauer der erlebten Wirkung mit der Menge von etwa 6,7 auf 11 Stunden. Die Wirkung von LSD hielt deutlich länger an als die von Psilocybin."
+          },
+          "sources": [
+            {
+              "id": "holze2021",
+              "quote": "The average duration of subjective effects increased from 6.7 to 11 h with increasing doses"
+            },
+            {
+              "id": "holze2022",
+              "quote": "LSD at both doses had clearly longer effect durations than psilocybin."
+            }
+          ],
+          "evidence": "observational"
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "title": {
+        "en": "Risks",
+        "de": "Risiken"
+      },
+      "claims": [
+        {
+          "id": "lsd.rk1",
+          "text": {
+            "en": "The main risks are psychological. The most likely one is overwhelming distress during the effect (a \"bad trip\"): panic, loss of orientation, paranoia.",
+            "de": "Die Hauptrisiken sind psychisch. Am wahrscheinlichsten ist überwältigende Belastung während der Wirkung (ein «Horrortrip»): Panik, Orientierungsverlust, Paranoia."
+          },
+          "sources": [
+            {
+              "id": "johnson2008",
+              "quote": "The most likely risk is overwhelming distress during drug action"
+            },
+            {
+              "id": "spLSD",
+              "quote": "loss of orientation, panic, paranoia"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.rk2",
+          "text": {
+            "en": "Panic reactions can be severe enough to need medical support. Most people recover within hours, but hallucinations have occasionally lasted up to 48 hours and psychotic states 3 to 4 days.",
+            "de": "Panikreaktionen können so stark sein, dass medizinische Hilfe nötig wird. Die meisten erholen sich innerhalb von Stunden, gelegentlich dauerten Halluzinationen bis zu 48 Stunden und psychotische Zustände 3 bis 4 Tage."
+          },
+          "sources": [
+            {
+              "id": "emLSD",
+              "quote": "may be sufficiently severe to require medical support"
+            },
+            {
+              "id": "emLSD",
+              "quote": "occasionally hallucinations last up to 48 hours and psychotic states for 3–4 days"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.rk3",
+          "text": {
+            "en": "The altered sense of space and time can lead to dangerous behaviour. Infodrog names accidents with serious or fatal injuries as the most health-threatening risk. The EUDA describes serious harm from irrational acts as extremely rare.",
+            "de": "Die veränderte Wahrnehmung von Raum und Zeit kann zu gefährlichem Verhalten führen. Infodrog nennt Unfälle mit schweren oder tödlichen Verletzungen als grösstes Gesundheitsrisiko. Die EUDA beschreibt schwere Folgen unüberlegter Handlungen als äusserst selten."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "Unfälle, die schwerwiegende oder gar tödliche Verletzungen zur Folge haben."
+            },
+            {
+              "id": "emLSD",
+              "quote": "Serious side effects often attributed to LSD such as irrational acts leading to suicide or accidental deaths, are extremely rare."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.rk4",
+          "text": {
+            "en": "Prolonged psychosis, lasting days or longer, is less common but has been described. Its cause is hard to establish; the people affected appear to have had a mental illness beforehand. Swiss services say a trigger even after a single use cannot be ruled out.",
+            "de": "Eine länger anhaltende Psychose, die Tage oder länger dauert, ist seltener, wurde aber beschrieben. Die Ursache ist schwer zu klären; die Betroffenen scheinen schon vorher psychisch erkrankt gewesen zu sein. Schweizer Fachstellen sagen, ein Auslöser schon bei einmaligem Gebrauch sei nicht auszuschliessen."
+          },
+          "sources": [
+            {
+              "id": "johnson2008",
+              "quote": "Less common are prolonged psychoses triggered by hallucinogens."
+            },
+            {
+              "id": "johnson2008",
+              "quote": "it appears that individuals who experience such reactions have premorbid mental illness before taking hallucinogens"
+            },
+            {
+              "id": "spLSD",
+              "quote": "There is a risk - even with single use - that psychoses can be triggered."
+            },
+            {
+              "id": "infodrog",
+              "quote": "Es ist unklar, ob bereits ab der ersten Einnahme und auch bei einer kleinen Dosis latente psychische Störungen ausgelöst werden können"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.rk5",
+          "text": {
+            "en": "Some people have flashback-like perception changes afterwards. Infodrog says they can appear up to 2 to 3 months later and are likelier after a bad trip. A lasting form (HPPD) is rare and poorly understood.",
+            "de": "Manche erleben danach Flashbacks, also wiederkehrende Wahrnehmungsveränderungen. Infodrog nennt bis zu 2 bis 3 Monate danach und eine höhere Wahrscheinlichkeit nach einem Horrortrip. Eine anhaltende Form (HPPD) ist selten und wenig verstanden."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "sie können bis zu 2–3 Monate nach dem letzten Konsum auftreten"
+            },
+            {
+              "id": "infodrog",
+              "quote": "Die Wahrscheinlichkeit eines Flashbacks ist erhöht, wenn zuvor ein"
+            },
+            {
+              "id": "martinotti2018",
+              "quote": "is a rare, and therefore, poorly understood condition linked to hallucinogenic drugs consumption"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.rk6",
+          "text": {
+            "en": "Physical toxicity is low: reviews describe LSD as well tolerated physically, with no shown organ damage and no dependence. The documented harms are mostly psychological, or come from accidents and uncontrolled use.",
+            "de": "Die körperliche Giftigkeit ist gering: Übersichtsarbeiten beschreiben LSD als körperlich gut verträglich, ohne nachgewiesene Organschäden und ohne Abhängigkeit. Die belegten Schäden sind meist psychisch oder entstehen durch Unfälle und unkontrollierten Gebrauch."
+          },
+          "sources": [
+            {
+              "id": "passie2008",
+              "quote": "LSD is physiologically well tolerated and psychological reactions can be controlled in a medically supervised setting, but complications may easily result from uncontrolled use by layman."
+            },
+            {
+              "id": "johnson2008",
+              "quote": "Hallucinogens generally possess relatively low physiological toxicity, and have not been shown to result in organ damage or neuropsychological deficits"
+            },
+            {
+              "id": "emLSD",
+              "quote": "Like other hallucinogens, dependence does not occur."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.rk8",
+          "text": {
+            "en": "A 2025 systematic review and meta-analysis of human studies, most of them low quality, put psychedelic-induced psychosis at about 0.002% in population studies, 0.2% in uncontrolled trials and 0.6% in randomised trials. In uncontrolled trials that included people with schizophrenia, 3.8% developed long-lasting psychotic symptoms. The authors say schizophrenia may not be a definite exclusion in trials, but recommend a conservative approach until better data exist. The review covers several substances, MDMA included. This is about supervised clinical trials, not use outside them. People with schizophrenia or a psychotic disorder should not take these substances (see \"Who should not take it\").",
+            "de": "Eine systematische Übersicht mit Metaanalyse von 2025, überwiegend aus Studien geringer Qualität, schätzte psychedelikainduzierte Psychosen auf etwa 0,002 % in Bevölkerungsstudien, 0,2 % in unkontrollierten Studien und 0,6 % in randomisierten Studien. In unkontrollierten Studien mit Personen mit Schizophrenie entwickelten 3,8 % langanhaltende psychotische Symptome. Die Autoren halten Schizophrenie in Studien nicht für ein sicheres Ausschlusskriterium, empfehlen aber bis zu besseren Daten ein vorsichtiges Vorgehen. Die Übersicht umfasst mehrere Substanzen, darunter MDMA. Es geht um überwachte klinische Studien, nicht um den Gebrauch ausserhalb davon. Personen mit Schizophrenie oder einer psychotischen Störung sollten diese Substanzen nicht einnehmen (siehe «Wer es nicht einnehmen sollte»)."
+          },
+          "sources": [
+            {
+              "id": "sabe2025",
+              "quote": "Meta-analysis of nine studies showed an incidence of psychedelic-induced psychosis at 0.002% in population studies, 0.2% in UCTs, and 0.6% in RCTs."
+            },
+            {
+              "id": "sabe2025",
+              "quote": "In UCTs including individuals with schizophrenia, 3.8% developed long-lasting psychotic symptoms."
+            },
+            {
+              "id": "sabe2025",
+              "quote": "a conservative approach is recommended until further data is available"
+            },
+            {
+              "id": "sabe2025",
+              "quote": "most of which were low quality"
+            },
+            {
+              "id": "sabe2025",
+              "quote": "Our pre-registered protocol (CRD42023399591) covered: LSD, psilocybin, mescaline, DMT, and MDMA"
+            },
+            {
+              "id": "sabe2025",
+              "quote": "Persons with schizophrenia are excluded from psychedelic-assisted therapy due to concerns about the risk of triggering or worsening psychosis."
+            }
+          ],
+          "note": "Covers LSD, psilocybin, mescaline, DMT and MDMA together, not LSD alone.",
+          "evidence": "systematic-review"
+        },
+        {
+          "id": "lsd.rk7",
+          "text": {
+            "en": "Two large US surveys of people who reported their own past use found no independent link between psychedelic use and later mental health problems. Surveys like these show statistical associations only.",
+            "de": "Zwei grosse US-Umfragen unter Personen, die ihren früheren Gebrauch selbst angaben, fanden keinen unabhängigen Zusammenhang zwischen Psychedelika-Gebrauch und späteren psychischen Problemen. Solche Umfragen zeigen nur statistische Zusammenhänge."
+          },
+          "sources": [
+            {
+              "id": "krebs2013",
+              "quote": "We did not find use of psychedelics to be an independent risk factor for mental health problems."
+            },
+            {
+              "id": "johansen2015",
+              "quote": "We failed to find evidence that psychedelic use is an independent risk factor for mental health problems."
+            },
+            {
+              "id": "krebs2013",
+              "quote": "21,967 respondents (13.4% weighted) reported lifetime psychedelic use"
+            }
+          ],
+          "note": "Survey limits are our reading of the abstract wording (self-reported use; association, not cause). Nerd's N2 brief says read the results section of Krebs 2013 before quoting an association: only the abstract was opened here.",
+          "evidence": "observational"
+        },
+        {
+          "id": "lsd.rk9",
+          "text": {
+            "en": "Serotonin syndrome: a Swiss emergency-medicine review (2025) lists serotonin syndrome, with high blood pressure, high body temperature and seizures, among the possible signs of intoxication with hallucinogens such as LSD. The Zurich service says it can be seen especially when serotonergic drugs are combined with MAO inhibitors. If signs appear, see the 144 box.",
+            "de": "Serotoninsyndrom: Eine Schweizer Übersichtsarbeit zur Notfallmedizin (2025) nennt das Serotoninsyndrom, mit hohem Blutdruck, hoher Körpertemperatur und Krampfanfällen, unter den möglichen Zeichen einer Vergiftung durch Halluzinogene wie LSD. Die Zürcher Stelle schreibt, es sei besonders bei der Kombination serotonerger Medikamente mit MAO-Hemmern zu beobachten. Bei Anzeichen siehe den 144-Kasten."
+          },
+          "sources": [
+            {
+              "id": "swissED2025",
+              "quote": "Hallucinogens (LSD, psilocybin, lysergamide-type NPS) Visual/auditory hallucinations, agitation, delirium, panic attacks, serotonin syndrome (HTN, hyperthermia, seizures)"
+            },
+            {
+              "id": "spEmergency",
+              "quote": "can be observed especially with a combined use of serotonergic drugs with MAO in"
+            }
+          ],
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "notFor",
+      "title": {
+        "en": "Who should not take it",
+        "de": "Wer es nicht einnehmen sollte"
+      },
+      "claims": [
+        {
+          "id": "lsd.nf1",
+          "text": {
+            "en": "Who should not take it: people with their own history of schizophrenia or another psychotic disorder, or of bipolar I or II disorder, and people with a family history of these disorders (a first- or second-degree relative). Safety guidelines treat these as the most important conditions to exclude.",
+            "de": "Wer es nicht einnehmen sollte: Personen mit eigener Vorgeschichte von Schizophrenie oder einer anderen psychotischen Störung oder einer Bipolar-I- oder -II-Störung sowie Personen mit diesen Störungen in der Familie (Verwandte ersten oder zweiten Grades). Sicherheitsleitlinien behandeln dies als die wichtigsten Ausschlussgründe."
+          },
+          "sources": [
+            {
+              "id": "johnson2008",
+              "quote": "individuals are excluded who have a current or past history of meeting DSM-IV criteria for schizophrenia or other psychotic disorders (unless substance-induced or due to a medical condition), or bipolar I or II disorder, which are the most important conditions to exclude for ensuring safety."
+            },
+            {
+              "id": "johnson2008",
+              "quote": "We also exclude those with a first or second-degree relative with these disorders."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.nf2",
+          "text": {
+            "en": "The Zurich harm-reduction service lists further groups who should refrain: heart and circulatory disease, epilepsy, mental health problems, paranoid personality disorder, people taking neuroleptics, and pregnancy.",
+            "de": "Die Zürcher Schadensminderungsstelle nennt weitere Gruppen, die verzichten sollten: Herz- und Kreislaufleiden, Epilepsie, psychische Probleme, paranoide Persönlichkeitsstörung, Menschen unter Neuroleptika und Schwangere."
+          },
+          "sources": [
+            {
+              "id": "spLSD",
+              "quote": "People with cardiovascular diseases, epilepsy, mental problems or diseases, psychoses, paranoid personality disorders, people who need to take neuroleptics* or pregnant women should refrain from using LSD."
+            },
+            {
+              "id": "infodrog",
+              "quote": "Deshalb wird vom Konsum psychedelischer Substanzen während einer Schwangerschaft abgeraten."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.nf3",
+          "text": {
+            "en": "Lithium is a known concern. In a study of online experience reports, 47% of 62 reports of a psychedelic taken with lithium involved seizures, against none of 34 reports with lamotrigine. The authors call this provisional and say more research is needed.",
+            "de": "Lithium ist ein bekanntes Problem. In einer Auswertung von Online-Erfahrungsberichten betrafen 47 % von 62 Berichten über ein Psychedelikum zusammen mit Lithium Krampfanfälle, bei Lamotrigin keiner von 34. Die Autoren nennen das vorläufig und sehen weiteren Forschungsbedarf."
+          },
+          "sources": [
+            {
+              "id": "nayak2021",
+              "quote": "47% of 62 lithium plus psychedelic reports involved seizures"
+            },
+            {
+              "id": "nayak2021",
+              "quote": "none of 34 lamotrigine reports did"
+            },
+            {
+              "id": "nayak2021",
+              "quote": "Although further research is needed, we provisionally conclude that psychedelic use may pose a significant seizure risk for patients on lithium."
+            }
+          ],
+          "note": "Reports cover classic psychedelics (LSD or psilocybin) from Erowid, Shroomery and Reddit; self-reports, not a trial.",
+          "evidence": "observational"
+        },
+        {
+          "id": "lsd.nf4",
+          "text": {
+            "en": "Other medicines change the effect. Safety guidelines say lithium, tricyclic antidepressants and the antipsychotic haloperidol can strengthen it. Safety guidelines distinguish timing for serotonin reuptake inhibitors: acute use has been shown to strengthen hallucinogen effects, chronic use to weaken them. In one interview study, 28 of 32 people on such antidepressants reported a decrease or near loss of the LSD effect.",
+            "de": "Andere Medikamente verändern die Wirkung. Sicherheitsleitlinien nennen Lithium, trizyklische Antidepressiva und das Antipsychotikum Haloperidol als Verstärker. Sicherheitsleitlinien unterscheiden bei Serotonin-Wiederaufnahmehemmern nach der Dauer: Eine akute Einnahme verstärkt nachweislich die Wirkung von Halluzinogenen, eine chronische schwächt sie ab. In einer Interviewstudie berichteten 28 von 32 Personen unter solchen Antidepressiva von einer Abnahme oder fast vollständigem Verlust der LSD-Wirkung."
+          },
+          "sources": [
+            {
+              "id": "johnson2008",
+              "quote": "chronic administration of tricyclic antidepressants and lithium"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "the antipsychotic medication haloperidol"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "have been shown to decrease sensitivity to hallucinogens"
+            },
+            {
+              "id": "bonson1996",
+              "quote": "Twenty-eight out of 32 subjects (88%)"
+            },
+            {
+              "id": "bonson1996",
+              "quote": "subjective decrease or virtual elimination of their responses to LSD"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "acute administration of serotonin reuptake inhibitors (Fiorella et al., 1996)"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "have been shown to potentiate hallucinogen effects"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "Chronic administration of serotonin reuptake inhibitors (Stolz et al., 1983; Strassman, 1992; Bonson et al., 1996) and monoamine oxidase inhibitors (Bonson and Murphy, 1996) have been shown to decrease sensitivity to hallucinogens"
+            }
+          ],
+          "note": "Johnson 2008 attributes these findings to earlier studies (Bonson and Murphy 1996, Fiorella 1996, Vollenweider 1998); those originals were not opened. Bonson 1996 abstract was.",
+          "evidence": "observational"
+        },
+        {
+          "id": "lsd.nf6",
+          "text": {
+            "en": "The Zurich service advises against these medicines and combinations: taking tramadol with psychedelics, because it lowers the threshold for seizures; combining LSD with lithium, because of an increased risk of psychosis and stroke; and taking LSD while on tricyclic antidepressants, because of an increased risk of bad trips, psychosis and strokes. Its emergency page says serotonin syndrome can be seen especially when serotonergic drugs are combined with MAO inhibitors.",
+            "de": "Die Zürcher Stelle rät von diesen Medikamenten und Kombinationen ab: Tramadol zusammen mit Psychedelika, weil es die Schwelle für Krampfanfälle senkt; LSD zusammen mit Lithium, wegen eines erhöhten Risikos für Psychosen und Hirnschlag; und LSD unter trizyklischen Antidepressiva, wegen eines erhöhten Risikos für Horrortrips, Psychosen und Hirnschläge. Auf ihrer Notfallseite steht, ein Serotoninsyndrom sei besonders bei der Kombination serotonerger Medikamente mit MAO-Hemmern zu beobachten."
+          },
+          "sources": [
+            {
+              "id": "spLSD",
+              "quote": "Do not consume tramadol if you are using psychedelic substances. Tramadol lowers the threshold for seizures."
+            },
+            {
+              "id": "spLSD",
+              "quote": "Refrain from mixed use with lithium. There is an increased risk of psychosis and stroke."
+            },
+            {
+              "id": "spLSD",
+              "quote": "Refrain from using LSD if you are taking tricyclic antidepressants"
+            },
+            {
+              "id": "spLSD",
+              "quote": "There is an increased risk for bathroom trips, psychosis, and strokes."
+            },
+            {
+              "id": "spEmergency",
+              "quote": "can be observed especially with a combined use of serotonergic drugs with MAO inhibitors"
+            }
+          ],
+          "note": "The English saferparty page says 'bathroom trips', apparently a translation error; the page says 'bad trips'. Johnson 2008 statements on lithium and tricyclics remain second-hand (flag 7).",
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.nf5",
+          "text": {
+            "en": "Research protocols ask about every medicine, including over-the-counter supplements such as St John's wort, because some affect the serotonin system.",
+            "de": "Forschungsprotokolle fragen nach allen Medikamenten, auch rezeptfreien Präparaten wie Johanniskraut, weil einige das Serotoninsystem beeinflussen."
+          },
+          "sources": [
+            {
+              "id": "johnson2008",
+              "quote": "5-hydroxytryptophan and St. John's Wort may affect serotonergic function"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "We also advise investigators to include questions concerning over-the-counter dietary supplements in addition to prescription medications"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.nf7",
+          "text": {
+            "en": "Pregnancy and breastfeeding: Swiss psychiatric treatment recommendations, written for the medical use of psychedelics, do not recommend LSD, psilocybin or MDMA in pregnancy or while breastfeeding, because data on safety and effect are lacking. The Alcohol and Drug Foundation (Australia) says the best advice at the moment is to avoid LSD if you are pregnant, trying to become pregnant or breastfeeding.",
+            "de": "Schwangerschaft und Stillzeit: Schweizer psychiatrische Behandlungsempfehlungen, verfasst für die medizinische Anwendung von Psychedelika, empfehlen LSD, Psilocybin und MDMA in der Schwangerschaft und Stillzeit nicht, weil Daten zu Sicherheit und Wirkung fehlen. Die Alcohol and Drug Foundation (Australien) schreibt, derzeit sei der beste Rat, LSD zu meiden, wenn Sie schwanger sind, schwanger werden möchten oder stillen."
+          },
+          "sources": [
+            {
+              "id": "sgpp2024",
+              "quote": "Behandlungsempfehlungen zur medizinischen Anwendung von Psychedelika veröffentlicht"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "Wichtigste Nebenwirkungen, Kontraindikationen und entsprechende Vorsichtsmassnahmen von Psilocybin, LSD und MDMA"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "Schwangerschaft fehlende Sicherheits- und Nicht empfohlen und Stillzeit Wirksamkeitsdaten"
+            },
+            {
+              "id": "adfLSD",
+              "quote": "At the moment, the best advice is to avoid using LSD if you are pregnant, trying to become pregnant, or breastfeeding."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.nf8",
+          "text": {
+            "en": "High blood pressure and heart or brain blood-vessel disease: the same Swiss recommendations, written for medical use, list uncontrolled high blood pressure, coronary heart disease and cerebral or aneurysmal blood-vessel disease as reasons not to give LSD, psilocybin or MDMA.",
+            "de": "Bluthochdruck und Herz- oder Hirngefässleiden: Dieselben Schweizer Empfehlungen, verfasst für die medizinische Anwendung, nennen unkontrollierten Bluthochdruck, koronare Herzkrankheit sowie zerebrale oder aneurysmatische Gefässerkrankungen als Gründe, LSD, Psilocybin oder MDMA nicht zu geben."
+          },
+          "sources": [
+            {
+              "id": "sgpp2024",
+              "quote": "Behandlungsempfehlungen zur medizinischen Anwendung von Psychedelika veröffentlicht"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "Wichtigste Nebenwirkungen, Kontraindikationen und entsprechende Vorsichtsmassnahmen von Psilocybin, LSD und MDMA"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "unkontrollierter"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "Bluthochdruck, koronare"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "zerebrale"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "oder aneurysmatische"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "Gefässerkrankungen"
+            }
+          ],
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "dose",
+      "title": {
+        "en": "How risk grows: amount, setting, adulteration",
+        "de": "Wie das Risiko steigt: Menge, Umgebung, Verunreinigung"
+      },
+      "claims": [
+        {
+          "id": "lsd.ds1",
+          "text": {
+            "en": "Amount: in a controlled study the effect grew with the amount, and at higher amounts the loss of the sense of self and anxiety kept increasing. The EUDA says duration and intensity are dose-dependent.",
+            "de": "Menge: In einer kontrollierten Studie wuchs die Wirkung mit der Menge, und bei höheren Mengen nahmen Ich-Auflösung und Angst weiter zu. Die EUDA schreibt, Dauer und Intensität hängen von der Menge ab."
+          },
+          "sources": [
+            {
+              "id": "holze2021",
+              "quote": "ego dissolution and anxiety increased further at a dose above"
+            },
+            {
+              "id": "emLSD",
+              "quote": "The duration and intensity of effects are dose-dependant."
+            }
+          ],
+          "evidence": "observational"
+        },
+        {
+          "id": "lsd.ds2",
+          "text": {
+            "en": "Set and setting: mood, expectations, company and surroundings shape the experience. Research settings use preparation, a safe room and at least two trained supporters, and report few lasting problems under those conditions.",
+            "de": "Set und Setting: Stimmung, Erwartungen, Gesellschaft und Umgebung prägen das Erleben. Forschungssettings arbeiten mit Vorbereitung, einem sicheren Raum und mindestens zwei geschulten Begleitpersonen und berichten unter diesen Bedingungen wenige bleibende Probleme."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "deren Grundstimmung («Set») sowie die Situation und die Umgebung («Setting») das Konsumerlebnis"
+            },
+            {
+              "id": "spLSD",
+              "quote": "The LSD effect is very strongly dependent on drug, set and setting."
+            },
+            {
+              "id": "johnson2008",
+              "quote": "careful volunteer preparation, a safe physical session environment"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "Persisting adverse reactions are rare when research is conducted along these guidelines."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.ds3",
+          "text": {
+            "en": "Adulteration and strength: in 2024 the City of Zurich's drug information centre analysed 192 blotters and pills sold as LSD. The amount of LSD per piece varied more than eighty-fold, and 10.4% contained an unexpected active substance. The report says its results are not representative of the whole market.",
+            "de": "Verunreinigung und Stärke: 2024 analysierte das Drogeninformationszentrum der Stadt Zürich 192 als LSD verkaufte Filze und Pillen. Der LSD-Gehalt pro Stück schwankte um mehr als das Achtzigfache, und 10,4 % enthielten eine unerwartete wirksame Substanz. Der Bericht hält fest, die Ergebnisse seien nicht repräsentativ für den ganzen Markt."
+          },
+          "sources": [
+            {
+              "id": "dizLSD2024",
+              "quote": "2024 wurden im Drogeninformationszentrum (DIZ) Zürich 192 als LSD deklarierte Filze"
+            },
+            {
+              "id": "dizLSD2024",
+              "quote": "2024 enthielten 10.4 % (-4.3 %) der als LSD deklarierten Filze und Pillen unerwartete pharmakologisch wirksame Substanzen."
+            },
+            {
+              "id": "dizLSD2024",
+              "quote": "Die Spannweite reichte von"
+            },
+            {
+              "id": "dizLSD2024",
+              "quote": "sind nicht repräsentativ für den gesamten"
+            }
+          ],
+          "note": "Factor computed by us from the report's range (3.8 to 316.3 micrograms per piece; 316.3/3.8 = 83). The figures are deliberately not shown on the page.",
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.ds4",
+          "text": {
+            "en": "A different drug on the paper can be more dangerous. The Zurich report found one sample that held only DOC instead of LSD. DOC sets in as late as 3 hours after taking and can last up to 20 hours, so people may take more and overdose. NBOMe compounds, a class of potent designer hallucinogens often sold on blotter paper, have caused severe intoxications and deaths.",
+            "de": "Ein anderer Stoff auf dem Papier kann gefährlicher sein. Der Zürcher Bericht fand eine Probe, die statt LSD nur DOC enthielt. DOC wirkt erst bis zu 3 Stunden nach der Einnahme und kann bis zu 20 Stunden dauern, sodass Nachdosieren und eine Überdosis möglich sind. NBOMe-Verbindungen, eine Gruppe starker Designer-Halluzinogene, die oft auf Löschpapier verkauft werden, haben schwere Vergiftungen und Todesfälle verursacht."
+          },
+          "sources": [
+            {
+              "id": "dizLSD2024",
+              "quote": "Bei dem einen falsch deklarierten Filz enthielt die Probe anstatt LSD ausschliesslich das Phenethylamin DOC"
+            },
+            {
+              "id": "dizLSD2024",
+              "quote": "Aufgrund des späten Wirkungseintritts von DOC (bis zu 3 Stunden nach der Einnahme) besteht – vor allem bei einer Verwechslung mit LSD – die Gefahr, dass nachdosiert und dadurch überdosiert wird."
+            },
+            {
+              "id": "dizLSD2024",
+              "quote": "DOC weist eine sehr lange Wirkdauer von bis zu 20 Stunden auf"
+            },
+            {
+              "id": "emNbome",
+              "quote": "25I-NBOMe has typically been seized as 'blotters' or paper 'trips'"
+            },
+            {
+              "id": "poklis2015",
+              "quote": "Like many low dose hallucinogenic drugs these compounds are often sold on blotter paper."
+            },
+            {
+              "id": "poklis2015",
+              "quote": "These drugs have been the cause of severe intoxications and even deaths."
+            }
+          ],
+          "evidence": "observational"
+        },
+        {
+          "id": "lsd.ds5",
+          "text": {
+            "en": "Combinations are unpredictable. Taking a psychedelic with other psychoactive substances, including medicines and alcohol, can strengthen, weaken or change the effects with unforeseeable results.",
+            "de": "Kombinationen sind unberechenbar. Ein Psychedelikum zusammen mit anderen psychoaktiven Substanzen, auch Medikamenten und Alkohol, kann die Wirkungen mit unabsehbaren Folgen verstärken, abschwächen oder verändern."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "kann die Wirkungen der Substanzen mit unabsehbaren Folgen verstärken, abschwächen oder verändern"
+            }
+          ],
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "call144",
+      "title": {
+        "en": "When to call 144",
+        "de": "Wann soll man die 144 anrufen?"
+      },
+      "sharedFile": "call-144.json"
+    },
+    {
+      "id": "research",
+      "title": {
+        "en": "What research says about medical use",
+        "de": "Was die Forschung zur medizinischen Anwendung sagt"
+      },
+      "claims": [
+        {
+          "id": "lsd.rs1",
+          "text": {
+            "en": "LSD was used in psychotherapy until the 1960s. After it was placed under international control in 1971, medical research largely stopped until the 1990s, when interest returned.",
+            "de": "LSD wurde bis in die 1960er-Jahre in der Psychotherapie eingesetzt. Nach der internationalen Unterstellung 1971 kam die medizinische Forschung bis in die 1990er-Jahre weitgehend zum Erliegen, dann kehrte das Interesse zurück."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "LSD wurde bis in die 1960er-Jahre in der Therapie eingesetzt."
+            },
+            {
+              "id": "infodrog",
+              "quote": "Dies führte zum Ende der medizinischen LSD-Forschung bis in die 1990er-Jahre."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.rs2",
+          "text": {
+            "en": "A small pilot trial by a Swiss team gave LSD-assisted psychotherapy to 12 patients with anxiety linked to life-threatening illness. Anxiety scores were lower at 2 months and stayed lower at 12 months, with no treatment-related serious adverse events. The authors say larger controlled studies are needed.",
+            "de": "Eine kleine Pilotstudie eines Schweizer Teams gab 12 Patientinnen und Patienten mit Angst bei lebensbedrohlicher Krankheit LSD-gestützte Psychotherapie. Die Angstwerte waren nach 2 Monaten tiefer und blieben es nach 12 Monaten, ohne behandlungsbedingte schwere Nebenwirkungen. Die Autoren halten grössere kontrollierte Studien für nötig."
+          },
+          "sources": [
+            {
+              "id": "gasser2014",
+              "quote": "in 12 patients with anxiety associated with life-threatening diseases"
+            },
+            {
+              "id": "gasser2014",
+              "quote": "STAI reductions were sustained for 12 months."
+            },
+            {
+              "id": "gasser2014",
+              "quote": "no acute or chronic adverse effects persisting beyond 1 day after treatment or treatment-related serious adverse events"
+            },
+            {
+              "id": "gasser2014",
+              "quote": "suggesting that larger controlled studies are warranted"
+            }
+          ],
+          "note": "Authors are affiliated with Solothurn and Bern, Switzerland (author block). n=12, partly open-label crossover.",
+          "evidence": "rct"
+        },
+        {
+          "id": "lsd.rs3",
+          "text": {
+            "en": "In its 2024 overview the EUDA lists end-of-life anxiety and substance-related disorders as conditions LSD has been trialled for. It notes that many studies have methodological limits, for example with blinding, and that no classical psychedelic was approved as a medicine in the EU at the time of writing.",
+            "de": "In seiner Übersicht von 2024 nennt die EUDA Angst am Lebensende und Suchterkrankungen als Bereiche, in denen LSD erprobt wurde. Sie hält fest, dass viele Studien methodische Grenzen haben, etwa bei der Verblindung, und dass zum Zeitpunkt des Textes kein klassisches Psychedelikum in der EU als Arzneimittel zugelassen war."
+          },
+          "sources": [
+            {
+              "id": "emFaq",
+              "quote": "LSD has been trialled to treat end-of-life anxiety and substance-related disorders."
+            },
+            {
+              "id": "emFaq",
+              "quote": "a large number of studies still present methodological challenges"
+            },
+            {
+              "id": "emFaq",
+              "quote": "At the time of writing in 2024, no classical psychedelics have been approved by any regulatory mechanisms at the Member State or EU level for the medical treatment of neuropsychiatric disorders."
+            }
+          ],
+          "note": "EUDA page last updated 30 July 2024. Status in Dec 2026 is not verified: re-check before publishing.",
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "lsd.rs4",
+          "text": {
+            "en": "In Switzerland LSD and psilocybin are not registered as medicines. The Federal Office of Public Health (BAG) can grant a special permit for limited medical use. Only the treating doctor can apply, with the patient's written consent. Patients cannot apply themselves.",
+            "de": "In der Schweiz sind LSD und Psilocybin nicht als Arzneimittel zugelassen. Das Bundesamt für Gesundheit (BAG) kann eine Ausnahmebewilligung für die beschränkte medizinische Anwendung erteilen. Nur die behandelnde Ärztin oder der behandelnde Arzt kann ein Gesuch mit schriftlicher Einwilligung der Patientin oder des Patienten einreichen. Direkte Gesuche von Patienten sind nicht zulässig."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "Zurzeit sind Psilocybin und LSD nicht als Medikamente erfasst, aber das BAG stellt Sonderbewilligungen aus"
+            },
+            {
+              "id": "bagLimited",
+              "quote": "Nur die behandelnden Ärztinnen oder Ärzte können ein Gesuch, ergänzt mit der schriftlichen Einwilligung des Patienten, einreichen."
+            },
+            {
+              "id": "bagLimited",
+              "quote": "Direkt von den Patientinnen/den Patienten eingereichte Gesuche sind nicht zulässig."
+            }
+          ],
+          "note": "Legal wording: Solon should confirm (D2 owns the full explainer).",
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": {
+        "en": "History of medicine",
+        "de": "Geschichte der Medizin"
+      },
+      "claims": [
+        {
+          "id": "lsd.hx1",
+          "text": {
+            "en": "LSD was used in psychotherapy until the 1960s. After it was placed under international control in 1971, medical research largely stopped until the 1990s, when interest returned.",
+            "de": "LSD wurde bis in die 1960er-Jahre in der Psychotherapie eingesetzt. Nach der internationalen Unterstellung 1971 kam die medizinische Forschung bis in die 1990er-Jahre weitgehend zum Erliegen, dann kehrte das Interesse zurück."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "LSD wurde bis in die 1960er-Jahre in der Therapie eingesetzt."
+            },
+            {
+              "id": "infodrog",
+              "quote": "Dies führte zum Ende der medizinischen LSD-Forschung bis in die 1990er-Jahre."
+            }
+          ],
+          "evidence": "expert-opinion"
+        }
+      ]
+    }
+  ],
+  "kind": "substance",
+  "smiles": "CCN(CC)C(=O)[C@H]1CN([C@@H]2Cc3c[nH]c4cccc(c34)C2=C1)C",
+  "summary": {
+    "text": {
+      "en": "LSD (lysergic acid diethylamide) is a synthetic psychedelic. It works mainly on the brain's serotonin system.",
+      "de": "LSD (Lysergsäurediethylamid) ist ein synthetisches Psychedelikum. Es wirkt vor allem auf das Serotoninsystem des Gehirns."
+    },
+    "sources": [
+      {
+        "id": "spLSD",
+        "quote": "LSD (lysergic acid diethylamide) is a hallucinogenic substance that is chemically synthesized."
+      }
+    ],
+    "evidence": "expert-opinion"
+  },
+  "dependence": {
+    "level": "low",
+    "text": {
+      "en": "Published sources describe little or no typical dependence for this substance. That is not a statement that use is safe.",
+      "de": "Publizierte Quellen beschreiben geringe oder keine typische Abhängigkeit von dieser Substanz. Das heisst nicht, dass der Konsum sicher ist."
+    },
+    "sources": [
+      {
+        "id": "emLSD",
+        "quote": "Like other hallucinogens, dependence does not occur."
+      }
+    ],
+    "evidence": "expert-opinion"
+  }
+}

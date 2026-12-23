@@ -1,5 +1,9 @@
 # Diplodoctor
 
+created_date: 2026-09-10
+last_modified_date: 2026-12-23
+last_modified_summary: Design overhaul, reusable kit, and neutral item schema behind a flag.
+
 One health platform. Your own health file, kept on your device; a symptom
 check-in by voice or text with urgency and red-flag rules; measurements and
 trends (weight, blood pressure, glucose and more); lab reports read with you;
@@ -210,6 +214,7 @@ variable with what it does:
 | Variable                                                                               | Effect                                                                                          |
 | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `DATABASE_URL`                                                                         | Postgres for accounts. `/api/health` is red without it.                                         |
+| `SUBSTANCE_PAGES`                                                                      | `on` shows the item pages. Anything else is 404. Always noindex. Off until a clinician read.    |
 | `BETTER_AUTH_SECRET`                                                                   | 32+ characters. Signs sessions and seals two-factor secrets.                                    |
 | `SECRET_SEAL_KEY`                                                                      | 32+ characters. Seals a file kept in an account. Without it that switch says it is unavailable. |
 | `RESEND_API_KEY`, `RESEND_FROM`                                                        | Optional. With both, addresses are verified and sign-in links work.                             |
@@ -272,7 +277,14 @@ shapes in `app/globals.css`. No component sets a colour, a face or a radius of i
 
 `lib/theme.test.ts` reads `theme.css` and fails if a change makes text unreadable (WCAG AA,
 4.5:1) in either mode, so a look can be tried freely. `lib/copy-budget.test.ts` holds each page to a
-word budget (Home is about 230 words): to add copy, cut copy.
+word budget: to add copy, cut copy.
+
+Reusable parts live in `components/kit/` so Causius and Skif can adopt them:
+NextStepCard, BottomTabBar, CollapsibleSection, EmergencyBox, ClaimWithSource,
+AnchorLink, SourceYearBadge, RangeBar, Rotorelief, FloorBand,
+MoleculeConstellation. Charts use `@bitbaum/chartkit` (Sparkline, Meter).
+The spiral and the floor band appear on Home only. Item pages (flag off by
+default) are documented in [`docs/substances.md`](docs/substances.md).
 
 It deliberately differs from OrangeCat, Loki and Solon, which are black with one orange
 accent: this is for someone holding a result they may be afraid of, so it is light, calm and

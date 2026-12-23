@@ -1,0 +1,477 @@
+[
+  {
+    "id": "holze2021",
+    "label": "Holze et al., Neuropsychopharmacology 2021: acute dose-dependent effects of LSD (healthy volunteers)",
+    "kind": "primary study",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33059356/",
+    "alt": "doi:10.1038/s41386-020-00883-6",
+    "lang": "en",
+    "opened": "2026-12-13 abstract",
+    "nerdRaw": "holze.txt"
+  },
+  {
+    "id": "holze2022",
+    "label": "Holze et al., Neuropsychopharmacology 2022: LSD and psilocybin compared (healthy volunteers)",
+    "kind": "primary study",
+    "year": "2022",
+    "url": "https://www.nature.com/articles/s41386-022-01297-2",
+    "alt": "PubMed 35217796",
+    "lang": "en",
+    "opened": "2026-12-13 full text"
+  },
+  {
+    "id": "johnson2008",
+    "label": "Johnson, Richards, Griffiths, J Psychopharmacol 2008: Human hallucinogen research, guidelines for safety",
+    "kind": "review / guideline",
+    "year": "2008",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3056407/",
+    "alt": "PubMed 18593734",
+    "lang": "en",
+    "opened": "2026-12-13 full text",
+    "nerdRaw": "johnson.txt"
+  },
+  {
+    "id": "nayak2021",
+    "label": "Nayak et al., Pharmacopsychiatry 2021: psychedelics with lithium or lamotrigine, online experience reports",
+    "kind": "primary study (self-reports)",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34348413/",
+    "alt": "doi:10.1055/a-1524-2794",
+    "lang": "en",
+    "opened": "2026-12-13 abstract"
+  },
+  {
+    "id": "bonson1996",
+    "label": "Bonson, Buckholtz, Murphy, Neuropsychopharmacology 1996: serotonergic antidepressants and LSD effects (interviews)",
+    "kind": "primary study (interviews)",
+    "year": "1996",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8726753/",
+    "lang": "en",
+    "opened": "2026-12-13 abstract"
+  },
+  {
+    "id": "studerus2011",
+    "label": "Studerus et al., J Psychopharmacol 2011: pooled analysis of psilocybin studies in healthy volunteers",
+    "kind": "primary study (pooled)",
+    "year": "2011",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20855349/",
+    "lang": "en",
+    "opened": "2026-12-13 abstract"
+  },
+  {
+    "id": "krebs2013",
+    "label": "Krebs and Johansen, PLoS ONE 2013: Psychedelics and mental health, a population study",
+    "kind": "survey study",
+    "year": "2013",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23976938/",
+    "alt": "doi:10.1371/journal.pone.0063972",
+    "lang": "en",
+    "opened": "2026-12-13 abstract",
+    "nerdRaw": "krebs.txt"
+  },
+  {
+    "id": "johansen2015",
+    "label": "Johansen and Krebs, J Psychopharmacol 2015: Psychedelics not linked to mental health problems or suicidal behavior",
+    "kind": "survey study",
+    "year": "2015",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25744618/",
+    "lang": "en",
+    "opened": "2026-12-13 abstract",
+    "nerdRaw": "jk2015.pubmed.xml"
+  },
+  {
+    "id": "passie2008",
+    "label": "Passie et al., CNS Neurosci Ther 2008: The pharmacology of LSD, a review",
+    "kind": "review",
+    "year": "2008",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19040555/",
+    "lang": "en",
+    "opened": "2026-12-13 abstract"
+  },
+  {
+    "id": "nichols2016",
+    "label": "Nichols, Pharmacol Rev 2016: Psychedelics",
+    "kind": "review",
+    "year": "2016",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26841800/",
+    "lang": "en",
+    "opened": "2026-12-13 abstract",
+    "nerdRaw": "nichols.txt"
+  },
+  {
+    "id": "gasser2014",
+    "label": "Gasser et al., J Nerv Ment Dis 2014: LSD-assisted psychotherapy for anxiety in life-threatening illness (pilot trial)",
+    "kind": "primary study (small randomised trial)",
+    "year": "2014",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4086777/",
+    "alt": "PubMed 24594678",
+    "lang": "en",
+    "opened": "2026-12-13 full text",
+    "nerdRaw": "gasser.txt"
+  },
+  {
+    "id": "davis2021",
+    "label": "Davis et al., JAMA Psychiatry 2021: psilocybin-assisted therapy for major depressive disorder",
+    "kind": "primary study (randomised, waiting-list)",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33146667/",
+    "lang": "en",
+    "opened": "2026-12-13 abstract"
+  },
+  {
+    "id": "goodwin2022",
+    "label": "Goodwin et al., N Engl J Med 2022: single-dose psilocybin for treatment-resistant depression (phase 2)",
+    "kind": "primary study (phase 2)",
+    "year": "2022",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36322843/",
+    "alt": "doi:10.1056/NEJMoa2206443",
+    "lang": "en",
+    "opened": "2026-12-13 abstract",
+    "nerdRaw": "goodwin.abstract.txt"
+  },
+  {
+    "id": "raison2023",
+    "label": "Raison et al., JAMA 2023: single-dose psilocybin for major depressive disorder (phase 2)",
+    "kind": "primary study (phase 2)",
+    "year": "2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37651119/",
+    "lang": "en",
+    "opened": "2026-12-13 abstract"
+  },
+  {
+    "id": "carhart2021",
+    "label": "Carhart-Harris et al., N Engl J Med 2021: psilocybin versus escitalopram for depression",
+    "kind": "primary study (phase 2)",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33852780/",
+    "lang": "en",
+    "opened": "2026-12-13 abstract",
+    "nerdRaw": "carhart.abstract.txt"
+  },
+  {
+    "id": "martinotti2018",
+    "label": "Martinotti et al., Curr Neuropharmacol 2018: Hallucinogen persisting perception disorder, review",
+    "kind": "review",
+    "year": "2018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29547576/",
+    "lang": "en",
+    "opened": "2026-12-13 abstract",
+    "nerdRaw": "martinotti.txt"
+  },
+  {
+    "id": "papaseit2018",
+    "label": "Papaseit et al., Front Pharmacol 2018: acute effects of 2C-B in humans (observational, n=16)",
+    "kind": "primary study (observational)",
+    "year": "2018",
+    "url": "https://www.frontiersin.org/articles/10.3389/fphar.2018.00206/full",
+    "alt": "PubMed 29593537",
+    "lang": "en",
+    "opened": "2026-12-13 full text",
+    "nerdRaw": "papaseit.txt"
+  },
+  {
+    "id": "sabe2025",
+    "label": "Sabé et al., Molecular Psychiatry 2025: Reconsidering evidence for psychedelic-induced psychosis (meta-analysis)",
+    "kind": "systematic review / meta-analysis",
+    "year": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835720/",
+    "alt": "PubMed 39592825",
+    "lang": "en",
+    "opened": "2026-12-13 full text",
+    "nerdRaw": "sabe.txt"
+  },
+  {
+    "id": "poklis2015",
+    "label": "Poklis et al., J Anal Toxicol 2015: NBOMe derivatives on blotter paper",
+    "kind": "primary study (lab analysis)",
+    "year": "2015",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26378135/",
+    "lang": "en",
+    "opened": "2026-12-13 abstract",
+    "nerdRaw": "poklis_abs.abstract.txt"
+  },
+  {
+    "id": "infodrog",
+    "label": "Infodrog: Psychedelika",
+    "kind": "Swiss public-health service",
+    "year": "n/a",
+    "url": "https://www.infodrog.ch/de/wissen/suchtformen/psychedelika.html",
+    "lang": "de",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "spLSD",
+    "label": "saferparty.ch (City of Zurich): LSD",
+    "kind": "Swiss public-health service",
+    "year": "n/a",
+    "url": "https://en.saferparty.ch/substanzen/lsd",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "spPsi",
+    "label": "saferparty.ch: Psilocybin / psilocin (mushrooms)",
+    "kind": "Swiss public-health service",
+    "year": "n/a",
+    "url": "https://en.saferparty.ch/substanzen/psilocybin",
+    "alt": "URL opened with a double slash; the single-slash form was not tested",
+    "lang": "en",
+    "opened": "2026-12-13 full page",
+    "note": "Opened 2026-12-13 in the double-slash form; re-checked 2026-12-13: the single-slash form also returns HTTP 200."
+  },
+  {
+    "id": "sp2cb",
+    "label": "saferparty.ch: 2C-B (2C-x)",
+    "kind": "Swiss public-health service",
+    "year": "n/a",
+    "url": "https://en.saferparty.ch/substanzen/2c-b-2c-x",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "spEmergency",
+    "label": "saferparty.ch: Emergency (glossary)",
+    "kind": "Swiss public-health service",
+    "year": "n/a",
+    "url": "https://en.saferparty.ch/glossary/notfall",
+    "alt": "URL opened with a double slash",
+    "lang": "en",
+    "opened": "2026-12-13 full page",
+    "note": "Opened 2026-12-13 in the double-slash form; re-checked 2026-12-13: the single-slash form also returns HTTP 200."
+  },
+  {
+    "id": "emLSD",
+    "label": "EMCDDA/EUDA drug profile: Lysergide (LSD)",
+    "kind": "EU agency",
+    "year": "2013",
+    "url": "https://www.emcdda.europa.eu/publications/drug-profiles/lsd_en",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "emMush",
+    "label": "EMCDDA/EUDA drug profile: Hallucinogenic mushrooms",
+    "kind": "EU agency",
+    "year": "2013",
+    "url": "https://www.euda.europa.eu/publications/drug-profiles/hallucinogenic-mushrooms_en",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "emFaq",
+    "label": "EUDA FAQ: therapeutic use of psychedelic substances (updated 30 July 2024)",
+    "kind": "EU agency",
+    "year": "2024",
+    "url": "https://www.euda.europa.eu/publications/frequently-asked-questions-faq/faq-therapeutic-use-psychedelic-substances_en",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "emNbome",
+    "label": "EMCDDA-Europol Joint Report on 25I-NBOMe",
+    "kind": "EU agency",
+    "year": "2013/2014",
+    "url": "https://www.drugsandalcohol.ie/21299/1/EMCDDA-Europol_Joint_Report_25I-NBOMe.pdf",
+    "lang": "en",
+    "opened": "2026-12-13 full PDF"
+  },
+  {
+    "id": "dizLSD2024",
+    "label": "Stadt Zürich DIZ: LSD-Filze und -Pillen, Auswertung 2024",
+    "kind": "City of Zurich analysis",
+    "year": "2025",
+    "url": "https://cdn.prod.website-files.com/610d1cd6f18c817c8ccc47f4/682ddf053d19ae6e526ccf61_DIZ_LSD_Auswertung_2024.pdf",
+    "lang": "de",
+    "opened": "2026-12-13 full PDF"
+  },
+  {
+    "id": "dizOther2025",
+    "label": "DIZ Zurich: Additional Substances 2025 assessment",
+    "kind": "City of Zurich analysis",
+    "year": "2026",
+    "url": "https://en.saferparty.ch/blog/weitere-substanzen-auswertung-2025-1",
+    "lang": "en",
+    "opened": "2026-12-13 full page",
+    "note": "Opened 2026-12-13 in the double-slash form; re-checked 2026-12-13: the single-slash form also returns HTTP 200."
+  },
+  {
+    "id": "bagLimited",
+    "label": "BAG: Beschränkte medizinische Anwendung von verbotenen Betäubungsmitteln",
+    "kind": "Swiss federal authority",
+    "year": "n/a",
+    "url": "https://www.bag.admin.ch/de/beschraenkte-medizinische-anwendung-von-verbotenen-betaeubungsmitteln",
+    "lang": "de",
+    "opened": "2026-12-13 full page",
+    "nerdRaw": "bag.txt"
+  },
+  {
+    "id": "whoEcdd2cb",
+    "label": "WHO ECDD repository: 2C-B (text of the 2001 recommendation)",
+    "kind": "WHO",
+    "year": "2001",
+    "url": "https://ecddrepository.org/en/4-bromo-25-dimethoxyphenethylamine",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "zh144",
+    "label": "Stadt Zürich: Sanitätsnotruf 144",
+    "kind": "City of Zurich",
+    "year": "n/a",
+    "url": "https://www.stadt-zuerich.ch/de/stadtleben/notfall/notrufe/notruf-144.html",
+    "lang": "de",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "toxinfo145",
+    "label": "Tox Info Suisse: Contact / 145",
+    "kind": "Swiss poison information centre",
+    "year": "n/a",
+    "url": "https://www.toxinfo.ch/kontakt_fr",
+    "lang": "fr",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "heartCh",
+    "label": "Swiss Heart Foundation (Schweizerische Herzstiftung): Verhalten im Notfall (heart attack signs; call 144)",
+    "kind": "health foundation",
+    "year": "",
+    "url": "https://swissheart.ch/erkrankungen-und-notfall/notfall/verhalten-im-notfall",
+    "alt": "",
+    "lang": "de",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "bagHeat",
+    "label": "Federal Office of Public Health (BAG): Hitze (heat-related illness; call a doctor or 144)",
+    "kind": "government",
+    "year": "",
+    "url": "https://www.bag.admin.ch/de/hitze",
+    "alt": "",
+    "lang": "de",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "zhNotfall",
+    "label": "City of Zurich: Medizinischer Notfall - richtig handeln (typical signs of a medical emergency, including heart attacks)",
+    "kind": "public authority",
+    "year": "",
+    "url": "https://www.stadt-zuerich.ch/de/stadtleben/notfall/notfaelle/medizinischer-notfall.html",
+    "alt": "",
+    "lang": "de",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "safezone",
+    "label": "SafeZone.ch (Infodrog / RADIX, a service of the Federal Office of Public Health): Notfall - what to do in an emergency",
+    "kind": "Swiss federal authority",
+    "year": "",
+    "url": "https://www.safezone.ch/de/notfall",
+    "alt": "",
+    "lang": "de",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "sgpp2024",
+    "label": "SGPP (Swiss Society for Psychiatry and Psychotherapy): Swiss treatment recommendations for psychedelic therapy, Schweizerische Aerztezeitung 2024 (written for medical use)",
+    "kind": "review / guideline",
+    "year": "2024",
+    "url": "https://www.fmh.ch/files/pdf30/psychedelika-de.pdf",
+    "alt": "",
+    "lang": "de",
+    "opened": "2026-12-13 full page",
+    "note": "Opened as PDF text; table rows are extracted in layout order, so table quotes read jumbled."
+  },
+  {
+    "id": "adf2cb",
+    "label": "Alcohol and Drug Foundation (Australia): 2C-B, pregnancy and breastfeeding",
+    "kind": "health foundation",
+    "year": "",
+    "url": "https://adf.org.au/drug-facts/2c-b/",
+    "alt": "",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "adfLSD",
+    "label": "Alcohol and Drug Foundation (Australia): LSD, pregnancy and breastfeeding",
+    "kind": "health foundation",
+    "year": "",
+    "url": "https://adf.org.au/drug-facts/lsd/",
+    "alt": "",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "adfPsi",
+    "label": "Alcohol and Drug Foundation (Australia): magic mushrooms, pregnancy and breastfeeding",
+    "kind": "health foundation",
+    "year": "",
+    "url": "https://adf.org.au/drug-facts/psilocybin/",
+    "alt": "",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "mtbMagic",
+    "label": "MotherToBaby: Psilocybin mushrooms (\"Magic Mushrooms\") in pregnancy and breastfeeding",
+    "kind": "health foundation",
+    "year": "2025",
+    "url": "https://mothertobaby.org/fact-sheets/magic-mushrooms/",
+    "alt": "",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "drugScience2cb",
+    "label": "Drug Science (UK charity): 2C-B",
+    "kind": "health foundation",
+    "year": "",
+    "url": "https://www.drugscience.org.uk/2c-b",
+    "alt": "",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "hseLSD",
+    "label": "HSE Ireland (national health service): Reducing risks from LSD",
+    "kind": "government",
+    "year": "",
+    "url": "https://www2.hse.ie/living-well/drugs/types/lsd/reducing-harm/",
+    "alt": "",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "hse2c",
+    "label": "HSE Ireland (national health service): 2C drugs",
+    "kind": "government",
+    "year": "",
+    "url": "https://www2.hse.ie/living-well/drugs/types/2c/",
+    "alt": "",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "swissED2025",
+    "label": "Clinical Approach to Acute Recreational Drug Intoxication in the Emergency Setting: A Practical Guide Based on Swiss Experience, Toxics 2025",
+    "kind": "review",
+    "year": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12737127/",
+    "alt": "",
+    "lang": "en",
+    "opened": "2026-12-13 full page"
+  },
+  {
+    "id": "spoelder2019",
+    "label": "Spoelder et al. 2019: unexpected serotonin syndrome, epileptic seizures and cerebral oedema after 2C-B ingestion (single case report; abstract opened via Europe PMC)",
+    "kind": "primary study (case report)",
+    "year": "2019",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6900031/",
+    "alt": "",
+    "lang": "en",
+    "opened": "2026-12-13 full page",
+    "note": "Only the abstract was opened (the full-text page was behind a bot check)."
+  }
+]

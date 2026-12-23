@@ -1,7 +1,9 @@
 "use client";
+import { brand } from "@/lib/site";
 
 import { SiteMasthead } from "@bitbaum/sitekit/react";
 import { useLocale, useTranslations } from "next-intl";
+import { EmergencyBox } from "@/components/kit/EmergencyBox";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Link, usePathname } from "@/i18n/navigation";
 import { localeNames, locales } from "@/i18n/routing";
@@ -26,7 +28,7 @@ export function Masthead({ signedIn }: { signedIn: boolean }) {
   return (
     <SiteMasthead
       appearance="application"
-      chrome={{ name: "Diplodoctor", tagline: footer("tagline"), footerNote: footer("tagline") }}
+      chrome={{ name: brand.name, tagline: footer("tagline"), footerNote: footer("tagline") }}
       navItems={NAV.map((key) => ({ path: ROUTES[key].slice(1), label: t(key) }))}
       currentPath={current}
       Link={Link}
@@ -48,6 +50,14 @@ export function Masthead({ signedIn }: { signedIn: boolean }) {
             {t("beta")}
           </span>
         </span>
+      }
+      pinned={
+        <EmergencyBox
+          variant="pill"
+          title={t("emergency")}
+          lead={t("emergency")}
+          numbers={[{ number: "144", label: t("emergency") }]}
+        />
       }
       actions={
         <>

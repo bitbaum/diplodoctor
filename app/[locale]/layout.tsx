@@ -3,6 +3,7 @@
 import "@bitbaum/design-tokens/tokens.css";
 // The shared header and footer (sitekit), themed from the tokens in globals.css.
 import "@bitbaum/sitekit/styles.css";
+import "@bitbaum/chartkit/styles.css";
 // This product's look: the one file that decides it (colour, faces, corners).
 import "../theme.css";
 import "../globals.css";
@@ -13,11 +14,12 @@ import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FileSync } from "@/components/FileSync";
+import { AppTabBar } from "@/components/site/AppTabBar";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Masthead } from "@/components/site/Masthead";
 import { routing, toLocale } from "@/i18n/routing";
 import { getSession } from "@/lib/auth/session";
-import { SITE } from "@/lib/site";
+import { SITE, brand } from "@/lib/site";
 import { THEME_BOOT } from "@/lib/theme";
 
 export async function generateMetadata({
@@ -29,9 +31,9 @@ export async function generateMetadata({
   const t = await getTranslations({ locale: toLocale(locale), namespace: "Meta" });
   return {
     metadataBase: new URL(SITE.url),
-    title: { default: t("title"), template: "%s · Diplodoctor" },
+    title: { default: t("title"), template: `%s · ${brand.name}` },
     description: t("description"),
-    openGraph: { siteName: "Diplodoctor", type: "website", description: t("description") },
+    openGraph: { siteName: brand.name, type: "website", description: t("description") },
     alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])) },
   };
 }
@@ -76,6 +78,7 @@ export default async function LocaleLayout({
           </div>
 
           <SiteFooter />
+          <AppTabBar />
           {session && <FileSync />}
         </NextIntlClientProvider>
 

@@ -1,0 +1,823 @@
+{
+  "slug": "psilocybin",
+  "name": {
+    "en": "Psilocybin",
+    "de": "Psilocybin"
+  },
+  "reviewStatus": "draft",
+  "lastChecked": "2026-12-13",
+  "sections": [
+    {
+      "id": "overview",
+      "title": {
+        "en": "What it is",
+        "de": "Was es ist"
+      },
+      "claims": [
+        {
+          "id": "psi.ov1",
+          "text": {
+            "en": "Psilocybin is the active compound in many mushroom species (more than 50 species in the genera Psilocybe, Panaeolus and Copelandia). The body converts it into psilocin, which causes the effects. A pure synthetic form also exists.",
+            "de": "Psilocybin ist der Wirkstoff in vielen Pilzarten (über 50 Arten der Gattungen Psilocybe, Panaeolus und Copelandia). Der Körper wandelt es in Psilocin um, das die Wirkung auslöst. Daneben gibt es eine reine synthetische Form."
+          },
+          "sources": [
+            {
+              "id": "emMush",
+              "quote": "their number exceeds 50 species"
+            },
+            {
+              "id": "spPsi",
+              "quote": "psilocybin is converted by the body into the degradation product psilocin, which is responsible for the psychoactive effect of the mushrooms"
+            },
+            {
+              "id": "spPsi",
+              "quote": "synthetic (pure) psilocybin as a white powder"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.ov2",
+          "text": {
+            "en": "In Switzerland, psychedelics fall under the Narcotics Act (BetmG).",
+            "de": "In der Schweiz unterliegen Psychedelika dem Betäubungsmittelgesetz (BetmG)."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "Psychedelika unterliegen dem BetmG."
+            }
+          ],
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "title": {
+        "en": "Effects",
+        "de": "Wirkungen"
+      },
+      "claims": [
+        {
+          "id": "psi.ef1",
+          "text": {
+            "en": "Psilocybin changes perception, mood and thinking. What people experience ranges with amount from stimulation and a slightly euphoric mood to strong hallucinations, a dreamlike sense of surroundings and an altered sense of time and self. It can also bring anxiety, confusion and panic (see \"Risks\").",
+            "de": "Psilocybin verändert Wahrnehmung, Stimmung und Denken. Je nach Menge reicht das Erleben von Anregung und leicht euphorischer Stimmung bis zu starken Halluzinationen, einem traumähnlichen Umgebungserleben und verändertem Zeit- und Ich-Gefühl. Es kann auch Angst, Verwirrung und Panik auslösen (siehe «Risiken»)."
+          },
+          "sources": [
+            {
+              "id": "spPsi",
+              "quote": "High doses: highly hallucinogenic, very psychedelic."
+            },
+            {
+              "id": "spPsi",
+              "quote": "the environment is often perceived as dreamlike"
+            },
+            {
+              "id": "spPsi",
+              "quote": "Deep doses: stimulating, slightly euphoric, laughing flash"
+            },
+            {
+              "id": "spPsi",
+              "quote": "Also possible are balance disorders, confusion and anxiety in the context of so-called \"bad trips\""
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.ef2",
+          "text": {
+            "en": "The sensory changes can come with restlessness, poor coordination, anxiety, a sense of unreality or feeling detached from oneself. The body can react with dizziness, nausea, weakness, shivering, wider pupils and a faster heartbeat.",
+            "de": "Die Sinnesveränderungen können mit Unruhe, Koordinationsproblemen, Angst, einem Gefühl der Unwirklichkeit oder dem Gefühl, neben sich zu stehen, einhergehen. Körperlich möglich sind Schwindel, Übelkeit, Schwäche, Zittern, weite Pupillen und schnellerer Puls."
+          },
+          "sources": [
+            {
+              "id": "emMush",
+              "quote": "restlessness, incoordination, feelings of anxiety, impaired judgement of time or distance, sense of unreality or even depersonalisation"
+            },
+            {
+              "id": "emMush",
+              "quote": "dizziness, nausea, weakness, muscle aching, shivering, abdominal pain, dilation of pupils (mydriasis), mild-to-moderate increase in heart rate (tachycardia)"
+            }
+          ],
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "duration",
+      "title": {
+        "en": "Onset and duration",
+        "de": "Beginn und Dauer"
+      },
+      "claims": [
+        {
+          "id": "psi.du1",
+          "text": {
+            "en": "Effects usually begin 15 to 60 minutes after eating and last about 3 to 7 hours, depending on species and preparation. Aftereffects can last up to 6 hours. The EUDA gives 4 to 6 hours.",
+            "de": "Die Wirkung beginnt meist 15 bis 60 Minuten nach dem Essen und dauert je nach Art und Zubereitung etwa 3 bis 7 Stunden. Nachwirkungen können bis zu 6 Stunden anhalten. Die EUDA nennt 4 bis 6 Stunden."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "Die Wirkung von halluzinogenen Pilzen beginnt nach ungefähr 15 bis 60 Minuten und dauert je nach Art und Zubereitung zwischen 3 bis 7 Stunden."
+            },
+            {
+              "id": "infodrog",
+              "quote": "Die Dauer der Nebenwirkungen kann bis zu 6 Stunden betragen."
+            },
+            {
+              "id": "spPsi",
+              "quote": "Duration of action 3-7 hours, depending on variety and preparation."
+            },
+            {
+              "id": "emMush",
+              "quote": "hallucinogenic effects usually occur within 30 minutes of ingestion with a duration of effect of 4–6 hours"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.du2",
+          "text": {
+            "en": "In a laboratory comparison, LSD effects lasted clearly longer than psilocybin effects. Beyond duration, the two produced very similar experiences at comparable strength.",
+            "de": "In einem Laborvergleich hielt die LSD-Wirkung deutlich länger an als die von Psilocybin. Abgesehen von der Dauer waren die Erlebnisse bei vergleichbarer Stärke sehr ähnlich."
+          },
+          "sources": [
+            {
+              "id": "holze2022",
+              "quote": "LSD at both doses had clearly longer effect durations than psilocybin."
+            },
+            {
+              "id": "holze2022",
+              "quote": "alterations of mind that are induced by LSD and psilocybin do not differ beyond the effect duration"
+            }
+          ],
+          "evidence": "observational"
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "title": {
+        "en": "Risks",
+        "de": "Risiken"
+      },
+      "claims": [
+        {
+          "id": "psi.rk1",
+          "text": {
+            "en": "The main risks are psychological: overwhelming anxiety or panic (a \"bad trip\"), confusion and loss of balance. Panic during a bad trip can leave trauma-like after-effects. The EUDA notes panic reactions and psychosis-like states.",
+            "de": "Die Hauptrisiken sind psychisch: überwältigende Angst oder Panik («Horrortrip»), Verwirrung und Gleichgewichtsstörungen. Panik bei einem Horrortrip kann traumaähnliche Nachwirkungen hinterlassen. Die EUDA nennt Panikreaktionen und psychoseähnliche Zustände."
+          },
+          "sources": [
+            {
+              "id": "spPsi",
+              "quote": "Also possible are balance disorders, confusion and anxiety in the context of so-called \"bad trips\""
+            },
+            {
+              "id": "spPsi",
+              "quote": "panic attacks and later trauma sequelae may occur in the case of a \"bad trip\""
+            },
+            {
+              "id": "emMush",
+              "quote": "can also involve panic reactions and psychosis-like states"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.rk2",
+          "text": {
+            "en": "Psychosis can be triggered in people who are vulnerable to it. Flashback-like perception changes are rare but can be distressing. Psilocybin dependence is not known.",
+            "de": "Bei dafür anfälligen Personen kann eine Psychose ausgelöst werden. Flashbacks, also wiederkehrende Wahrnehmungsveränderungen, sind selten, können aber belasten. Eine Psilocybin-Abhängigkeit ist nicht bekannt."
+          },
+          "sources": [
+            {
+              "id": "spPsi",
+              "quote": "Psychoses can be triggered if there is a vulnerability to them."
+            },
+            {
+              "id": "spPsi",
+              "quote": "Although rare, flashback phenomena can occur after psilocybin use"
+            },
+            {
+              "id": "spPsi",
+              "quote": "Psilocybin dependence is not known."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.rk3",
+          "text": {
+            "en": "In 110 healthy volunteers pooled from eight controlled studies, strong distress or panic occurred only at the two highest amounts and in a relatively small share of people. All cases settled with personal support. Follow-up found no lasting perception disorder or prolonged psychosis. This was a screened, prepared group in a monitored research setting.",
+            "de": "Bei 110 gesunden Freiwilligen aus acht kontrollierten Studien traten starke Belastung oder Panik nur bei den zwei höchsten Mengen und bei einem relativ kleinen Anteil auf. Alle Fälle klangen mit persönlicher Unterstützung ab. Die Nachbefragung ergab keine anhaltende Wahrnehmungsstörung und keine länger dauernde Psychose. Es war eine ausgewählte, vorbereitete Gruppe in einem überwachten Forschungsumfeld."
+          },
+          "sources": [
+            {
+              "id": "studerus2011",
+              "quote": "The analysis included 110 healthy subjects"
+            },
+            {
+              "id": "studerus2011",
+              "quote": "Acute adverse drug reactions, characterized by strong dysphoria and/or anxiety/panic, occurred only in the two highest dose conditions in a relatively small proportion of subjects."
+            },
+            {
+              "id": "studerus2011",
+              "quote": "All acute adverse drug reactions were successfully managed by providing interpersonal support"
+            },
+            {
+              "id": "studerus2011",
+              "quote": "no subsequent drug abuse, persisting perception disorders, prolonged psychosis or other long-term impairment of functioning in any of our subjects"
+            },
+            {
+              "id": "studerus2011",
+              "quote": "healthy, high-functioning and well-prepared subjects in the context of a carefully monitored research environment"
+            }
+          ],
+          "evidence": "observational"
+        },
+        {
+          "id": "psi.rk4",
+          "text": {
+            "en": "Wild mushrooms are easily mistaken for poisonous ones, some of them deadly. Psilocybin mushrooms can also be eaten by accident. Together with alcohol, circulatory collapse can occur.",
+            "de": "Wilde Pilze werden leicht mit giftigen verwechselt, manche davon sind tödlich. Psilocybinpilze können auch unbeabsichtigt gegessen werden. Zusammen mit Alkohol kann es zu Kreislaufkollaps kommen."
+          },
+          "sources": [
+            {
+              "id": "emMush",
+              "quote": "In the wild, these mushrooms are easily mistaken for any number of non-psychoactive, inedible, or poisonous mushrooms."
+            },
+            {
+              "id": "spPsi",
+              "quote": "there is a risk of confusion due to deadly doppelgangers"
+            },
+            {
+              "id": "spPsi",
+              "quote": "circulatory collapse (especially in combination with alcohol)"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.rk5",
+          "text": {
+            "en": "A 2025 systematic review and meta-analysis of human studies, most of them low quality, put psychedelic-induced psychosis at about 0.002% in population studies, 0.2% in uncontrolled trials and 0.6% in randomised trials. In uncontrolled trials that included people with schizophrenia, 3.8% developed long-lasting psychotic symptoms. The authors say schizophrenia may not be a definite exclusion in trials, but recommend a conservative approach until better data exist. The review covers several substances, MDMA included. This is about supervised clinical trials, not use outside them. People with schizophrenia or a psychotic disorder should not take these substances (see \"Who should not take it\").",
+            "de": "Eine systematische Übersicht mit Metaanalyse von 2025, überwiegend aus Studien geringer Qualität, schätzte psychedelikainduzierte Psychosen auf etwa 0,002 % in Bevölkerungsstudien, 0,2 % in unkontrollierten Studien und 0,6 % in randomisierten Studien. In unkontrollierten Studien mit Personen mit Schizophrenie entwickelten 3,8 % langanhaltende psychotische Symptome. Die Autoren halten Schizophrenie in Studien nicht für ein sicheres Ausschlusskriterium, empfehlen aber bis zu besseren Daten ein vorsichtiges Vorgehen. Die Übersicht umfasst mehrere Substanzen, darunter MDMA. Es geht um überwachte klinische Studien, nicht um den Gebrauch ausserhalb davon. Personen mit Schizophrenie oder einer psychotischen Störung sollten diese Substanzen nicht einnehmen (siehe «Wer es nicht einnehmen sollte»)."
+          },
+          "sources": [
+            {
+              "id": "sabe2025",
+              "quote": "Meta-analysis of nine studies showed an incidence of psychedelic-induced psychosis at 0.002% in population studies, 0.2% in UCTs, and 0.6% in RCTs."
+            },
+            {
+              "id": "sabe2025",
+              "quote": "In UCTs including individuals with schizophrenia, 3.8% developed long-lasting psychotic symptoms."
+            },
+            {
+              "id": "sabe2025",
+              "quote": "a conservative approach is recommended until further data is available"
+            },
+            {
+              "id": "sabe2025",
+              "quote": "most of which were low quality"
+            },
+            {
+              "id": "sabe2025",
+              "quote": "Our pre-registered protocol (CRD42023399591) covered: LSD, psilocybin, mescaline, DMT, and MDMA"
+            },
+            {
+              "id": "sabe2025",
+              "quote": "Persons with schizophrenia are excluded from psychedelic-assisted therapy due to concerns about the risk of triggering or worsening psychosis."
+            }
+          ],
+          "note": "Covers LSD, psilocybin, mescaline, DMT and MDMA together, not LSD alone.",
+          "evidence": "systematic-review"
+        }
+      ]
+    },
+    {
+      "id": "notFor",
+      "title": {
+        "en": "Who should not take it",
+        "de": "Wer es nicht einnehmen sollte"
+      },
+      "claims": [
+        {
+          "id": "psi.nf1",
+          "text": {
+            "en": "As with LSD, safety guidelines exclude people with a personal history of schizophrenia or another psychotic disorder, or of bipolar I or II disorder, and people with a first- or second-degree relative with these disorders. The Zurich service also advises people with a first-degree relative with chronic psychosis to refrain.",
+            "de": "Wie bei LSD schliessen Sicherheitsleitlinien Personen mit eigener Vorgeschichte von Schizophrenie oder einer anderen psychotischen Störung oder einer Bipolar-I- oder -II-Störung aus, ebenso Personen mit Verwandten ersten oder zweiten Grades mit diesen Störungen. Die Zürcher Stelle rät auch Personen mit einem erstgradigen Verwandten mit chronischer Psychose zum Verzicht."
+          },
+          "sources": [
+            {
+              "id": "johnson2008",
+              "quote": "or bipolar I or II disorder, which are the most important conditions to exclude for ensuring safety."
+            },
+            {
+              "id": "johnson2008",
+              "quote": "We also exclude those with a first or second-degree relative with these disorders."
+            },
+            {
+              "id": "spPsi",
+              "quote": "People who have first-degree relatives suffering from chronic psychosis should refrain from consumption, as they are at increased risk of triggering psychosis."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.nf2",
+          "text": {
+            "en": "Recent depression trials excluded people with a history of psychosis or mania, or of a psychotic disorder.",
+            "de": "Neuere Depressionsstudien schlossen Personen mit Psychose- oder Manie-Vorgeschichte oder einer psychotischen Störung aus."
+          },
+          "sources": [
+            {
+              "id": "raison2023",
+              "quote": "Exclusion criteria included history of psychosis or mania"
+            },
+            {
+              "id": "davis2021",
+              "quote": "without histories of psychotic disorder"
+            }
+          ],
+          "evidence": "rct"
+        },
+        {
+          "id": "psi.nf3",
+          "text": {
+            "en": "Lithium: in the study of online experience reports, 47% of 62 reports of a psychedelic (LSD or psilocybin) taken with lithium involved seizures. The authors call this provisional.",
+            "de": "Lithium: In der Auswertung von Online-Erfahrungsberichten betrafen 47 % von 62 Berichten über ein Psychedelikum (LSD oder Psilocybin) zusammen mit Lithium Krampfanfälle. Die Autoren nennen das vorläufig."
+          },
+          "sources": [
+            {
+              "id": "nayak2021",
+              "quote": "47% of 62 lithium plus psychedelic reports involved seizures"
+            },
+            {
+              "id": "nayak2021",
+              "quote": "classic psychedelics (e. g., LSD or psilocybin)"
+            },
+            {
+              "id": "nayak2021",
+              "quote": "we provisionally conclude"
+            }
+          ],
+          "note": "Self-reports from Erowid, Shroomery, Reddit; not a trial.",
+          "evidence": "observational"
+        },
+        {
+          "id": "psi.nf4",
+          "text": {
+            "en": "Medicines that act on serotonin matter. The Zurich service warns that taking psilocybin on the same day as antidepressants, opioid pain relievers or migraine triptans may lead to life-threatening serotonin syndrome. Lithium, tricyclic antidepressants and haloperidol can strengthen psychedelic effects. Safety guidelines distinguish timing for serotonin reuptake inhibitors: acute use has been shown to strengthen hallucinogen effects, chronic use to weaken them.",
+            "de": "Medikamente, die auf Serotonin wirken, sind wichtig. Die Zürcher Stelle warnt, Psilocybin am selben Tag wie Antidepressiva, opioide Schmerzmittel oder Migräne-Triptane könne zu einem lebensbedrohlichen Serotoninsyndrom führen. Lithium, trizyklische Antidepressiva und Haloperidol können psychedelische Wirkungen verstärken. Sicherheitsleitlinien unterscheiden bei Serotonin-Wiederaufnahmehemmern nach der Dauer: Eine akute Einnahme verstärkt nachweislich die Wirkung von Halluzinogenen, eine chronische schwächt sie ab."
+          },
+          "sources": [
+            {
+              "id": "spPsi",
+              "quote": "serotonin syndrome may result"
+            },
+            {
+              "id": "spPsi",
+              "quote": "antidepressants, opiate pain relievers, triptans"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "chronic administration of tricyclic antidepressants and lithium"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "have been shown to decrease sensitivity to hallucinogens"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "acute administration of serotonin reuptake inhibitors (Fiorella et al., 1996)"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "have been shown to potentiate hallucinogen effects"
+            },
+            {
+              "id": "johnson2008",
+              "quote": "Chronic administration of serotonin reuptake inhibitors (Stolz et al., 1983; Strassman, 1992; Bonson et al., 1996) and monoamine oxidase inhibitors (Bonson and Murphy, 1996) have been shown to decrease sensitivity to hallucinogens"
+            }
+          ],
+          "note": "Johnson 2008 describes these as findings from earlier studies on hallucinogens in general; originals not opened.",
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.nf6",
+          "text": {
+            "en": "The Zurich service advises against these medicines and combinations: taking tramadol with psychedelics, because it lowers the threshold for strokes (psychedelics can also trigger strokes in susceptible people); and combining psilocybin with lithium, because of an increased risk of psychosis and stroke. Its emergency page says serotonin syndrome can be seen especially when serotonergic drugs are combined with MAO inhibitors.",
+            "de": "Die Zürcher Stelle rät von diesen Medikamenten und Kombinationen ab: Tramadol zusammen mit Psychedelika, weil es die Schwelle für Hirnschläge senkt (Psychedelika können bei anfälligen Personen auch Hirnschläge auslösen); und Psilocybin zusammen mit Lithium, wegen eines erhöhten Risikos für Psychosen und Hirnschlag. Auf ihrer Notfallseite steht, ein Serotoninsyndrom sei besonders bei der Kombination serotonerger Medikamente mit MAO-Hemmern zu beobachten."
+          },
+          "sources": [
+            {
+              "id": "spPsi",
+              "quote": "Do not consume tramadol if you use psychedelic substances. Tramadol lowers the threshold for strokes, while psychedelic substances can trigger them in susceptible individuals."
+            },
+            {
+              "id": "spPsi",
+              "quote": "Refrain from mixed use with lithium. There is an increased risk of psychosis and stroke."
+            },
+            {
+              "id": "spEmergency",
+              "quote": "can be observed especially with a combined use of serotonergic drugs with MAO inhibitors"
+            }
+          ],
+          "note": "Johnson 2008 statements on lithium remain second-hand (flag 7).",
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.nf5",
+          "text": {
+            "en": "People with high blood pressure, clotting disorders or other cardiovascular disease are advised to refrain, because of the risk of heart attack, stroke or embolism. Infodrog advises against psychedelics in pregnancy.",
+            "de": "Personen mit Bluthochdruck, Gerinnungsstörungen oder anderen Herz-Kreislauf-Erkrankungen wird vom Konsum abgeraten, wegen des Risikos von Herzinfarkt, Hirnschlag oder Embolie. Infodrog rät in der Schwangerschaft von Psychedelika ab."
+          },
+          "sources": [
+            {
+              "id": "spPsi",
+              "quote": "Individuals with high blood pressure, clotting disorders, or other cardiovascular conditions should refrain from consumption due to the potential for serious side effects (heart attack, stroke, embolism, death)."
+            },
+            {
+              "id": "infodrog",
+              "quote": "Deshalb wird vom Konsum psychedelischer Substanzen während einer Schwangerschaft abgeraten."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.nf7",
+          "text": {
+            "en": "Pregnancy and breastfeeding: Swiss psychiatric treatment recommendations, written for the medical use of psychedelics, do not recommend LSD, psilocybin or MDMA in pregnancy or while breastfeeding, because data on safety and effect are lacking. MotherToBaby (US) says magic mushrooms have not been studied for use during breastfeeding and it is not known if or how they could affect a nursing child. The Alcohol and Drug Foundation (Australia) says the best advice at the moment is to avoid magic mushrooms if you are pregnant, trying to become pregnant or breastfeeding.",
+            "de": "Schwangerschaft und Stillzeit: Schweizer psychiatrische Behandlungsempfehlungen, verfasst für die medizinische Anwendung von Psychedelika, empfehlen LSD, Psilocybin und MDMA in der Schwangerschaft und Stillzeit nicht, weil Daten zu Sicherheit und Wirkung fehlen. MotherToBaby (USA) schreibt, Zauberpilze seien für die Stillzeit nicht untersucht, und es sei nicht bekannt, ob oder wie sie ein gestilltes Kind beeinflussen könnten. Die Alcohol and Drug Foundation (Australien) schreibt, derzeit sei der beste Rat, Zauberpilze zu meiden, wenn Sie schwanger sind, schwanger werden möchten oder stillen."
+          },
+          "sources": [
+            {
+              "id": "sgpp2024",
+              "quote": "Behandlungsempfehlungen zur medizinischen Anwendung von Psychedelika veröffentlicht"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "Wichtigste Nebenwirkungen, Kontraindikationen und entsprechende Vorsichtsmassnahmen von Psilocybin, LSD und MDMA"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "Schwangerschaft fehlende Sicherheits- und Nicht empfohlen und Stillzeit Wirksamkeitsdaten"
+            },
+            {
+              "id": "mtbMagic",
+              "quote": "Magic mushrooms have not been studied for use during breastfeeding. It is not known if or how magic mushrooms could affect a nursing child."
+            },
+            {
+              "id": "adfPsi",
+              "quote": "At the moment, the best advice is to avoid using magic mushrooms if you’re pregnant, trying to become pregnant, or breastfeeding."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.nf8",
+          "text": {
+            "en": "Epilepsy: the same Swiss recommendations, written for medical use, list epilepsy or seizures in the past as a reason not to give psilocybin, LSD or MDMA, and name a lowered seizure threshold as a side effect.",
+            "de": "Epilepsie: Dieselben Schweizer Empfehlungen, verfasst für die medizinische Anwendung, nennen Epilepsie oder Anfälle in der Vorgeschichte als Grund, Psilocybin, LSD oder MDMA nicht zu geben, und führen eine gesenkte Krampfschwelle als Nebenwirkung auf."
+          },
+          "sources": [
+            {
+              "id": "sgpp2024",
+              "quote": "Behandlungsempfehlungen zur medizinischen Anwendung von Psychedelika veröffentlicht"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "Wichtigste Nebenwirkungen, Kontraindikationen und entsprechende Vorsichtsmassnahmen von Psilocybin, LSD und MDMA"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "Senkung der Krampfschwelle Epilepsie oder Anfälle in"
+            },
+            {
+              "id": "sgpp2024",
+              "quote": "der Vorgeschichte"
+            }
+          ],
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "dose",
+      "title": {
+        "en": "How risk grows: amount, setting, adulteration",
+        "de": "Wie das Risiko steigt: Menge, Umgebung, Verunreinigung"
+      },
+      "claims": [
+        {
+          "id": "psi.ds1",
+          "text": {
+            "en": "Amount: in the pooled study, serious distress appeared only at the highest amounts. The Zurich service and Infodrog note that the amount of active substance varies between species and even within one species.",
+            "de": "Menge: In der gepoolten Studie trat starke Belastung nur bei den höchsten Mengen auf. Die Zürcher Stelle und Infodrog halten fest, dass die Wirkstoffmenge zwischen Arten und selbst innerhalb einer Art schwankt."
+          },
+          "sources": [
+            {
+              "id": "studerus2011",
+              "quote": "occurred only in the two highest dose conditions"
+            },
+            {
+              "id": "spPsi",
+              "quote": "The active ingredient content is subject to strong fluctuations."
+            },
+            {
+              "id": "infodrog",
+              "quote": "Die Psilocybin- oder Psilocin-Konzentration variiert von Art zu Art und auch innerhalb der gleichen Gattung."
+            }
+          ],
+          "evidence": "observational"
+        },
+        {
+          "id": "psi.ds2",
+          "text": {
+            "en": "Set and setting: mood, company and surroundings shape the experience. The Zurich service says mushrooms are not party drugs and that a protected setting matters. Research uses preparation and trained support.",
+            "de": "Set und Setting: Stimmung, Gesellschaft und Umgebung prägen das Erleben. Die Zürcher Stelle hält fest, Pilze seien keine Partydrogen und ein geschützter Rahmen sei wichtig. Die Forschung arbeitet mit Vorbereitung und geschulter Begleitung."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "deren Grundstimmung («Set») sowie die Situation und die Umgebung («Setting») das Konsumerlebnis"
+            },
+            {
+              "id": "spPsi",
+              "quote": "a protected setting is important; mushrooms are not party drugs"
+            },
+            {
+              "id": "studerus2011",
+              "quote": "carefully monitored research environment"
+            }
+          ],
+          "evidence": "observational"
+        },
+        {
+          "id": "psi.ds3",
+          "text": {
+            "en": "Adulteration and mislabelling: in 2025 the City of Zurich's drug information centre analysed 46 samples declared as psilocybin. In 9 liquid samples only other tryptamines were found, and 2 further samples held no psychoactive substance. The report says its results are not representative of the whole market.",
+            "de": "Verunreinigung und Falschdeklaration: 2025 analysierte das Drogeninformationszentrum der Stadt Zürich 46 als Psilocybin deklarierte Proben. In 9 flüssigen Proben fanden sich nur andere Tryptamine, 2 weitere Proben enthielten keinen psychoaktiven Stoff. Der Bericht hält fest, die Ergebnisse seien nicht repräsentativ für den ganzen Markt."
+          },
+          "sources": [
+            {
+              "id": "dizOther2025",
+              "quote": "In 2025, 46 samples declared as psilocybin were submitted"
+            },
+            {
+              "id": "dizOther2025",
+              "quote": "In 9 liquid samples, only 4-HO-MET and/or 4-AcO-DMT were detected as misdeclarations"
+            },
+            {
+              "id": "dizOther2025",
+              "quote": "No psychoactive substances were detected in 2 other samples."
+            },
+            {
+              "id": "dizOther2025",
+              "quote": "The results published here are not representative of the entire substance market in the city of Zurich."
+            },
+            {
+              "id": "emFaq",
+              "quote": "the risks of consuming substances that have been mislabelled or mis-sold"
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.ds4",
+          "text": {
+            "en": "Combinations are unpredictable: other psychoactive substances, medicines and alcohol can strengthen, weaken or change the effects. The Zurich service says not to combine mushrooms with alcohol.",
+            "de": "Kombinationen sind unberechenbar: andere psychoaktive Substanzen, Medikamente und Alkohol können die Wirkung verstärken, abschwächen oder verändern. Die Zürcher Stelle rät, Pilze nicht mit Alkohol zu kombinieren."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "kann die Wirkungen der Substanzen mit unabsehbaren Folgen verstärken, abschwächen oder verändern"
+            },
+            {
+              "id": "spPsi",
+              "quote": "do not consume mushrooms together with alcohol under any circumstances"
+            }
+          ],
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "call144",
+      "title": {
+        "en": "When to call 144",
+        "de": "Wann soll man die 144 anrufen?"
+      },
+      "sharedFile": "call-144.json"
+    },
+    {
+      "id": "research",
+      "title": {
+        "en": "What research says about medical use",
+        "de": "Was die Forschung zur medizinischen Anwendung sagt"
+      },
+      "claims": [
+        {
+          "id": "psi.rs1",
+          "text": {
+            "en": "Psilocybin has been studied most for depression. In a phase 2 trial of 233 adults with treatment-resistant depression, the highest of three amounts reduced depression scores more than the lowest by week 3, the middle amount did not, and 77% had an adverse event. The authors say larger and longer trials are needed.",
+            "de": "Psilocybin wurde am meisten bei Depression untersucht. In einer Phase-2-Studie mit 233 Erwachsenen mit therapieresistenter Depression senkte die höchste von drei Mengen die Depressionswerte nach 3 Wochen stärker als die tiefste, die mittlere nicht, und 77 % hatten eine Nebenwirkung. Die Autoren halten grössere und längere Studien für nötig."
+          },
+          "sources": [
+            {
+              "id": "goodwin2022",
+              "quote": "psilocybin at a single dose of 25 mg, but not 10 mg",
+              "hideQuote": true,
+              "hideReason": "Contains trial dose figures (mg). Never displayed; the source is shown without its quote."
+            },
+            {
+              "id": "goodwin2022",
+              "quote": "Adverse events occurred in 179 of 233 participants (77%)"
+            },
+            {
+              "id": "goodwin2022",
+              "quote": "Larger and longer trials, including comparison with existing treatments, are required"
+            }
+          ],
+          "note": "The first Goodwin quote holds trial dose figures (mg) and is marked hideQuote: it is kept for auditing only and must never be displayed. The page text does not show them.",
+          "evidence": "observational"
+        },
+        {
+          "id": "psi.rs2",
+          "text": {
+            "en": "A trial in 104 adults with major depression found lower depression scores after a single psilocybin session than after placebo, and no serious adverse events, but more adverse events overall and more severe ones. A smaller trial with a waiting-list comparison (27 adults) also found large improvements.",
+            "de": "Eine Studie mit 104 Erwachsenen mit Major Depression fand nach einer einzigen Psilocybin-Sitzung tiefere Depressionswerte als unter Placebo und keine schweren Nebenwirkungen, aber insgesamt mehr und schwerere Nebenwirkungen. Eine kleinere Studie mit Wartelisten-Vergleich (27 Erwachsene) fand ebenfalls grosse Verbesserungen."
+          },
+          "sources": [
+            {
+              "id": "raison2023",
+              "quote": "A total of 104 participants"
+            },
+            {
+              "id": "raison2023",
+              "quote": "There were no serious treatment-emergent AEs; however, psilocybin treatment was associated with a higher rate of overall AEs and a higher rate of severe AEs."
+            },
+            {
+              "id": "davis2021",
+              "quote": "A total of 27 participants were randomized"
+            },
+            {
+              "id": "davis2021",
+              "quote": "The effect sizes were large at week 5"
+            }
+          ],
+          "evidence": "rct"
+        },
+        {
+          "id": "psi.rs3",
+          "text": {
+            "en": "A direct comparison with the antidepressant escitalopram (59 patients, 6 weeks) found no significant difference on its main measure. Other measures favoured psilocybin, but were not corrected for multiple testing.",
+            "de": "Ein direkter Vergleich mit dem Antidepressivum Escitalopram (59 Patienten, 6 Wochen) fand beim Hauptmass keinen signifikanten Unterschied. Andere Masse sprachen für Psilocybin, wurden aber nicht für Mehrfachtests korrigiert."
+          },
+          "sources": [
+            {
+              "id": "carhart2021",
+              "quote": "this trial did not show a significant difference in antidepressant effects between psilocybin and escitalopram"
+            },
+            {
+              "id": "carhart2021",
+              "quote": "Secondary outcomes generally favored psilocybin over escitalopram, but the analyses of these outcomes lacked correction for multiple comparisons."
+            }
+          ],
+          "evidence": "observational"
+        },
+        {
+          "id": "psi.rs4",
+          "text": {
+            "en": "Earlier phase 2 studies in people with cancer-related distress found relief of anxiety and depression, and two small pilot studies pointed to possible benefit in alcohol and nicotine addiction. These are early results.",
+            "de": "Frühere Phase-2-Studien bei Menschen mit krebsbedingter Belastung fanden eine Linderung von Angst und Depression, und zwei kleine Pilotstudien deuteten auf einen möglichen Nutzen bei Alkohol- und Nikotinabhängigkeit hin. Es sind frühe Ergebnisse."
+          },
+          "sources": [
+            {
+              "id": "nichols2016",
+              "quote": "several double-blind placebo-controlled phase 2 studies of psilocybin-assisted psychotherapy in patients with cancer-related psychosocial distress have demonstrated unprecedented positive relief of anxiety and depression"
+            },
+            {
+              "id": "nichols2016",
+              "quote": "Two small pilot studies of psilocybin-assisted psychotherapy also have shown positive benefit in treating both alcohol and nicotine addiction."
+            }
+          ],
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.rs5",
+          "text": {
+            "en": "The EUDA says psilocybin-assisted therapy may reduce depressive symptoms, but that it is hard to separate the drug's effect from the accompanying therapy, and many studies have blinding problems. As of its 2024 update, no classical psychedelic was approved as a medicine in the EU.",
+            "de": "Die EUDA schreibt, psilocybingestützte Therapie könne depressive Symptome verringern, doch der Effekt der Substanz lasse sich schwer von der begleitenden Therapie trennen, und viele Studien hätten Verblindungsprobleme. Stand ihrer Aktualisierung 2024 war kein klassisches Psychedelikum in der EU als Arzneimittel zugelassen."
+          },
+          "sources": [
+            {
+              "id": "emFaq",
+              "quote": "psilocybin-assisted therapy may reduce depressive symptoms in patients with treatment-resistant depression and major depressive disorder"
+            },
+            {
+              "id": "emFaq",
+              "quote": "it may be difficult to distinguish the interaction between the psychedelic itself and the associated therapy"
+            },
+            {
+              "id": "emFaq",
+              "quote": "At the time of writing in 2024, no classical psychedelics have been approved by any regulatory mechanisms at the Member State or EU level for the medical treatment of neuropsychiatric disorders."
+            }
+          ],
+          "note": "Status in Dec 2026 not verified: re-check. The EUDA FAQ also reports Australia allowing psychiatrists to prescribe psilocybin for treatment-resistant depression from 1 July 2023 (not on the page).",
+          "evidence": "expert-opinion"
+        },
+        {
+          "id": "psi.rs6",
+          "text": {
+            "en": "In Switzerland LSD and psilocybin are not registered as medicines. The Federal Office of Public Health (BAG) can grant a special permit for limited medical use. Only the treating doctor can apply, with the patient's written consent. Patients cannot apply themselves.",
+            "de": "In der Schweiz sind LSD und Psilocybin nicht als Arzneimittel zugelassen. Das Bundesamt für Gesundheit (BAG) kann eine Ausnahmebewilligung für die beschränkte medizinische Anwendung erteilen. Nur die behandelnde Ärztin oder der behandelnde Arzt kann ein Gesuch mit schriftlicher Einwilligung der Patientin oder des Patienten einreichen. Direkte Gesuche von Patienten sind nicht zulässig."
+          },
+          "sources": [
+            {
+              "id": "infodrog",
+              "quote": "Zurzeit sind Psilocybin und LSD nicht als Medikamente erfasst, aber das BAG stellt Sonderbewilligungen aus"
+            },
+            {
+              "id": "bagLimited",
+              "quote": "Nur die behandelnden Ärztinnen oder Ärzte können ein Gesuch, ergänzt mit der schriftlichen Einwilligung des Patienten, einreichen."
+            },
+            {
+              "id": "bagLimited",
+              "quote": "Direkt von den Patientinnen/den Patienten eingereichte Gesuche sind nicht zulässig."
+            }
+          ],
+          "note": "Legal wording: Solon should confirm (D2 owns the full explainer).",
+          "evidence": "expert-opinion"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": {
+        "en": "History of medicine",
+        "de": "Geschichte der Medizin"
+      },
+      "claims": [
+        {
+          "id": "psilocybin.hx1",
+          "text": {
+            "en": "Psilocybin has been studied most for depression. In a phase 2 trial of 233 adults with treatment-resistant depression, the highest of three amounts reduced depression scores more than the lowest by week 3, the middle amount did not, and 77% had an adverse event. The authors say larger and longer trials are needed.",
+            "de": "Psilocybin wurde am meisten bei Depression untersucht. In einer Phase-2-Studie mit 233 Erwachsenen mit therapieresistenter Depression senkte die höchste von drei Mengen die Depressionswerte nach 3 Wochen stärker als die tiefste, die mittlere nicht, und 77 % hatten eine Nebenwirkung. Die Autoren halten grössere und längere Studien für nötig."
+          },
+          "sources": [
+            {
+              "id": "goodwin2022",
+              "quote": "psilocybin at a single dose of 25 mg, but not 10 mg",
+              "hideQuote": true,
+              "hideReason": "Contains trial dose figures (mg). Never displayed; the source is shown without its quote."
+            },
+            {
+              "id": "goodwin2022",
+              "quote": "Adverse events occurred in 179 of 233 participants (77%)"
+            },
+            {
+              "id": "goodwin2022",
+              "quote": "Larger and longer trials, including comparison with existing treatments, are required"
+            }
+          ],
+          "evidence": "observational"
+        }
+      ]
+    }
+  ],
+  "kind": "substance",
+  "smiles": "CN(C)CCc1c[nH]c2cccc(OP(=O)(O)O)c12",
+  "summary": {
+    "text": {
+      "en": "Psilocybin is the active compound in many mushroom species (more than 50 species in the genera Psilocybe, Panaeolus and Copelandia). The body converts it into psilocin, which causes the effects. A pure synthetic form also exists.",
+      "de": "Psilocybin ist der Wirkstoff in vielen Pilzarten (über 50 Arten der Gattungen Psilocybe, Panaeolus und Copelandia). Der Körper wandelt es in Psilocin um, das die Wirkung auslöst. Daneben gibt es eine reine synthetische Form."
+    },
+    "sources": [
+      {
+        "id": "emMush",
+        "quote": "their number exceeds 50 species"
+      }
+    ],
+    "evidence": "expert-opinion"
+  },
+  "dependence": {
+    "level": "low",
+    "text": {
+      "en": "Psilocybin dependence is not known. That is not a statement that use is safe.",
+      "de": "Eine Psilocybin-Abhängigkeit ist nicht bekannt. Das heisst nicht, dass der Konsum sicher ist."
+    },
+    "sources": [
+      {
+        "id": "spPsi",
+        "quote": "Psilocybin dependence is not known."
+      }
+    ],
+    "evidence": "expert-opinion"
+  }
+}
