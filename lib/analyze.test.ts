@@ -144,8 +144,9 @@ describe("buildMessages", () => {
 });
 
 describe("freeAvailability", () => {
-  it("knows that Groq's free models read text but not photos", () => {
-    expect(freeAvailability({ GROQ_API_KEY: "k" })).toEqual({ text: true, photo: false });
+  // Groq's free chain has had a model that reads pictures since ai-kit 1.40 (its `visionModels`); before, only OpenRouter's did.
+  it("knows that each free vendor reads text and photos", () => {
+    expect(freeAvailability({ GROQ_API_KEY: "k" })).toEqual({ text: true, photo: true });
     expect(freeAvailability({ OPENROUTER_API_KEY: "k" })).toEqual({ text: true, photo: true });
   });
 
