@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Diplodoctor — Ihre medizinischen Berichte verstehen",
-    "description": "Diplodoctor hilft Ihnen, Ihre Gesundheit zu verstehen und den richtigen Menschen zu erreichen: Ihre eigene Gesundheitsakte, Laborberichte in einfachen Worten, Messwerte, ein Symptom-Check und die Suche nach Versorgung. Wir bauen einen weltweiten Gesundheitsmarktplatz, bei dem immer Menschen mitwirken: KI liest und erklärt und verbindet Sie mit Menschen."
+    "description": "Diplodoctor hilft Ihnen, Ihre Gesundheit zu verstehen und Versorgung in Ihrer Nähe zu finden: Ihre eigene Gesundheitsakte, Laborberichte in einfachen Worten, Messwerte und ein Symptom-Check. Ein weltweiter Gesundheitsmarktplatz, bei dem immer Menschen mitwirken, ist geplant und noch nicht gebaut."
   },
   "Nav": {
     "main": "Hauptnavigation",
@@ -24,7 +24,7 @@
     "emergency": "Notfall"
   },
   "Footer": {
-    "tagline": "Gesundheit mit Menschen an Ihrer Seite: KI liest und erklärt und verbindet Sie mit den Menschen, die Sie wählen.",
+    "tagline": "Gesundheit mit Menschen an Ihrer Seite: KI liest und erklärt und hilft Ihnen, Versorgung in Ihrer Nähe zu finden.",
     "sections": {
       "product": "Produkt",
       "platform": "Plattform",
@@ -69,7 +69,7 @@
       "cta": "Wie sie geschützt ist",
       "redact": {
         "title": "Namen bleiben bei Ihnen",
-        "body": "In Ihrem Browser entfernt, bevor etwas gesendet wird."
+        "body": "Aus Ihrem Text in Ihrem Browser entfernt, bevor er gesendet wird."
       },
       "browser": {
         "title": "Auf Ihrem Gerät",
@@ -118,7 +118,7 @@
   },
   "NewReport": {
     "title": "Bericht lesen",
-    "lead": "Fügen Sie einen Bericht ein oder fotografieren Sie die Seiten. Namen werden in Ihrem Browser entfernt, ein KI-Modell liest ihn, und das Ergebnis bleibt auf diesem Gerät.",
+    "lead": "Fügen Sie einen Bericht ein oder fotografieren Sie die Seiten. Aus Text werden Namen in Ihrem Browser entfernt (auf einem Foto decken Sie sie ab), ein KI-Modell liest ihn, und das Ergebnis bleibt auf diesem Gerät.",
     "modelOwn": "Gelesen von Ihrem eigenen Modell, {model}.",
     "modelFree": "Kostenlose, geteilte Modelle lesen ihn (pro Tag begrenzt).",
     "modelFreeNoPhoto": "Kostenlose, geteilte Modelle lesen im Moment Text, keine Fotos.",
@@ -354,7 +354,7 @@
     },
     "reports": {
       "name": "Einen medizinischen Bericht lesen",
-      "body": "Einfügen oder fotografieren: jeder Wert mit Einheit und angegebenem Bereich, welche ausserhalb liegen, was sie messen, Fragen an Ihre Ärztin oder Ihren Arzt und eine Übersetzung. Kein Konto; Namen werden zuerst in Ihrem Browser entfernt."
+      "body": "Einfügen oder fotografieren: jeder Wert mit Einheit und angegebenem Bereich, welche ausserhalb liegen, was sie messen, Fragen an Ihre Ärztin oder Ihren Arzt und eine Übersetzung. Kein Konto; aus Text werden Namen in Ihrem Browser entfernt, auf einem Foto decken Sie sie ab."
     },
     "privacy": {
       "name": "Anonymisiert, bevor es Ihren Browser verlässt",
@@ -366,7 +366,7 @@
     },
     "models": {
       "name": "Jedes Modell, auch Ihr eigenes",
-      "body": "Standardmässig kostenlose, geteilte Modelle, oder Ihr eigener Schlüssel bei einem unterstützten Anbieter wie OpenAI, Anthropic, Google oder Mistral. Der Schlüssel bleibt in Ihrem Browser."
+      "body": "Standardmässig kostenlose, geteilte Modelle, oder Ihr eigener Schlüssel bei einem unterstützten Anbieter wie OpenAI, Anthropic, Google oder Mistral. Der Schlüssel wird in Ihrem Browser aufbewahrt und mit jeder Auswertung gesendet, um Ihren Anbieter zu erreichen."
     },
     "records": {
       "name": "Ihre Unterlagen verbinden",
@@ -540,7 +540,7 @@
       "d2": "Sie sehen jede Ersetzung vor dem Senden, können jede ausschalten und eigene Wörter hinzufügen.",
       "d3": "Die Tabelle, wofür jeder Platzhalter steht, verlässt Ihr Gerät nie.",
       "d4": "Die Erkennung ist bewusst grosszügig: Ein Wort zu viel zu verbergen kostet ein wenig Detail; eines zu wenig würde Ihre Daten senden.",
-      "d5": "Fotos und Sprache werden im Browser nicht gelesen, sie werden also so gesendet, wie sie sind; decken Sie die Angaben auf einem Foto zuerst ab. Sprache wird hier nicht gespeichert und kommt als bearbeitbarer Text zurück."
+      "d5": "Fotos und Sprache werden im Browser nicht gelesen, sie werden also so gesendet, wie sie sind; decken Sie die Angaben auf einem Foto zuerst ab. Sprache geht über unseren Server an einen Spracherkennungsdienst, wird hier nicht gespeichert und kommt als bearbeitbarer Text zurück."
     },
     "browser": {
       "title": "Auf Ihrem Gerät gespeichert",
@@ -553,15 +553,15 @@
       "title": "Nichts wird auf dem Server gespeichert",
       "body": "Der Server reicht eine Anfrage durch und vergisst sie.",
       "d1": "Der anonymisierte Text geht für eine Anfrage an einen Modellanbieter; der Server speichert nichts und protokolliert nur, welches Modell geantwortet hat.",
-      "d2": "Anfragen werden pro Aufrufer begrenzt, um die geteilte kostenlose Stufe zu schützen.",
+      "d2": "Anfragen werden pro Aufrufer begrenzt.",
       "d3": "Ein Modellanbieter sieht den anonymisierten Text, lesen Sie also seine Bedingungen. Mit Ihrem eigenen Schlüssel geht er stattdessen an Ihren Anbieter."
     },
     "transport": {
       "title": "Ein Browser, dem man gesagt hat, wenig zu vertrauen",
       "body": "Die Seite wird mit strengen Headern ausgeliefert.",
-      "d1": "Skripte laufen nur von dieser Website und nur mit der Nonce dieser Antwort; Anfragen gehen nur an diese Website.",
+      "d1": "Skripte laufen nur mit der Nonce dieser Antwort; Anfragen gehen nur an diese Website und, für das Feedback-Widget, an Loki.",
       "d2": "Nur HTTPS, für zwei Jahre; kein Einbetten in Rahmen; kein Referrer verlässt die Website.",
-      "d3": "Keine Analysen und keine Skripte von Dritten."
+      "d3": "Keine Analysen. Ein Skript von aussen: das Feedback-Widget, das Loki ausliefert."
     },
     "model": {
       "title": "Ihr Schlüssel bleibt Ihrer",
@@ -592,10 +592,10 @@
   },
   "Ecosystem": {
     "metaTitle": "Ökosystem",
-    "metaDescription": "Diplodoctor ist die Gesundheitsebene einer Flotte von Produkten — OrangeCat, Loki und Solon —, die ein OrangeCat-Konto öffnet.",
+    "metaDescription": "Diplodoctor ist die Gesundheitsebene einer Flotte von Produkten: OrangeCat, Loki und Solon.",
     "kicker": "Ökosystem",
     "title": "Eine Person, eine ganze Flotte",
-    "lede": "Diplodoctor ist ein Produkt einer Flotte, die einer einzelnen Person geben soll, was früher eine Institution brauchte. Jedes Produkt macht eine Sache, und ein OrangeCat-Konto öffnet sie alle.",
+    "lede": "Diplodoctor ist ein Produkt einer Flotte, die einer einzelnen Person geben soll, was früher eine Institution brauchte. Jedes Produkt macht eine Sache, und hier können Sie sich mit einem OrangeCat-Konto anmelden.",
     "layer": "{layer, select, economic {Wirtschaft} execution {Ausführung} governance {Governance} other {{layer}}}",
     "open": "{name} öffnen",
     "unavailable": "Die Liste der Produkte konnte gerade nicht geladen werden. Versuchen Sie es in einer Minute wieder.",
@@ -604,7 +604,7 @@
     "seams": {
       "account": {
         "title": "Ein Konto",
-        "body": "Die Anmeldung mit OrangeCat ist für Gesundheitsanliegen geplant. Einen Bericht zu lesen, braucht heute kein Konto."
+        "body": "Sie können sich mit einem OrangeCat-Konto anmelden; das ist freiwillig. Einen Bericht zu lesen, braucht kein Konto."
       },
       "pay": {
         "title": "Auf OrangeCat bezahlt",
@@ -616,13 +616,13 @@
       },
       "law": {
         "title": "Streitfälle gehen an Causius",
-        "body": "Wenn ein Bericht zu einem Streit mit einer Versicherung oder einem Arbeitgeber wird, übernimmt die Rechtsebene, Causius."
+        "body": "Wenn ein Bericht zu einem Streit mit einer Versicherung oder einem Arbeitgeber wird, ist Causius die Rechtsebene dafür. Die Übergabe von hier aus ist geplant."
       }
     },
     "account": {
       "kicker": "Ihr Konto",
       "title": "Heute ist kein Konto nötig",
-      "body": "Einen Bericht zu lesen, braucht keines, und nichts davon liegt auf unserem Server. Sobald Gesundheitsanliegen kommen, öffnet dasselbe OrangeCat-Konto, das den Rest der Flotte öffnet, auch diese.",
+      "body": "Einen Bericht zu lesen, braucht keines, und nichts davon liegt auf unserem Server. Sobald Gesundheitsanliegen kommen, öffnet das OrangeCat-Konto, mit dem Sie sich hier anmelden, auch diese.",
       "cta": "Bericht lesen"
     }
   },
@@ -718,7 +718,7 @@
     "ownModel": "Ihr eigenes Modell: Einstellungen",
     "file": {
       "title": "Meine Akte im Konto behalten",
-      "body": "Standardmässig aus. Eingeschaltet, werden Ihre Unterlagen zusätzlich verschlüsselt auf unserem Server in der Schweiz gespeichert, damit Sie sie auf jedem Gerät öffnen können. Bis es Schlüssel gibt, die nur Sie besitzen, könnten wir sie technisch lesen.",
+      "body": "Standardmässig aus. Eingeschaltet, werden Ihre Unterlagen zusätzlich verschlüsselt auf unserem Server gespeichert, damit Sie sie auf jedem Gerät öffnen können. Bis es Schlüssel gibt, die nur Sie besitzen, könnten wir sie technisch lesen.",
       "on": "Ein. Ihre Akte folgt Ihnen auf jedes Gerät, auf dem Sie sich anmelden.",
       "turnOn": "Einschalten",
       "turnOff": "Ausschalten und die Kopie löschen",
@@ -779,7 +779,7 @@
     "card": "Notfallkarte",
     "nextKicker": "Nächster Schritt",
     "nextTitle": "Lesen Sie Ihren letzten Laborbericht",
-    "nextBody": "Text einfügen oder die Seiten fotografieren. Namen werden zuerst in Ihrem Browser entfernt.",
+    "nextBody": "Text einfügen oder die Seiten fotografieren. Aus Text werden Namen in Ihrem Browser entfernt; auf einem Foto decken Sie sie ab.",
     "nextAction": "Bericht lesen",
     "file": "Ihre Akte",
     "logOne": "Messwert eintragen",
@@ -902,7 +902,7 @@
     "lead": "Sagen oder schreiben Sie es in Ihren eigenen Worten: wo, seit wann, wie es begann, was Sie nicht mehr können.",
     "label": "Was ist los?",
     "placeholder": "Zum Beispiel: Mein Zeigefinger tut seit zwei Monaten weh, seit er gequetscht wurde, und ich kann nicht greifen.",
-    "speechNote": "Sprache wird auf unserem Server von einem kostenlosen Spracherkennungsdienst in Text umgewandelt; die Aufnahme wird nicht gespeichert. Sie können auch tippen.",
+    "speechNote": "Sprache geht über unseren Server an einen externen Spracherkennungsdienst und wird dort zu Text; wir speichern die Aufnahme nicht. Sie können auch tippen.",
     "check": "Prüfen",
     "checking": "Wird geprüft…",
     "save": "In meiner Akte speichern",

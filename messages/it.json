@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Diplodoctor — capire i propri referti medici",
-    "description": "Diplodoctor La aiuta a capire la Sua salute e a raggiungere la persona giusta: il Suo fascicolo sanitario, i referti di laboratorio in parole semplici, le misurazioni, un check dei sintomi e la ricerca di cure. Stiamo costruendo un marketplace globale della salute in cui le persone restano sempre coinvolte: l'IA legge e spiega, e La mette in contatto con le persone."
+    "description": "Diplodoctor La aiuta a capire la Sua salute e a trovare cure vicino a Lei: il Suo fascicolo sanitario, i referti di laboratorio in parole semplici, le misurazioni e un check dei sintomi. Un marketplace globale della salute in cui le persone restano sempre coinvolte è previsto e non è ancora costruito."
   },
   "Nav": {
     "main": "Principale",
@@ -24,7 +24,7 @@
     "emergency": "Emergenza"
   },
   "Footer": {
-    "tagline": "La salute con le persone sempre coinvolte: l'IA legge e spiega, e La mette in contatto con le persone che sceglie.",
+    "tagline": "La salute con le persone sempre coinvolte: l'IA legge e spiega, e La aiuta a trovare cure vicino a Lei.",
     "sections": {
       "product": "Prodotto",
       "platform": "Piattaforma",
@@ -69,7 +69,7 @@
       "cta": "Come è protetta",
       "redact": {
         "title": "I nomi restano a casa",
-        "body": "Rimossi nel Suo browser prima di qualsiasi invio."
+        "body": "Rimossi dal Suo testo nel browser prima dell'invio."
       },
       "browser": {
         "title": "Sul Suo dispositivo",
@@ -118,7 +118,7 @@
   },
   "NewReport": {
     "title": "Leggere un referto",
-    "lead": "Incolli un referto o fotografi le pagine. I nomi vengono rimossi nel Suo browser, un modello di IA lo legge e il risultato resta su questo dispositivo.",
+    "lead": "Incolli un referto o fotografi le pagine. Dal testo i nomi vengono rimossi nel Suo browser (su una foto li copre Lei), un modello di IA lo legge e il risultato resta su questo dispositivo.",
     "modelOwn": "Letto dal Suo modello, {model}.",
     "modelFree": "Lo leggono modelli gratuiti condivisi (limitati al giorno).",
     "modelFreeNoPhoto": "Per ora i modelli gratuiti condivisi leggono testo, non foto.",
@@ -354,7 +354,7 @@
     },
     "reports": {
       "name": "Leggere un referto medico",
-      "body": "Lo incolli o lo fotografi: ogni valore con la sua unità e il suo intervallo stampato, quali sono fuori intervallo, cosa misurano, domande per il medico e una traduzione. Nessun account; i nomi vengono prima rimossi nel Suo browser."
+      "body": "Lo incolli o lo fotografi: ogni valore con la sua unità e il suo intervallo stampato, quali sono fuori intervallo, cosa misurano, domande per il medico e una traduzione. Nessun account; dal testo i nomi vengono rimossi nel Suo browser, su una foto li copre Lei."
     },
     "privacy": {
       "name": "Anonimizzato prima di lasciare il Suo browser",
@@ -366,7 +366,7 @@
     },
     "models": {
       "name": "Qualsiasi modello, anche il Suo",
-      "body": "Modelli gratuiti condivisi per impostazione predefinita, oppure la Sua chiave con un fornitore supportato come OpenAI, Anthropic, Google o Mistral. La chiave resta nel Suo browser."
+      "body": "Modelli gratuiti condivisi per impostazione predefinita, oppure la Sua chiave con un fornitore supportato come OpenAI, Anthropic, Google o Mistral. La chiave è conservata nel Suo browser e inviata a ogni lettura per raggiungere il Suo fornitore."
     },
     "records": {
       "name": "Collegare le Sue cartelle cliniche",
@@ -540,7 +540,7 @@
       "d2": "Vede ogni sostituzione prima dell’invio, può disattivarne qualsiasi e può aggiungere parole Sue.",
       "d3": "La tabella di ciò che ogni segnaposto rappresenta non lascia mai il Suo dispositivo.",
       "d4": "Il rilevamento è volutamente generoso: nascondere una parola di troppo costa un po’ di dettaglio; una di meno invierebbe i Suoi dati.",
-      "d5": "Foto e voce non vengono lette nel browser, quindi vengono inviate così come sono; copra prima i dati di una foto. La voce non viene conservata qui e torna come testo modificabile."
+      "d5": "Foto e voce non vengono lette nel browser, quindi vengono inviate così come sono; copra prima i dati di una foto. La voce passa dal nostro server a un servizio di riconoscimento vocale, non viene conservata qui e torna come testo modificabile."
     },
     "browser": {
       "title": "Conservato sul Suo dispositivo",
@@ -553,15 +553,15 @@
       "title": "Nulla conservato sul server",
       "body": "Il server inoltra una richiesta e la dimentica.",
       "d1": "Il testo anonimizzato va a un fornitore di modelli per una sola richiesta; il server non memorizza nulla e registra solo quale modello ha risposto.",
-      "d2": "Le richieste sono limitate per chiamante, per proteggere il livello gratuito condiviso.",
+      "d2": "Le richieste sono limitate per chiamante.",
       "d3": "Un fornitore di modelli vede il testo anonimizzato, quindi ne legga le condizioni. Con la Sua chiave va invece al Suo fornitore."
     },
     "transport": {
       "title": "Un browser istruito a fidarsi poco",
       "body": "La pagina viene servita con intestazioni rigorose.",
-      "d1": "Gli script vengono eseguiti solo da questo sito e solo con il nonce di questa risposta; le richieste vanno solo a questo sito.",
+      "d1": "Gli script vengono eseguiti solo con il nonce di questa risposta; le richieste vanno solo a questo sito e, per il widget di feedback, a Loki.",
       "d2": "Solo HTTPS per due anni; nessun incorporamento in frame; nessun referrer lascia il sito.",
-      "d3": "Nessuna analisi statistica e nessuno script di terzi."
+      "d3": "Nessuna analisi statistica. Un solo script esterno: il widget di feedback, servito da Loki."
     },
     "model": {
       "title": "La Sua chiave resta Sua",
@@ -592,10 +592,10 @@
   },
   "Ecosystem": {
     "metaTitle": "Ecosistema",
-    "metaDescription": "Diplodoctor è il livello sanitario di una flotta di prodotti — OrangeCat, Loki e Solon — che un solo account OrangeCat apre.",
+    "metaDescription": "Diplodoctor è il livello sanitario di una flotta di prodotti: OrangeCat, Loki e Solon.",
     "kicker": "Ecosistema",
     "title": "Una persona, un’intera flotta",
-    "lede": "Diplodoctor è un prodotto di una flotta costruita per dare a una singola persona ciò che prima richiedeva un’istituzione. Ogni prodotto svolge un solo compito, e un solo account OrangeCat li apre tutti.",
+    "lede": "Diplodoctor è un prodotto di una flotta costruita per dare a una singola persona ciò che prima richiedeva un’istituzione. Ogni prodotto svolge un solo compito, e qui può accedere con un account OrangeCat.",
     "layer": "{layer, select, economic {Economia} execution {Esecuzione} governance {Governance} other {{layer}}}",
     "open": "Aprire {name}",
     "unavailable": "Non è stato possibile caricare l’elenco dei prodotti in questo momento. Riprovi tra un minuto.",
@@ -604,7 +604,7 @@
     "seams": {
       "account": {
         "title": "Un solo account",
-        "body": "L’accesso con OrangeCat è previsto per le pratiche sanitarie. Per leggere un referto oggi non serve alcun account."
+        "body": "Può accedere con un account OrangeCat; è facoltativo. Per leggere un referto non serve alcun account."
       },
       "pay": {
         "title": "Pagati su OrangeCat",
@@ -616,13 +616,13 @@
       },
       "law": {
         "title": "Le controversie vanno a Causius",
-        "body": "Quando un referto diventa una controversia con un’assicurazione o con un datore di lavoro, il livello giuridico, Causius, la prende in carico da lì."
+        "body": "Quando un referto diventa una controversia con un’assicurazione o con un datore di lavoro, Causius è il livello giuridico. Il passaggio di una pratica da qui è previsto."
       }
     },
     "account": {
       "kicker": "Il Suo account",
       "title": "Oggi non serve alcun account",
-      "body": "Per leggere un referto non ne serve nessuno, e nulla di esso è sul nostro server. Quando arriveranno le pratiche sanitarie, lo stesso account OrangeCat che apre il resto della flotta le aprirà.",
+      "body": "Per leggere un referto non ne serve nessuno, e nulla di esso è sul nostro server. Quando arriveranno le pratiche sanitarie, l’account OrangeCat con cui accede qui le aprirà.",
       "cta": "Leggere un referto"
     }
   },
@@ -718,7 +718,7 @@
     "ownModel": "Il Suo modello: impostazioni",
     "file": {
       "title": "Tenere la mia cartella nel mio account",
-      "body": "Disattivato di default. Attivato, i Suoi documenti sono conservati anche, cifrati, sul nostro server in Svizzera, per aprirli su qualsiasi dispositivo. Finché non esistono chiavi che solo Lei possiede, potremmo tecnicamente leggerli.",
+      "body": "Disattivato di default. Attivato, i Suoi documenti sono conservati anche, cifrati, sul nostro server, per aprirli su qualsiasi dispositivo. Finché non esistono chiavi che solo Lei possiede, potremmo tecnicamente leggerli.",
       "on": "Attivo. La Sua cartella La segue su ogni dispositivo in cui accede.",
       "turnOn": "Attiva",
       "turnOff": "Disattiva ed elimina la copia",
@@ -779,7 +779,7 @@
     "card": "Scheda medica",
     "nextKicker": "Prossimo passo",
     "nextTitle": "Legga il suo ultimo referto",
-    "nextBody": "Incolli il testo o fotografi le pagine. I nomi vengono tolti prima nel browser.",
+    "nextBody": "Incolli il testo o fotografi le pagine. Dal testo i nomi vengono tolti nel browser; su una foto li copre Lei.",
     "nextAction": "Leggere un referto",
     "file": "La sua cartella",
     "logOne": "Registrare una misura",
@@ -902,7 +902,7 @@
     "lead": "Lo dica o lo scriva con parole Sue: dove, da quando, come è iniziato, cosa non riesce più a fare.",
     "label": "Cosa non va?",
     "placeholder": "Per esempio: l’indice mi fa male da due mesi, da quando è stato schiacciato, e non riesco più a stringere.",
-    "speechNote": "Il parlato viene trasformato in testo sul nostro server da un servizio vocale gratuito; la registrazione non viene conservata. Può anche scrivere.",
+    "speechNote": "Il parlato passa dal nostro server a un servizio vocale esterno, che lo trasforma in testo; non conserviamo la registrazione. Può anche scrivere.",
     "check": "Controlla",
     "checking": "Controllo in corso…",
     "save": "Salva nella mia cartella",
