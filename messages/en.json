@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Diplodoctor — understand your medical reports",
-    "description": "Diplodoctor helps you understand your health and reach the right person: your own health file, lab reports in plain words, measurements, a symptom check-in and Find care. We are building a global marketplace of humans in the loop for health: AI reads and explains, and connects you to people."
+    "description": "Diplodoctor helps you understand your health and find care near you: your own health file, lab reports in plain words, measurements and a symptom check-in. A global marketplace of humans in the loop for health is planned and not built yet."
   },
   "Nav": {
     "main": "Main",
@@ -24,7 +24,7 @@
     "emergency": "Emergency"
   },
   "Footer": {
-    "tagline": "Humans in the loop for health: AI reads and explains, and connects you to the people you choose.",
+    "tagline": "Humans in the loop for health: AI reads and explains, and helps you find care near you.",
     "sections": {
       "product": "Product",
       "platform": "Platform",
@@ -69,7 +69,7 @@
       "cta": "How it is protected",
       "redact": {
         "title": "Names stay home",
-        "body": "Removed in your browser before anything is sent."
+        "body": "Removed from your text in your browser before it is sent."
       },
       "browser": {
         "title": "Kept on your device",
@@ -118,7 +118,7 @@
   },
   "NewReport": {
     "title": "Read a report",
-    "lead": "Paste a report or photograph its pages. Names are removed in your browser, an AI model reads it, and the result stays on this device.",
+    "lead": "Paste a report or photograph its pages. Names are removed from text in your browser (on a photo you cover them), an AI model reads it, and the result stays on this device.",
     "modelOwn": "Read by your own model, {model}.",
     "modelFree": "Free shared models read it (limited per day).",
     "modelFreeNoPhoto": "Free shared models read text, not photos, right now.",
@@ -354,7 +354,7 @@
     },
     "reports": {
       "name": "Read a medical report",
-      "body": "Paste it or photograph it: every value with its unit and printed range, which ones are outside it, what they measure, questions for your doctor and a translation. No account; names are removed in your browser first."
+      "body": "Paste it or photograph it: every value with its unit and printed range, which ones are outside it, what they measure, questions for your doctor and a translation. No account; names are removed from text in your browser, and you cover them on a photo."
     },
     "privacy": {
       "name": "Anonymised before it leaves your browser",
@@ -366,7 +366,7 @@
     },
     "models": {
       "name": "Any model, including your own",
-      "body": "Free shared models by default, or your own key with a supported provider such as OpenAI, Anthropic, Google or Mistral. The key stays in your browser."
+      "body": "Free shared models by default, or your own key with a supported provider such as OpenAI, Anthropic, Google or Mistral. The key is kept in your browser and sent with each reading to reach your provider."
     },
     "records": {
       "name": "Connect your records",
@@ -532,36 +532,36 @@
     "metaDescription": "What protects a medical report on Diplodoctor, and what does not.",
     "kicker": "Security",
     "title": "What protects a report here",
-    "lede": "Swiss law treats health data as «besonders schützenswert». Here is what is done about it, and where the limits are.",
+    "lede": "Swiss law treats health data as «besonders schützenswert». Here is what is done, and where the limits are.",
     "anon": {
       "title": "Anonymised before it leaves",
       "body": "The model needs the values, not who they belong to.",
       "d1": "Names, birth dates, addresses, phone numbers, e-mail, IBAN, AHV and insurance numbers, and patient and order numbers are replaced with placeholders in your browser.",
-      "d2": "You see each replacement before sending, can switch any off and can add words of your own.",
+      "d2": "You see each replacement before sending, can switch any off and add your own words.",
       "d3": "The table of what each placeholder stands for never leaves your device.",
-      "d4": "Detection is deliberately generous: hiding one word too many costs a little detail; one too few would send your data.",
-      "d5": "Photos and speech cannot be anonymised in the browser, so cover a photo's details first. Speech is not kept and returns as editable text."
+      "d4": "Detection is deliberately generous: one word too many costs a little detail; one too few would send your data.",
+      "d5": "Photos and speech cannot be anonymised in the browser, so cover a photo's details first. Speech goes through our server to a speech service, is not kept here, and returns as editable text."
     },
     "browser": {
       "title": "Kept on your device",
       "body": "Your reports live in this browser's storage.",
       "d1": "No account means no copy on our server. With sync on, your file is stored there encrypted, under our key.",
-      "d2": "Clearing this site's data deletes them; export a file first if you want to keep one.",
+      "d2": "Clearing this site's data deletes them; export a file first to keep one.",
       "d3": "Anyone with access to this browser profile can read them."
     },
     "minimal": {
       "title": "Nothing kept on the server",
       "body": "The server passes a request through and forgets it.",
       "d1": "The anonymised text goes to a model provider for one request; the server stores nothing and logs only which model answered.",
-      "d2": "Requests are rate limited per caller to protect the shared free tier.",
+      "d2": "Requests are rate limited per caller.",
       "d3": "A model provider sees the anonymised text, so read its terms. With your own key it goes to your provider instead."
     },
     "transport": {
       "title": "A browser told to trust little",
       "body": "The page is served with strict headers.",
-      "d1": "Scripts run only from this site and only with this response's nonce; requests go only to this site.",
+      "d1": "Scripts run only with this response's nonce; requests go only to this site and, for the feedback widget, to Loki.",
       "d2": "HTTPS only for two years; no framing; no referrer leaves the site.",
-      "d3": "No analytics and no third-party scripts."
+      "d3": "No analytics. One outside script: the feedback widget, served by Loki."
     },
     "model": {
       "title": "Your key stays yours",
@@ -571,7 +571,7 @@
     },
     "breach": {
       "title": "If something goes wrong",
-      "lede": "What each failure would expose, said plainly.",
+      "lede": "What each failure would expose.",
       "provider": {
         "title": "A model provider is breached",
         "body": "It could expose the anonymised text of readings sent to it: values and dates without your name, address or numbers, unless a photo went uncovered."
@@ -592,10 +592,10 @@
   },
   "Ecosystem": {
     "metaTitle": "Ecosystem",
-    "metaDescription": "Diplodoctor is the health layer of a fleet of products — OrangeCat, Loki and Solon — that one OrangeCat account opens.",
+    "metaDescription": "Diplodoctor is the health layer of a fleet of products: OrangeCat, Loki and Solon.",
     "kicker": "Ecosystem",
     "title": "One person, a whole fleet",
-    "lede": "Diplodoctor is one product in a fleet built to give a single person what used to take an institution. Each product does one job, and one OrangeCat account opens them all.",
+    "lede": "Diplodoctor is one product in a fleet built to give a single person what used to take an institution. Each product does one job, and you can sign in here with an OrangeCat account.",
     "layer": "{layer, select, economic {Economy} execution {Execution} governance {Governance} other {{layer}}}",
     "open": "Open {name}",
     "unavailable": "The list of products could not be loaded just now. Try again in a minute.",
@@ -604,7 +604,7 @@
     "seams": {
       "account": {
         "title": "One account",
-        "body": "Sign-in with OrangeCat is planned for health matters. Reading a report needs no account today."
+        "body": "You can sign in with an OrangeCat account; it is optional. Reading a report needs no account."
       },
       "pay": {
         "title": "Paid on OrangeCat",
@@ -616,13 +616,13 @@
       },
       "law": {
         "title": "Disputes go to Causius",
-        "body": "When a report turns into a dispute with an insurer or an employer, the legal layer, Causius, takes it from there."
+        "body": "When a report turns into a dispute with an insurer or an employer, Causius is the legal layer. Handing a matter over from here is planned."
       }
     },
     "account": {
       "kicker": "Your account",
       "title": "No account needed today",
-      "body": "Reading a report needs none, and nothing about it is on our server. When health matters arrive, the same OrangeCat account that opens the rest of the fleet will open them.",
+      "body": "Reading a report needs none, and nothing about it is on our server. When health matters arrive, the OrangeCat account you sign in with here will open them.",
       "cta": "Read a report"
     }
   },
@@ -718,7 +718,7 @@
     "ownModel": "Your own model: settings",
     "file": {
       "title": "Keep my file in my account",
-      "body": "Off by default. When on, your records are also kept on our server in Switzerland, encrypted, so you can open them on any device. Until keys only you hold ship, we could technically read them.",
+      "body": "Off by default. When on, your records are also kept on our server, encrypted, so you can open them on any device. Until keys only you hold ship, we could technically read them.",
       "on": "On. Your file follows you to any device you sign in on.",
       "turnOn": "Turn on",
       "turnOff": "Turn off and delete the copy",
@@ -779,7 +779,7 @@
     "card": "Medical card",
     "nextKicker": "Next step",
     "nextTitle": "Read your latest lab report",
-    "nextBody": "Paste the text or photograph its pages. Names are removed in your browser first.",
+    "nextBody": "Paste the text or photograph its pages. Names are removed from text in your browser; on a photo you cover them.",
     "nextAction": "Read a report",
     "file": "Your file",
     "logOne": "Log a measurement",
@@ -902,7 +902,7 @@
     "lead": "Say it or type it in your own words: where it is, since when, how it started, what you can no longer do.",
     "label": "What is wrong?",
     "placeholder": "For example: my index finger has hurt for two months since it was squeezed, and I can't grip.",
-    "speechNote": "Speech is turned into text on our server by a free speech service; the audio is not kept. You can also type.",
+    "speechNote": "Speech goes through our server to an outside speech service to become text; we do not keep the audio. You can also type.",
     "check": "Check",
     "checking": "Checking…",
     "save": "Save to my file",

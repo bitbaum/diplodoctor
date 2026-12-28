@@ -1,12 +1,33 @@
 # Changelog
 
 created_date: 2026-09-10
-last_modified_date: 2026-12-23
-last_modified_summary: Home, Today, care, card, reports, and flagged item pages.
+last_modified_date: 2026-12-28
+last_modified_summary: Page words corrected where they said more than the code does.
 
 What changed for the people who use Diplodoctor, newest first. Every entry
 comes from a change merged into this repository; where there is a number in
 brackets, it is the pull request to read for the detail.
+
+## 2026-12-28 — The pages say only what is true
+
+### Changed
+
+- **Security** named no outside script and said requests go only to this
+  site. It now names the feedback widget, which Loki serves and which talks to
+  Loki, and says that speech goes through our server to a speech service.
+- **Photos:** Home, Today, the report form and the platform page said names
+  are removed in your browser. That is true for text; on a photo you cover
+  them yourself, and the pages now say so.
+- **The footer and the page description** said AI "connects you to the people
+  you choose". They now say it helps you find care near you, and that the
+  marketplace is planned and not built.
+- **Your own model key** "stays in your browser" became: kept in your browser
+  and sent with each reading to reach your provider.
+- **Ecosystem** said one OrangeCat account opens every product, and that
+  sign-in with OrangeCat was planned. It now says what is true here: you can
+  sign in with an OrangeCat account, and handing a dispute to Causius is planned.
+- **Keep my file in my account** no longer says the server is in Switzerland;
+  no place is named until it is confirmed.
 
 ## 2026-12-23 — A clearer front door, and sourced item pages behind a flag
 

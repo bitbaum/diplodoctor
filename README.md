@@ -99,7 +99,7 @@ The blessed column of fleet `STACK.md`, nothing else:
 | Job                   | Here                                                                                           |
 | --------------------- | ---------------------------------------------------------------------------------------------- |
 | AI                    | `@bitbaum/ai-kit` `complete()` over the shared free chain; no vendor SDK, no pinned model id   |
-| A reader's own model  | `ai-kit/byok` + `ai-kit/byok-probe`, key kept in the browser only                              |
+| A reader's own model  | `ai-kit/byok` + `ai-kit/byok-probe`, key kept in the browser, sent with each reading           |
 | Validation            | `zod` (the report, every request body, the fleet map entry)                                    |
 | Rate limiting         | `limitkit`                                                                                     |
 | Accounts              | `@bitbaum/accountkit/auth` runtime and screens on the existing Drizzle/Postgres account tables |
@@ -172,8 +172,9 @@ Said plainly, because the pages say it too. `ROADMAP.md` has the order.
   two-factor, OrangeCat or the shared sign-in); reading a report needs none. One
   switch in Account keeps your file on our server too, sealed, so it follows you
   across devices. Until keys only you hold exist, we could technically read it,
-  and the switch says so. Your own model key stays in the browser, never on the
-  server. Reminders beyond this device and the EPD are on the roadmap.
+  and the switch says so. Your own model key is kept in the browser and sent
+  with each reading; the server does not store it. Reminders beyond this device
+  and the EPD are on the roadmap.
 - **Photos are not anonymised automatically.** The reader covers details by hand.
 - **PDFs are not read** yet; paste the text or photograph the pages.
 - **No independent security review** and **no legal opinion on the medical-device
@@ -254,7 +255,8 @@ are designed in rather than added:
 - **Anonymised hand-over.** "Export anonymised" writes the report with every personal
   detail replaced and without the placeholder table.
 - **Headers** (`lib/security.ts`, `proxy.ts`): a per-request nonce CSP with `strict-dynamic`,
-  `connect-src 'self'` and `frame-ancestors 'none'`; HSTS for two years; `nosniff`;
+  `connect-src 'self'` (plus Loki's host when the feedback widget is on) and
+  `frame-ancestors 'none'`; HSTS for two years; `nosniff`;
   `Referrer-Policy: no-referrer`; a Permissions-Policy that allows the microphone and location on this site only (each on a button press) and turns off camera and
   payment; same-origin opener and resource policies; `no-store` on every API response.
 - **Abuse limits** per visitor (`lib/limits.ts`), and strict validation of every request

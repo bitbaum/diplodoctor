@@ -43,7 +43,8 @@ export async function generateMetadata({
  * (light, or dark by choice), a header with the product's places and the one account,
  * and a footer that holds the rest of the site.
  *
- * Deliberately bare otherwise: no analytics, no third-party script. An account
+ * Deliberately bare otherwise: no analytics, and one outside script, the
+ * env-gated feedback widget below, which /security names. An account
  * is optional and holds no health record — a report is kept in the reader's own
  * browser until there is a server it should sit on.
  */
