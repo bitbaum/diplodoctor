@@ -27,7 +27,7 @@
   "dependencies": {
     "@better-auth/passkey": "^1.7.16",
     "@bitbaum/accountkit": "^0.50.1",
-    "@bitbaum/ai-kit": "^1.49.1",
+    "@bitbaum/ai-kit": "^1.50.0",
     "@bitbaum/bip-kit": "^0.20.0",
     "@bitbaum/chartkit": "^0.10.2",
     "@bitbaum/chatkit": "^0.71.2",
@@ -35,7 +35,7 @@
     "@bitbaum/limitkit": "^0.2.2",
     "@bitbaum/mail-kit": "^0.4.1",
     "@bitbaum/searchkit": "^0.2.5",
-    "@bitbaum/sitekit": "^0.20.4",
+    "@bitbaum/sitekit": "^0.21.0",
     "@bitbaum/whenkit": "^0.3.4",
     "better-auth": "^1.7.16",
     "drizzle-orm": "^0.45.4",
